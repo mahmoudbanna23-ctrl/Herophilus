@@ -1,0 +1,278 @@
+Reading prompt from stdin...
+OpenAI Codex v0.153.2
+--------
+workdir: D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c-flat
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a28dad-f737-71d2-b1d9-4035baf47a51
+--------
+user
+# Brief — harbour home screen, style C, polish in the SAME flat style
+
+Herophilus is a medical-exam study app being redesigned in an ancient-Alexandria look. The owner
+chose the "Pharos at Night" harbour home screen in drawing style C. Reference: `ref/old-C.png`
+(the screen as it stands, half size 720 x 450; full size is 1440 x 900). Background painting:
+`ref/harbour-painting.png`.
+
+A detailed, shaded re-draw was tried and REJECTED — the owner said "I prefer this style" about
+old C. His ruling: **polish, same style**. Keep C's flat look and the big light beam. Nothing gets
+more detailed or more painterly. Only tidy:
+
+1. **Crisper lighthouse and ships**: clean geometry, even line weights, aligned edges, consistent
+   corner treatment, same flat colour blocks (cream / blue / gold on dark) as old C. Same
+   silhouettes and proportions — just cleaner.
+2. **A sign on each subject's sail** (the four ships are the subject signs): ENT = an ear,
+   Ophthalmology = an eye (almond + iris, no face), Neuropsychiatry = a brain outline,
+   Pediatrics = a rising growth curve. Flat, single dark-ink shapes, big enough to read at the
+   ship's display size. The ear MUST be a SOLID filled ear silhouette (outer rim, lobe, small
+   tragus notch, inner fold cut out) — two line-drawn ears were rejected because they read as "?"
+   and "@". No letters, digits or letter-like glyphs anywhere.
+3. **Softer glow**: the lantern glow and the beam edge softer and smoother (no hard banding), same
+   warm gold, same beam direction and size. No neon, no purple, no lens flare.
+
+## Deliverables (write only inside this folder `icons-c-flat/`)
+- `index.html`: the WHOLE home screen rebuilt at 1440 x 900 to match `ref/old-C.png` as closely
+  as possible — top bar (HEROPHILUS wordmark, Home / Subjects / Mock exams / Review, "Review due 38"),
+  the left "Overall mastery 30%" panel with lighthouse, beam, waves and four labelled ships, the
+  right column of four subject cards with gauges and "ships arriving for review" lines (each with a
+  small ship mark), and the "Continue where you left off" card with its gold button. Same texts,
+  numbers, layout and colours as old C; harbour painting as the page background where old C shows it.
+  Plain HTML + CSS, drawings as inline SVG or `svg/*.svg` files. No scripts, no external links,
+  no web fonts (use a local serif fallback such as Georgia for the display text and the system
+  sans-serif for the rest; note what font old C appears to use).
+- `svg/`: each drawing as its own file too (lighthouse, beam, each ship, small ship mark, waves,
+  gauge), so they can later be sent into Figma.
+- `NOTES.md`: what you changed versus old C, item by item, and anything you could not match.
+
+You cannot render in your sandbox (GPU errors last time) — do not try; we render and check it.
+Hard rules: no people, faces or figures; no emoji; no letters inside drawings; palette bg #12171C,
+surface #1B222A, text #ECE5D3, muted #A8A393, gold #CDA853, blue #6C9BC4. Do not delete files or
+stop processes.
+
+codex
+I’ll inspect the local references, then build the full screen and separate SVG assets in the same flat style. I’ll leave rendering to you, as requested.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Force; Get-ChildItem ref -Force' in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c-flat
+ succeeded in 323ms:
+
+
+    Directory: D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c-flat
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        12/19/2026  11:41 AM                ref                                                                  
+d-----        12/19/2026  11:41 AM                render                                                               
+d-----        12/19/2026  11:41 AM                svg                                                                  
+-a----        12/19/2026  11:41 AM             50 .gitignore                                                           
+-a----        12/19/2026  11:41 AM           3040 BRIEF.md                                                             
+-a----        12/19/2026  11:42 AM           3565 codex-run-1.log                                                      
+
+
+    Directory: D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c-flat\ref
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        12/19/2026  11:41 AM        2517328 harbour-painting.png                                                 
+-a----        12/19/2026  11:41 AM         266535 old-C.png                                                            
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content BRIEF.md; Get-ChildItem svg -Force' in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c-flat
+ succeeded in 278ms:
+# Brief â€” harbour home screen, style C, polish in the SAME flat style
+
+Herophilus is a medical-exam study app being redesigned in an ancient-Alexandria look. The owner
+chose the "Pharos at Night" harbour home screen in drawing style C. Reference: `ref/old-C.png`
+(the screen as it stands, half size 720 x 450; full size is 1440 x 900). Background painting:
+`ref/harbour-painting.png`.
+
+A detailed, shaded re-draw was tried and REJECTED â€” the owner said "I prefer this style" about
+old C. His ruling: **polish, same style**. Keep C's flat look and the big light beam. Nothing gets
+more detailed or more painterly. Only tidy:
+
+1. **Crisper lighthouse and ships**: clean geometry, even line weights, aligned edges, consistent
+   corner treatment, same flat colour blocks (cream / blue / gold on dark) as old C. Same
+   silhouettes and proportions â€” just cleaner.
+2. **A sign on each subject's sail** (the four ships are the subject signs): ENT = an ear,
+   Ophthalmology = an eye (almond + iris, no face), Neuropsychiatry = a brain outline,
+   Pediatrics = a rising growth curve. Flat, single dark-ink shapes, big enough to read at the
+   ship's display size. The ear MUST be a SOLID filled ear silhouette (outer rim, lobe, small
+   tragus notch, inner fold cut out) â€” two line-drawn ears were rejected because they read as "?"
+   and "@". No letters, digits or letter-like glyphs anywhere.
+3. **Softer glow**: the lantern glow and the beam edge softer and smoother (no hard banding), same
+   warm gold, same beam direction and size. No neon, no purple, no lens flare.
+
+## Deliverables (write only inside this folder `icons-c-flat/`)
+- `index.html`: the WHOLE home screen rebuilt at 1440 x 900 to match `ref/old-C.png` as closely
+  as possible â€” top bar (HEROPHILUS wordmark, Home / Subjects / Mock exams / Review, "Review due 38"),
+  the left "Overall mastery 30%" panel with lighthouse, beam, waves and four labelled ships, the
+  right column of four subject cards with gauges and "ships arriving for review" lines (each with a
+  small ship mark), and the "Continue where you left off" card with its gold button. Same texts,
+  numbers, layout and colours as old C; harbour painting as the page background where old C shows it.
+  Plain HTML + CSS, drawings as inline SVG or `svg/*.svg` files. No scripts, no external links,
+  no web fonts (use a local serif fallback such as Georgia for the display text and the system
+  sans-serif for the rest; note what font old C appears to use).
+- `svg/`: each drawing as its own file too (lighthouse, beam, each ship, small ship mark, waves,
+  gauge), so they can later be sent into Figma.
+- `NOTES.md`: what you changed versus old C, item by item, and anything you could not match.
+
+You cannot render in your sandbox (GPU errors last time) â€” do not try; we render and check it.
+Hard rules: no people, faces or figures; no emoji; no letters inside drawings; palette bg #12171C,
+surface #1B222A, text #ECE5D3, muted #A8A393, gold #CDA853, blue #6C9BC4. Do not delete files or
+stop processes.
+
+codex
+The reference uses small, blocky ships and a narrow, tiered lighthouse. I’ll keep those proportions, put the subject signs on the cream sails, and soften only the beam and lantern glow.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+p=Path('.')
+def svg(name, box, body):
+    (p/'svg'/name).write_text(f'<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"{box}\" fill=\"none\">{body}</svg>\\n',encoding='utf-8')
+cream='#ECE5D3'; blue='#6C9BC4'; gold='#CDA853'; ink='#12171C'
+svg('lighthouse.svg','0 0 190 344','''
+<path d=\"M3 330H187V342H3Z\" fill=\"#6C9BC4\"/><path d=\"M3 330H187V334H3Z\" fill=\"#ECE5D3\"/>
+<path d=\"M47 314H143V330H47Z\" fill=\"#6C9BC4\"/><path d=\"M47 314H95V330H47Z\" fill=\"#ECE5D3\"/>
+<path d=\"M55 314 65 167H121L133 314Z\" fill=\"#6C9BC4\"/><path d=\"M55 314 65 167H95V314Z\" fill=\"#ECE5D3\"/>
+<path d=\"M61 159H130V167H61Z\" fill=\"#ECE5D3\"/><path d=\"M95 159H130V167H95Z\" fill=\"#6C9BC4\"/>
+<path d=\"M70 159 77 83H111L120 159Z\" fill=\"#6C9BC4\"/><path d=\"M70 159 77 83H95V159Z\" fill=\"#ECE5D3\"/>
+<path d=\"M70 77H120V83H70Z\" fill=\"#ECE5D3\"/><path d=\"M95 77H120V83H95Z\" fill=\"#6C9BC4\"/>
+<path d=\"M80 77V47H110V77Z\" fill=\"#6C9BC4\"/><path d=\"M80 47H95V77H80Z\" fill=\"#ECE5D3\"/>
+<path d=\"M69 43H122V48H69Z\" fill=\"#ECE5D3\"/>
+<path d=\"M78 24H113V43H78Z\" fill=\"#CDA853\"/><path d=\"M80 25H84V43H80ZM94 25H98V43H94ZM108 25H112V43H108Z\" fill=\"#ECE5D3\"/>
+<path d=\"M73 24 95 14 118 24Z\" fill=\"#6C9BC4\"/><path d=\"M73 24 95 14V24Z\" fill=\"#ECE5D3\"/>
+<path d=\"M93 8H97V17H93Z\" fill=\"#CDA853\"/><path d=\"M95 0C89 7 90 11 95 12C100 11 101 7 95 0Z\" fill=\"#CDA853\"/>
+<path d=\"M91 111H98V130H91ZM94 222H99V239H94ZM96 253H101V269H96ZM91 314V300Q97 284 103 300V314Z\" fill=\"#12171C\"/>
+<path d=\"M63 191H123M62 207H124M60 237H127M59 253H128M58 276H130M57 292H131M75 107H114M73 139H117M49 321H141M7 338H183\" stroke=\"#12171C\" stroke-opacity=\".18\" stroke-width=\"1\"/>
+''')
+svg('beam.svg','0 0 820 480','''<defs><linearGradient id=\"beam\" x1=\"470\" y1=\"174\" x2=\"0\" y2=\"330\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#CDA853\" stop-opacity=\".42\"/><stop offset=\"1\" stop-color=\"#CDA853\" stop-opacity=\"0\"/></linearGradient><filter id=\"soft\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feGaussianBlur stdDeviation=\"1.8\"/></filter><radialGradient id=\"glow\"><stop stop-color=\"#CDA853\" stop-opacity=\".32\"/><stop offset=\".36\" stop-color=\"#CDA853\" stop-opacity=\".14\"/><stop offset=\"1\" stop-color=\"#CDA853\" stop-opacity=\"0\"/></radialGradient></defs><path d=\"M470 174 0 290V446Z\" fill=\"url(#beam)\" filter=\"url(#soft)\"/><circle cx=\"470\" cy=\"174\" r=\"62\" fill=\"url(#glow)\"/>''')
+signs={
+'ent': '<path fill-rule=\"evenodd\" d=\"M25.6 11.3C21.5 10.3 19.3 13.5 19.6 17.2L20.4 21.2C20.6 23 20 25.7 22.1 26.4C24.2 27.1 26 24.9 25.5 23L24.2 21.8 26 20.7C28.9 18.1 29.1 12.4 25.6 11.3ZM24.8 13.6C22.9 12.7 21.2 14.5 21.7 17.4L22.8 20.4 24.1 19.7 23.3 16.4C23.2 15.4 24.1 14.8 25.2 15.3L25.8 17.8C26.9 15.8 26.4 14.1 24.8 13.6Z\"/>',
+'ophthalmology': '<path fill-rule=\"evenodd\" d=\"M18.5 20Q24 12.7 29.5 20Q24 27.3 18.5 20ZM20.5 20Q24 15.5 27.5 20Q24 24.5 20.5 20Z\"/><circle cx=\"24\" cy=\"20\" r=\"2.3\"/>',
+'neuropsychiatry': '<path d=\"M23.8 25.2C21.4 26.7 19.1 24.7 19.8 22.6C17.8 21.6 18.3 18.7 19.8 18C19 15.5 21 13.8 23.1 14.5C24 12.8 26.7 13.3 27 15.3C29.7 15.5 30.3 18 29.1 19.5C30.7 21.6 29.3 24.2 27.2 24C26.7 26.2 25 26.5 23.8 25.2Z\" fill=\"none\" stroke=\"#12171C\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M23.8 15V24M20 19Q23 18 22 21M27.4 18Q25 18 26 21\" fill=\"none\" stroke=\"#12171C\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>',
+'pediatrics': '<path d=\"M19 25C22 25 23.6 24 24.6 21.9C25.8 19.5 25.6 16.5 28.5 14.5\" fill=\"none\" stroke=\"#12171C\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>'}
+for name,sign in signs.items():
+    svg('ship-'+name+'.svg','0 0 56 44',f'''<path d=\"M4 33H53L46 41H12Z\" fill=\"{blue}\"/><path d=\"M8 33H50V35H8Z\" fill=\"{cream}\"/><path d=\"M18 3H20V33H18Z\" fill=\"{gold}\"/><path d=\"M20 5 44 30H20Z\" fill=\"{cream}\"/><path d=\"M16 15 5 30H16Z\" fill=\"{blue}\"/><path d=\"M20 4 28 8H20Z\" fill=\"{gold}\"/><g fill=\"{ink}\">{sign}</g><path d=\"M10 43H47\" stroke=\"{blue}\" stroke-opacity=\".45\" stroke-width=\"1\"/>''')
+svg('ship-mark.svg','0 0 24 20',f'<path d=\"M1 15H23L19 19H5Z\" fill=\"{blue}\"/><path d=\"M9 1H10V15H9Z\" fill=\"{gold}\"/><path d=\"M11 3 21 13H11Z\" fill=\"{cream}\"/><path d=\"M8 7 2 13H8Z\" fill=\"{blue}\"/>')
+wave='M0 4'+''.join(f' Q{x+7} 0 {x+14} 4 Q{x+21} 8 {x+28} 4' for x in range(0,840,28))
+svg('waves.svg','0 0 820 12',f'<path d=\"{wave}V12H0Z\" fill=\"{blue}\" fill-opacity=\".38\"/><path d=\"{wave}\" stroke=\"{cream}\" stroke-opacity=\".65\" stroke-width=\"1\"/>')
+for name,percent in [('gauge',48),('gauge-ophthalmology',33),('gauge-neuropsychiatry',21),('gauge-pediatrics',12)]:
+    svg(name+'.svg','0 0 420 10',f'<rect y=\"2\" width=\"420\" height=\"6\" rx=\"3\" fill=\"{cream}\" fill-opacity=\".1\"/><rect y=\"2\" width=\"{420*percent/100}\" height=\"6\" rx=\"3\" fill=\"{gold}\"/>')
+'@ | python -" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c-flat
+ succeeded in 278ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+for f in Path('svg').glob('ship-*.svg'):
+    if f.name"'!='"'ship-mark.svg':
+        s=f.read_text(); s=s.replace('<g fill=\"#12171C\">','<g fill=\"#12171C\" transform=\"translate(5 7) scale(.8)\">'); f.write_text(s,encoding='utf-8')
+html='''<"'!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herophilus — Harbour home</title>
+<style>
+:root{color-scheme:dark;--bg:#12171C;--surface:#1B222A;--text:#ECE5D3;--muted:#A8A393;--gold:#CDA853;--blue:#6C9BC4}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{font-family:Arial,Helvetica,sans-serif;font-size:14px}.screen{position:relative;width:1440px;height:900px;overflow:hidden;background:linear-gradient(#12171C33,#12171C33),url('"'ref/harbour-painting.png') center center/cover no-repeat}header{height:89px;margin:0 64px;border-bottom:2px solid #CDA85380;display:flex;align-items:center;position:relative}header:after{content:\"\";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;transform:rotate(45deg);background:var(--gold)}.wordmark{font:23px Georgia,'Times New Roman',serif;letter-spacing:1.5px;color:var(--gold);margin-right:34px}nav{display:flex;gap:36px;align-items:center}button{font:inherit;color:inherit;cursor:default}nav button{padding:0;border:0;background:none;color:var(--muted);font-size:14px}nav button[aria-current]{color:var(--text)}.due{margin-left:auto;padding:8px 14px;border:1px solid #A8A39366;border-radius:4px;background:#12171C66;font-size:13px;color:var(--muted)}.due strong{color:var(--gold);font-weight:400;margin-left:5px}main{display:grid;grid-template-columns:820px 460px;gap:32px;margin:37px 64px 0}.mastery{height:700px;position:relative;overflow:hidden;background:linear-gradient(140deg,#12171Cf5,#1B222Af5);border:1px solid #ECE5D314;border-radius:10px}.mastery-copy{position:absolute;left:31px;top:27px;z-index:3}.mastery h1{font-size:15px;color:var(--muted);font-weight:400;margin:0 0 7px}.score{font:italic 68px/1 Georgia,'Times New Roman',serif;color:var(--gold);margin:0}.mastery-copy p:last-child{font-size:14px;color:var(--muted);margin:10px 0 0}.beam{position:absolute;left:0;top:0;width:820px;height:480px}.lighthouse{position:absolute;left:374px;top:142px;width:190px;height:344px;z-index:2}.sea{position:absolute;top:466px;left:0;right:0;bottom:0;background:#6C9BC414}.wave{position:absolute;left:0;width:820px;height:12px}.w1{top:462px}.w2{top:508px}.w3{top:560px}.w4{top:620px}.ship{position:absolute;margin:0;z-index:4;text-align:center}.ship img{display:block;width:56px;height:44px;margin:auto}.ship figcaption{display:inline-block;margin-top:3px;border-radius:4px;background:#12171C;padding:5px 10px;font-size:12px;white-space:nowrap;line-height:15px}.ship figcaption span{color:var(--gold);margin-left:5px}.ent{left:59px;top:493px}.pediatrics{left:279px;top:497px}.ophthalmology{left:189px;top:565px}.neuropsychiatry{left:39px;top:607px}.sidebar{display:flex;flex-direction:column;gap:24px}.subject{height:115px;padding:22px 20px 16px;background:#1B222Af5;border:1px solid #ECE5D31A;border-radius:10px}.subject-head{display:flex;align-items:baseline;gap:10px;white-space:nowrap}.subject h2{font:25px/1.1 Georgia,'Times New Roman',serif;font-weight:400;margin:0}.count{font-size:14px;color:var(--muted)}.lit{margin-left:auto;color:var(--gold);font-size:16px;white-space:nowrap}.gauge{display:block;width:420px;height:10px;margin:6px 0 7px}.arrival{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;margin:0}.arrival img{width:22px;height:18px}.continue{height:154px;padding:22px 20px;background:#1B222Af5;border:1px solid #CDA85380;border-radius:10px}.continue h2{font:25px/1.2 Georgia,'Times New Roman',serif;margin:0 0 8px;font-weight:400}.continue p{font-size:14px;color:var(--muted);margin:0 0 9px}.continue button{display:block;width:100%;height:43px;background:var(--gold);color:var(--bg);border:0;border-radius:5px;font-size:16px}
+</style>
+</head>
+<body><div class=\"screen\">
+<header><div class=\"wordmark\">HEROPHILUS</div><nav aria-label=\"Main navigation\"><button type=\"button\" aria-current=\"page\">Home</button><button type=\"button\">Subjects</button><button type=\"button\">Mock exams</button><button type=\"button\">Review</button></nav><button type=\"button\" class=\"due\">Review due <strong>38</strong></button></header>
+<main><section class=\"mastery\" aria-labelledby=\"mastery-title\"><div class=\"mastery-copy\"><h1 id=\"mastery-title\">Overall mastery</h1><p class=\"score\">30%</p><p>The tower lights from the base up as you master questions.</p></div>
+<img class=\"beam\" src=\"svg/beam.svg\" alt=\"\"><div class=\"sea\"></div><img class=\"lighthouse\" src=\"svg/lighthouse.svg\" alt=\"Flat cream and blue Pharos lighthouse\">
+<img class=\"wave w1\" src=\"svg/waves.svg\" alt=\"\"><img class=\"wave w2\" src=\"svg/waves.svg\" alt=\"\"><img class=\"wave w3\" src=\"svg/waves.svg\" alt=\"\"><img class=\"wave w4\" src=\"svg/waves.svg\" alt=\"\">
+<figure class=\"ship ent\"><img src=\"svg/ship-ent.svg\" alt=\"Sailboat with a solid ear sign\"><figcaption>ENT <span>14</span></figcaption></figure>
+<figure class=\"ship pediatrics\"><img src=\"svg/ship-pediatrics.svg\" alt=\"Sailboat with a rising growth curve\"><figcaption>Pediatrics <span>9</span></figcaption></figure>
+<figure class=\"ship ophthalmology\"><img src=\"svg/ship-ophthalmology.svg\" alt=\"Sailboat with an almond eye and iris sign\"><figcaption>Ophthalmology <span>9</span></figcaption></figure>
+<figure class=\"ship neuropsychiatry\"><img src=\"svg/ship-neuropsychiatry.svg\" alt=\"Sailboat with a brain outline sign\"><figcaption>Neuropsychiatry <span>6</span></figcaption></figure>
+</section><aside class=\"sidebar\" aria-label=\"Subject progress\">
+'''
+for name,count,percent,ships,gauge in [('ENT','2,240',48,14,'gauge'),('Ophthalmology','1,853',33,9,'gauge-ophthalmology'),('Neuropsychiatry','1,047',21,6,'gauge-neuropsychiatry'),('Pediatrics','1,897',12,9,'gauge-pediatrics')]:
+    html+=f'''<section class=\"subject\" aria-label=\"{name} progress\"><div class=\"subject-head\"><h2>{name}</h2><span class=\"count\">{count} questions</span><span class=\"lit\">{percent}% lit</span></div><img class=\"gauge\" src=\"svg/{gauge}.svg\" alt=\"{percent}% lit\"><p class=\"arrival\"><img src=\"svg/ship-mark.svg\" alt=\"\">{ships} ships arriving for review</p></section>\\n'''
+html+='''<section class=\"continue\"><h2>Continue where you left off</h2><p>ENT · Otalgia · question 20 of 46</p><button type=\"button\">Continue</button></section>
+</aside></main></div></body></html>
+'''
+Path('index.html').write_text(html,encoding='utf-8')
+Path('NOTES.md').write_text('''# Style C — flat harbour polish
+
+Built for a fixed 1440 × 900 canvas from the supplied 720 × 450 reference. Open index.html locally; all assets use relative paths. No scripts, network resources, web fonts, or external links.
+
+## Changes against old C
+
+1. Lighthouse: retained the narrow stepped silhouette, cream left planes, blue right planes, gold lantern, small dark openings and restrained horizontal seams. Aligned the tier edges and standardized thin seam strokes. No new decorative detail or painted shading.
+2. Ships: retained the tiny triangular sails, short mast, gold pennant and blue trapezoid hull. Rebuilt all four from one shared geometry with consistent edges.
+3. Sail signs: added a filled ear silhouette with a lobe, tragus notch and enclosed inner-fold cutout; an almond eye with iris; a brain outline; and a rising growth curve. All use the background ink colour. No text or numeric glyphs occur in SVG drawings. Labels remain HTML outside drawings.
+4. Light: kept the large beam pointing down and left, with its original approximate reach. A continuous gold gradient and a light edge blur replace a hard beam edge; a radial transparent gold gradient softens the lantern glow. No glow applied to the ships or tower blocks.
+5. Screen: reconstructed the header, mastery panel, four water lanes, subject labels, four subject cards and continue card, with the supplied harbour painting behind them. Reference text, question counts, percentages and review counts are transcribed into HTML.
+6. Gauges and small ship marks: reconstructed as flat SVG assets. gauge.svg is the ENT 48% gauge; the other three named gauge files preserve their respective progress values.
+
+## Matching limits and human review
+
+- No rendering or screenshot comparison was attempted, as requested. Geometry, positioning and asset references were checked in source only. Visual matching and sail-sign legibility await owner review at 1440 × 900 and at half size.
+- Old C appears to use a classical, high-contrast serif similar to Georgia for subject titles and the mastery figure, with a spaced Roman serif wordmark. The exact original font cannot be identified from this reference alone. This version uses local Georgia / Times New Roman and Arial / Helvetica system fallbacks; metrics may differ by machine.
+- Layout and drawing coordinates are reconstructed from the half-size image, so exact original paths, translucency, font metrics and painting crop cannot be recovered. The background uses a centered cover crop with a light dark overlay.
+- This is a static visual handoff. Navigation, review and continue buttons have no actions. The canvas remains fixed at the requested size; smaller windows scroll.
+- SVGs are self-contained and use viewBox coordinates for later Figma import. The beam uses SVG gradients and a Gaussian blur; Figma may handle that effect differently.
+
+## Assets
+
+- svg/lighthouse.svg
+- svg/beam.svg (includes the lantern glow, aligned to the panel)
+- svg/ship-ent.svg
+- svg/ship-ophthalmology.svg
+- svg/ship-neuropsychiatry.svg
+- svg/ship-pediatrics.svg
+- svg/ship-mark.svg
+- svg/waves.svg (one repeatable lane edge)
+- svg/gauge.svg
+- svg/gauge-ophthalmology.svg
+- svg/gauge-neuropsychiatry.svg
+- svg/gauge-pediatrics.svg
+''',encoding='utf-8')
+'@ | python -" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c-flat
+ succeeded in 331ms:
+codex
+The HTML and separate SVG assets are written. I’m checking SVG syntax, local file references, and the required text in source only; visual matching and sail-sign legibility will need your render check.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+import re, xml.etree.ElementTree as ET
+p=Path('index.html');s=p.read_text(encoding='utf-8');s=s.replace('.ent{left:59px;top:493px}', '.ent{left:59px;top:493px}.ent img{transform:translateX(32px)}').replace('.pediatrics{left:279px;top:497px}', '.pediatrics{left:279px;top:497px}.pediatrics img{transform:translateX(18px)}');p.write_text(s,encoding='utf-8')
+files=list(Path('svg').glob('*.svg'))
+for f in files:
+    root=ET.parse(f).getroot()
+    assert not any(e.tag.endswith('text') for e in root.iter()),f
+for src in re.findall(r'src=\"(["'^"]+)"'"',s):
+    assert Path(src).is_file(),src
+assert '<script' not in s and 'https://' not in s
+for text in ['2,240','1,853','1,047','1,897','48%','33%','21%','12%','30%','question 20 of 46']:
+    assert text in s,text
+print(f'Source checks passed: {len(files)} SVGs parse; image references resolve; required counts are present; no scripts or external URLs in HTML. No render attempted.')
+'@ | python -" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c-flat
+ succeeded in 449ms:
+Source checks passed: 12 SVGs parse; image references resolve; required counts are present; no scripts or external URLs in HTML. No render attempted.
+
+codex
+AGENTS.md loaded — Herophilus
+
+Created `index.html`, 12 standalone drawings in `svg/`, and `NOTES.md`.
+
+Kept the flat style, added sail signs, and softened the gold light. Source checks passed. No rendering attempted; visual matching and icon legibility await your review.
+tokens used
+36,981
+AGENTS.md loaded — Herophilus
+
+Created `index.html`, 12 standalone drawings in `svg/`, and `NOTES.md`.
+
+Kept the flat style, added sail signs, and softened the gold light. Source checks passed. No rendering attempted; visual matching and icon legibility await your review.

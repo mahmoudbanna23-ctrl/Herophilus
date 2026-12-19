@@ -163,3 +163,19 @@ owner reviews there, building comes after (S5, its own plan).
   NEXT (fresh chat): rebuild C as flat SVG files outside Figma (Figma allowance too small),
   match `shots/harbour-C-game-icons.png` exactly except those polish items; render with headless
   Chrome side by side with the old C; Claude refuter checks "same style, only tidier"; send owner.
+- 2026-12-19 (owner: "keep going, ignore the step budget"): committed `8e93adaa` (redesign files;
+  browser-profile leftovers git-ignored, not deleted). Flat polish dispatched: Codex astra, brief
+  `icons-c-flat/BRIEF.md` = whole home screen rebuilt as `index.html` + `svg/` parts; render
+  `icons-c-flat/render/home-r1.png`. NEXT: refuter compares with `ref/old-C.png`, send owner.
+- Flat r1 check: PASS WITH FIXES — style/layout/text match, crisper shapes and soft glow DONE;
+  sail signs unreadable (ear read "9"/"P", brain "@", curve a squiggle), "·" rendered "?"
+  (encoding), beam weaker than old C, small size drifts. `icons-c-flat/FIX-1.md` sent to Codex
+  astra; renders `render/home-r2.png` + `home-r2-4x.png`. NEXT: check r2, send owner.
+- Flat r2 check: PASS WITH FIXES — encoding, eye, gauge dots, sizes, painting FIXED; ear still
+  reads "?"/"f" at 1x, brain a blob/"@", beam dimmer near lantern and steeper than old C, "30%"
+  old-style numerals, wave hairlines too visible. Sent owner home-r2 + sails-r2-zoom 2026-12-19.
+  AWAITING his word; remaining fixes queued for a FIX-2.
+- 2026-12-19: owner said "fix those three" (ear, brain, beam). FIX-2.md written; Codex astra run 3 started (log icons-c-flat/codex-run-3.log). Next: render home-r3 + sails-r3-zoom, refuter check, send.
+- 2026-12-19 r3 check FAIL (render/check-r3.md): ear better but small, brain blob with S/2-like folds, beam unchanged. Beam fixed INLINE by main chat (svg/beam.svg: edge 0,212-0,304, opacity .62). FIX-3.md (ear+brain, ships +25%) sent to Codex run 4 = 2nd Codex dispatch on this job; if r4 fails -> Claude builder, never a 3rd Codex try. Render: scratchpad r3.ps1 (change r3 names to r4). Then refuter, send owner home + sails zoom.
+- 2026-12-19 r4 (Codex run 4, FIX-3): check FAIL (render/check-r4.md). Beam + 70x55 ships PASS. Ear and brain inner fold read as letter C; brain cerebellum+stem looks like magnifying glass. 2 Codex dispatches failed on ear/brain -> next attempt is a CLAUDE builder (ROUTE-OK: two failed Codex dispatches), never Codex again on this. Sent owner home-r4 + sails-r4-zoom. AWAITING his word: fix ear/brain again, or keep as is. Render script: scratchpad r4.ps1 (may be wiped; pattern = headless Chrome 1x + 4x, crop 300,2340,1600,960 of 4x).
+- 2026-12-19 OWNER APPROVED r4 as is ("fine") -- ear/brain C-fold accepted, no more sign fixes. Home screen look = icons-c-flat r4. NEXT: one plain question to owner -- painted home only, or painted look on every screen (strength); then S3 design system (colours, type, buttons, cards) drawn outside Figma, SVGs uploaded via upload_assets + owner's run line at the end (Figma use_figma capped).
