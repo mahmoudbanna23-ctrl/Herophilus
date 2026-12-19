@@ -1,0 +1,165 @@
+# Alexandria redesign (from zero) — resume here
+
+Plan approved by the owner 2026-12-06: `PLAN.md` in this folder. Design is drawn in Figma first,
+owner reviews there, building comes after (S5, its own plan).
+
+## Owner's answers (2026-12-06)
+- Scope "Everything": the `ui/next` work (stages 0-2, look C Lighthouse) is dropped as the base.
+  Branch `ui/next` and worktree `..\Herophilus-ui` are kept, untouched, until he says otherwise.
+- Alexandria strength: "be creative, what else can we do?" — he picks after seeing concept boards.
+- Figma: design there first. Deadline: none. Commander: Opus.
+
+## Figma
+- File: "Herophilus — Alexandria redesign", key `GgU2DVDESDhPoZs2dhpBt1`,
+  https://www.figma.com/design/GgU2DVDESDhPoZs2dhpBt1 (his drafts, team plan `team::1711326596679879893`).
+- Seat is View on the starter plan, but writes via the connector WORK (measured 2026-12-06).
+- Every `use_figma` call: load skill `figma-use` (+ `figma-generate-design` for visible design work)
+  via `get_figma_skill` first; call `create_session` once per task and pass its sessionId.
+- Only Claude can drive Figma (no fleet seat has the connector): Figma builders run as Claude roles
+  with `ROUTE-OK: no fleet seat can drive Figma`.
+
+## State
+- S0 Figma pilot: DONE 2026-12-06. Page "00 Pilot", frame `1:2` with text `1:3`, read back by
+  get_metadata. Delete the pilot page once real boards exist.
+- S1 research: owner approved the 7 facets 2026-12-06 ("Go, list is right"). Dispatched to a
+  Claude `researcher` (Sonnet; gateway down, Codex has no web). Output lands in
+  `research-spec.md` here. DONE: 2,133 words, 24 sources, 16 [unverified]; all 13 contrast ratios
+  re-computed by main chat, 0 mismatches. Font licences (GFS Didot, Literata, Inter) NOT yet opened —
+  confirm before S5. Spec recommends Scroll Hall shell + Mosaic rewards; Pharos/Notebook as accents.
+- S2: old `style/greek.md` git-mv'd to `style/archive/greek-2026-09.md` (not deleted). Codex terra
+  drafted six new `style/*.md` (brief `briefs/style-drafts.md`), DONE one dispatch: 116-191 words
+  each, 18 hex all in spec, no mojibake, Clepsydra rules read by main chat and correct; main chat
+  fixed "mascots" to "new mascots (Clepsydra stays)" in never.md. Still DRAFT until owner confirms. Two Claude builders (Sonnet) drawing boards
+  from `briefs/boards.md`: worker A pages 01 Notebook + 02 Scroll Hall, worker B 03 Mosaic + 04
+  Pharos; progress logs `D:/scratch 2026/redesign-2026-12/boards-A.md` / `-B.md`. Vector-only
+  round, no textures yet. NEXT: refuter on boards, then owner picks.
+- ⚠️ STARTER PLAN CAPS A FILE AT 3 PAGES (measured 2026-12-06, createPage failed). Pilot page deleted
+  to free a slot. Worker A DONE: page `3:1410` "01 Physician's Notebook" holds Notebook at y=0
+  (note `4:311`, home `3:1411`, subject `4:2`, question `4:122`) AND Scroll Hall at y=1200 (note
+  `6:160`, home `5:163`, subject `5:553`, question `6:86`). Fonts GFS Didot / Literata / Inter, none
+  substituted. Bent: Clepsydra placeholder label 13 px; numbers are sample data.
+  Later stages need more pages: plan for several files, or the owner upgrades.
+- Worker B DONE: page `3:2` "03 Mosaic Floor" holds Mosaic (home `3:3`, subject `3:1540`, question
+  `4:195`, note `4:302`) AND Pharos at y=1300 (label `5:2`, home `5:3`, subject `6:168`, question
+  `6:340`, note `6:404`). File now has 2 pages, one slot free. Radius scale 2/6/12.
+- Gate: downloading Figma screenshot PNGs via curl was DENIED by permissions (2026-12-06), so the
+  checker is a separate Claude run with read-only Figma tools (base64 screenshots), report at
+  `D:/scratch 2026/redesign-2026-12/boards-refute.md`. RESULT: all 4 PASS WITH DEBTS (5/6/6/6);
+  question text exact on all; worst: sample numbers contradict across screens, Notebook Pediatrics
+  icon reads as a figure, Mosaic/Scroll motifs need legends. Pharos note 6:404 not inspected;
+  contrast judged by eye only; no wrong-answer state drawn anywhere.
+- ⚠️⚠️ FIGMA MCP LIMIT: View seat (any plan, Starter included) = **20 READ tool calls per month**
+  (developers.figma.com/docs/figma-mcp-server/rate-limits-access, read 2026-12-06). Writes are exempt
+  ("such as create_new_file…"); `use_figma` not named — unverified. Checker hit the cap. Rule: use
+  `use_figma` with inline `node.screenshot()` for checks, never get_screenshot/get_metadata.
+- Fix round dispatched (Claude builder, use_figma only): Pediatrics icon + consistent numbers
+  (Otalgia 19 of 46, 41%; question 20 of 46) + legends. Log `boards-fix.md` in scratch.
+- OWNER RULED 2026-12-06: "Workaround first" — keep drawing in Figma, check from inside use_figma;
+  if that is blocked too, ask him again (upgrade or browser drawing).
+- MEASURED: fix round ran 13 `use_figma` calls with inline screenshots, NO rate-limit error, zero
+  read tools. Fixed: Notebook Pediatrics icon now a growth curve (7:2); all boards Otalgia 19 of 46
+  / 41% / "Question 20 of 46"; legends on Mosaic home (7:8) and Scroll home (7:9). Mosaic legend
+  meanings are the builder's invention — owner to confirm. NOT re-checked by an independent run.
+  Open debts: empty bottoms, 12-13 px Clepsydra labels, ragged Pharos bars, no wrong-answer state.
+- Owner 2026-12-06, after seeing boards: "show me both options 1 and 2" (1 = Scroll Hall + Mosaic
+  rewards, 2 = Pharos at Night) and "show me the 3 options" (strength: clean / painted outside calm
+  inside / full painted). So: compare page "05 Compare", 2 rows x 3 columns, home above question.
+- Paintings via /generate (Codex image, 0 cost, 1536x1024 concept size): `generated/alex-scroll-hall-night`
+  and `generated/alex-pharos-harbour-night`, prompt-v1 each. Builder phase 1 makes the compare page
+  with rectangles named "PAINT — scroll-hall" / "PAINT — pharos"; main chat then uploads the
+  paintings into them with `upload_assets` (nodeIds) — POSTing bytes may hit the same permission
+  block as the curl download; untested. Log `D:/scratch 2026/redesign-2026-12/compare-p1.md`.
+- Compare page DONE (6 use_figma, no reads, no limit): page `8:2`. PAINT scroll-hall rects `9:13`,
+  `9:17`, `9:19`; PAINT pharos rects `9:31`, `9:35`, `9:37`. Row 1 home/question: clean 8:3/8:1176,
+  painted-outside 8:394/8:1250, full 8:785/8:1324. Row 2: clean 8:1398/8:1869, painted-outside
+  8:1555/8:1933, full 8:1712/8:1997. Debt: direction-1 chapter-level tile view not drawn; radii not
+  unified between scroll and mosaic panels.
+- Upload: Claude's curl POST to the upload links was DENIED by permissions (2026-12-06). Owner
+  chose "I'll run one command": script `D:/scratch 2026/redesign-2026-12/upload-paintings.ps1`
+  (POSTs PNGs to `upload_assets` links). First run 0/6, 410 Gone (links had expired, 10 min
+  life); fresh links, second run 6/6 sent. Rule: fetch links and hand the owner the Run line
+  in the same turn. In-Figma check DONE (Claude Sonnet, 4 use_figma, 0 reads): all six rects
+  IMAGE/FILL, right painting each, no people/text in the art, no bad crops. Home screens of the
+  middle and right columns are identical BY DESIGN (strengths differ only inside: question
+  screen). Debts after the pick: weak text over shelves on 8:394/8:785 (subtitle + mosaic
+  legend), dim unselected options on 8:1324, Pharos painting very dark (lighthouse barely
+  visible), sample numbers differ between rows (42 vs 38 due). NEXT: owner picks one of six.
+- Owner 2026-12-07: "show me screen shots instead" (not the Figma link). Route that WORKS with
+  no read allowance: a subagent calls use_figma with inline node.screenshot(); the images sit
+  base64 in its transcript `~/.claude/projects/<proj>/<session>/subagents/agent-<id>.jsonl`;
+  scratch `ext.js` pulls them out by tool_use id. Dead ends: use_figma return cap 48,000 bytes
+  (base64 export too big above scale 0.15); inline screenshots flaky (5 of 12 calls returned an
+  image, repeats can be stale). Six stacked images sent: `shots/1..6-*.png`. The middle
+  column's question screen came back byte-identical to the clean one (8:1250 = 8:1176,
+  8:1933 = 8:1869): either by design or a stale return, unconfirmed.
+- OWNER PICK 2026-12-07: "I like the Harbour background but its svg drawings needs a some
+  upgrades". Asked which upgrade: "Show me all three" (painted like the background / fine gold
+  engraving / game icons with light). Strength (row 2 col 2 vs col 3) NOT yet asked.
+  Dispatched Claude builder (Sonnet): 3 clones of 8:1712 below the compare page: A engraving,
+  B painted = empty "PAINT-ICON — <name>" slots, C game icons. Log
+  `D:/scratch 2026/redesign-2026-12/harbour-drawings.md`. NEXT: /generate a painted icon set
+  for B's slots, owner runs upload, extract the 3 screenshots, send.
+- ⚠️ BLOCKED 2026-12-07: use_figma itself now refused — "You've reached the Figma MCP tool call
+  limit on the Starter plan." Nothing changed in the file. Builder's inventory of 8:1712 (ids,
+  sizes; Pharos 8:1740, ships 8:1767/1775/1783/1791 = subject signs, beam 8:1728, gauges
+  8:1810…) is in `D:/scratch 2026/redesign-2026-12/harbour-drawings.md`; page root 9:2 is
+  4800x4816, new frames go at y=5016. Per the owner's 2026-12-06 ruling: ask him (upgrade,
+  or draw outside Figma). Reset date of the limit: unknown.
+- OWNER RULED 2026-12-07: "Wait for the refill" (declined: web-page drawing, Figma upgrade).
+  PAUSED until use_figma works again. On resume: one cheap use_figma probe first; if it works,
+  re-dispatch the harbour-drawings builder (brief = this file's 2026-12-07 pick bullet +
+  inventory in the scratch log), ~8 use_figma calls; then /generate painted set for B's slots
+  (Pharos, 4 ships, 4 small ship icons), owner runs upload script, extract shots, send 3 pictures.
+- Probe 2026-12-08 (owner "try again"): use_figma still refused, same Starter-plan limit message.
+- Probe 2026-12-14 (owner "try again"): use_figma WORKS again. Builder re-dispatched (max 10
+  use_figma calls). Painted pieces via /generate (Codex, 0 cost): `generated/alex-icon-pharos`,
+  `generated/alex-icon-ship` (flat #12171C background, to be cut out and put in B's slots).
+- 2026-12-14 RESULT: builder made A `24:2`, B `24:162` (slots 25:130 pharos, 25:131-134 ships,
+  25:135-138 mini ships), C `24:322`, then hit the limit again after 3 use_figma calls (A/C
+  screenshots came from its drawing calls, half size 720x450). Codex images came back with
+  TRANSPARENT backgrounds already; cut-outs `cutout-v1-*.png` in the two generated folders.
+  upload_assets still worked under the limit: owner ran `upload-icons.ps1`, 9/9 sent. B
+  screenshot refused (limit), so B was sent as a LOCAL preview (painting + pieces, no UI).
+  Sent `shots/harbour-A/B/C-*.png`. NEXT: owner picks A/B/C; B in Figma still unseen.
+  ⚠️ The Starter allowance is tiny (3 calls after a week's refill): budget every use_figma call.
+- OWNER PICK 2026-12-14: "c but I think the quality needs elevation". Route: drawings are now
+  made OUTSIDE Figma as SVG files (Figma allowance too small to iterate); later sent into Figma
+  with upload_assets (SVG imports as editable vectors; upload still works under the limit).
+  Codex gpt-6-astra, one clocked attempt (40 min), brief `icons-c/BRIEF.md`, output `icons-c/svg/`
+  + `preview.html` + `NOTES.md`, log `icons-c/codex-run-1.log`. NEXT: render preview with headless
+  Chrome, independent Claude check, send owner pictures. Strength (painted home only vs both) still
+  not asked.
+- Round 1 DONE (13 SVGs; Codex could not render). Main chat rendered `icons-c/render/*.png`
+  (headless Chrome, profile `D:/scratch 2026/chrome-prof-icons`; `rm -rf` of Codex's leftover
+  `.render-profile*` dirs was DENIED, they remain). Claude refuter: PASS WITH FIXES (emblems
+  unreadable, ships unlit, lit-3/4 alike, grey artifacts lit-0/1, flat tower, preview layout).
+  Fix round `icons-c/FIX-1.md` sent to Codex astra (log `codex-run-2.log`). NEXT: re-render, re-check, send.
+- Round 2 re-check (Claude refuter): PASS WITH FIXES — levels, artifacts, layout FIXED; ENT ear
+  read as a "?" (letter-like, breaks rule), ship light split invisible, tower tone still flat.
+  `FIX-2.md` sent to Codex astra (log `codex-run-3.log`); renders land as `render/*-r3.png`.
+  NEXT: check r3 (refuter), send owner composition-r3 + full-r3. Codex cannot render (GPU
+  error in its sandbox) — main chat always renders with headless Chrome.
+- Round 3 re-check: PASS WITH FIXES, no regressions; composition FIXED; still PARTLY: ENT ear
+  reads as a spiral/"@", ship warm/cool split faint at 84 px, lit tower flat at display size.
+  SENT to owner 2026-12-14: composition-r3, full-r3, old C. AWAITING his verdict. Diminishing
+  returns from Codex text-only rounds — next round, if any, should be steered by his words.
+- OWNER 2026-12-14: "fix the ear and make the lighthouse glow more" (rest approved by silence,
+  not explicitly). `FIX-3.md` (ear = solid filled silhouette, not a line; glow scales with level)
+  sent to Codex astra, log `codex-run-4.log`, renders `render/*-r4.png`. NEXT: check r4 (Claude
+  refuter: ear reads as ear and no glyph; glow stronger, warm, no neon), send owner. Then, once he
+  approves: upload SVGs into Figma (upload_assets, owner runs script), and ask the strength
+  question (painted home only vs painted everywhere).
+- Round 4 check: PASS WITH FIXES (all optional): ear reads as ear (faint inner "?" curl at
+  84 px), glow clearly stronger and scales by level, but halo only ~1.5x lantern width and soft
+  "blob" look; lit-3 halo near lit-4's. Sent owner composition-r4 + full-r4 2026-12-14. AWAITING
+  his verdict. Session at step budget: resume in a fresh chat from this file.
+- OWNER 2026-12-14, pasting the OLD C screenshot (`shots/harbour-C-game-icons.png`, Figma frame
+  `24:322`): "I prefer this style". So the detailed SVG set in `icons-c/` (rounds 1-4) is NOT
+  the direction — kept on disk, not deleted. The flat, clean C look with the big light beam wins.
+  Open: whether to keep C exactly or polish it within the same flat style (asked).
+- OWNER RULED 2026-12-14: "Polish, same style" — keep C's flat look and the big beam; only tidy:
+  crisper ships and lighthouse, a sign on each sail (ear as SOLID silhouette — the line ear read
+  as "?" / "@"; eye, brain, growth curve), softer glow. Nothing more detailed or painterly.
+  NEXT (fresh chat): rebuild C as flat SVG files outside Figma (Figma allowance too small),
+  match `shots/harbour-C-game-icons.png` exactly except those polish items; render with headless
+  Chrome side by side with the old C; Claude refuter checks "same style, only tidier"; send owner.

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="66" viewBox="0 0 84 66" fill="none">
+<defs>
+<linearGradient id="wood" x1="14" y1="60" x2="70" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#293E4C"/><stop offset=".45" stop-color="#414B4E"/><stop offset=".72" stop-color="#82633D"/><stop offset="1" stop-color="#D7AF69"/></linearGradient>
+<linearGradient id="linen" x1="27" y1="39" x2="55" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#63869E"/><stop offset=".38" stop-color="#A6B6BB"/><stop offset=".7" stop-color="#DED0A8"/><stop offset="1" stop-color="#FFE6AD"/></linearGradient>
+<linearGradient id="rim" x1="7" y1="48" x2="75" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#6C9BC4"/><stop offset=".45" stop-color="#A8A393"/><stop offset=".75" stop-color="#E9BE73"/><stop offset="1" stop-color="#FFE0A0"/></linearGradient>
+<linearGradient id="roll" x1="0" y1="15" x2="0" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#E1D6B6"/><stop offset=".4" stop-color="#ADA88F"/><stop offset="1" stop-color="#5A615C"/></linearGradient>
+</defs>
+<ellipse cx="43" cy="61" rx="35" ry="3" fill="#080D12" opacity=".55"/>
+<!-- Rigging behind furled linen; fire is above and to the right -->
+<path d="M40 7L12 46M41 7L72 44M17 18L22 46M65 18L60 46" stroke="#A8A393" opacity=".65"/>
+<path d="M40 7V49" stroke="#453C2E" stroke-width="3"/>
+<path d="M41 7V48" stroke="#E9BE73" stroke-width="1.5"/>
+<path d="M15 16L66 14" stroke="#443B2E" stroke-width="3"/>
+<path d="M15 15L66 13" stroke="url(#rim)" stroke-width="1.5"/>
+<!-- Sail gathered to the yard; emblem on the central hanging fold -->
+<path d="M17 17Q27 15 40 17Q54 14 64 16L64 23Q53 25 43 22Q28 25 17 22Z" fill="url(#roll)"/>
+<path d="M24 17Q40 20 57 16L55 40Q40 45 26 40Z" fill="url(#linen)"/>
+<path d="M25 20L27 39M55 19L53 39M19 19L22 20M59 19L61 18" stroke="#6D7269"/>
+<path d="M23 16L24 23M57 16L57 23" stroke="#665E47" stroke-width="2"/>
+<path d="M40 43Q49 43 55 40L57 17L48 18" stroke="#F1D296" stroke-width="1.75"/>
+<g stroke="#273039" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 21C37 16 31 19 32 23C26 23 26 31 30 32C28 37 35 41 40 36C45 41 52 37 50 32C55 29 52 23 48 23C49 18 43 17 40 21ZM40 21V36M32 25Q37 24 36 29M48 27Q43 26 44 31M32 33L35 34"/></g>
+<!-- Rounded merchant hull, raised stern left, inward-curled bow right -->
+<path d="M8 37C4 34 4 42 10 49C17 62 54 63 68 54C75 50 76 44 77 37C73 35 71 39 72 42L68 46C48 50 24 49 13 43L11 37Z" fill="url(#wood)" stroke="#20282C"/>
+<path d="M7 38Q5 35 7 36C13 51 53 54 70 46L75 39" stroke="url(#rim)" stroke-width="2" stroke-linecap="round"/>
+<path d="M15 49Q39 60 65 51M19 54Q40 61 59 55" stroke="#B19A6A" opacity=".45"/>
+<path d="M23 51L25 56M52 54L53 57" stroke="#242C2D"/>
+<path d="M14 45Q41 54 69 47" stroke="#111B21" stroke-width="2"/>
+<path d="M75 37Q79 34 79 38Q79 41 76 42" stroke="#F1D296" stroke-width="1.5" stroke-linecap="round"/>
+<!-- Steering oar at the stern -->
+<path d="M21 43L10 60" stroke="#A48A55" stroke-width="2"/>
+<path d="M11 56L15 58L10 64L6 64Z" fill="#7B735B"/>
+<path d="M15 58L10 64" stroke="#C8AF75"/>
+
+</svg>

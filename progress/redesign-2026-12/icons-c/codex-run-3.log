@@ -1,0 +1,714 @@
+Reading prompt from stdin...
+OpenAI Codex v0.153.2
+--------
+workdir: D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a27592-e241-70a3-a74e-25f984d5f1ef
+--------
+user
+# Fix round 2 — harbour drawings, style C
+
+Read `BRIEF.md`, `FIX-1.md` and `NOTES.md`. Your round-2 SVGs were rendered by us:
+`render/composition-r2.png` and `render/full-r2.png` (attached — look at them). Independent review:
+**PASS WITH FIXES**. Fixed and must stay fixed: the five mastery levels now separate well, the grey
+artifacts are gone, the composition fits, the eye, brain and growth-curve emblems read clearly.
+Remaining, most important first:
+
+1. **`ship-ent.svg` — the ear reads as a round blob with a question mark inside.** A "?" is a
+   letter-like glyph and breaks the no-letters rule. Redraw as a recognisable ear: a C-shaped outer
+   helix, open on the left, with a small inner curl (antihelix) and a short lobe — no closed circle,
+   no hook that looks like "?". Same ink weight as the other emblems.
+2. **Ship lighting (`ship-*.svg`)**: the sails are cream and the hulls gold now, but there is no
+   visible warm-right / cool-left split and the rim is invisible at 84 px. Make the split obvious at
+   display size: sail gradient from cool blue-grey (lower left) to pale warm gold (upper right), hull
+   top lit warm on the right, and a rim of at least 1.5 px on the fire-facing edges.
+3. **Tower tone (`pharos*.svg`)**: the lit face still reads as flat yellow. Widen the range across
+   the face (deeper warm shadow on the left of each tier, brighter highlight right of centre),
+   strengthen the contact shadows under each tier cornice, and soften the shadow-side outer edge.
+   Keep the five-level progression exactly as it is now.
+4. **`preview.html` composition**: ships are tiny and bunched on the left; the right half of the
+   water is empty. Spread the four ships across the water, nearer the tower, still on the water bands.
+
+Same hard rules as `BRIEF.md`. Write only inside `icons-c/`. Do not delete files or stop processes.
+Append `## Round 3` to `NOTES.md` with what you changed per item.
+
+codex
+I’ll read the brief and prior notes, then adjust the ear, lighting, tower tones, and ship placement while preserving the mastery progression.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content BRIEF.md, FIX-1.md, NOTES.md; Get-ChildItem -Name' in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c
+ succeeded in 15ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content build-assets.py' in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c
+ succeeded in 0ms:
+from pathlib import Path
+P=Path('svg'); P.mkdir(exist_ok=True)
+def save(name,w,h,body):
+    (P/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none">\n{body}\n</svg>\n',encoding='utf-8')
+def tower(level):
+    # Shared geometry across all six exports; only light layers differ.
+    defs='''<defs>
+  <linearGradient id="stone" x1="18" y1="200" x2="96" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#394951"/><stop offset=".72" stop-color="#8D938B"/><stop offset="1" stop-color="#D1C6A8"/></linearGradient>
+  <linearGradient id="side" x1="80" y1="200" x2="107" y2="210" gradientUnits="userSpaceOnUse"><stop stop-color="#77796E"/><stop offset="1" stop-color="#343F47"/></linearGradient>
+  <linearGradient id="warm" x1="21" y1="200" x2="87" y2="200" gradientUnits="userSpaceOnUse"><stop stop-color="#635333"/><stop offset=".55" stop-color="#BE994D"/><stop offset="1" stop-color="#F0DDA5"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#E9B866" stop-opacity=".32"/><stop offset=".5" stop-color="#CDA853" stop-opacity=".12"/><stop offset="1" stop-color="#CDA853" stop-opacity="0"/></radialGradient>
+  <linearGradient id="flame" x1="60" y1="25" x2="60" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#E9B866"/><stop offset="1" stop-color="#CDA853"/></linearGradient>
+  <linearGradient id="ao" x2="0" y2="1"><stop stop-color="#080F16" stop-opacity=".65"/><stop offset="1" stop-color="#080F16" stop-opacity="0"/></linearGradient>
+  <filter id="soft" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation=".5"/></filter>
+  <clipPath id="masonry"><path d="M29 176H80L87 316H21Z M46 99H70L77 163H39Z M49 56H68V87H49Z"/></clipPath>
+</defs>'''
+    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
+<!-- Square limestone podium and tapered square first tier -->
+<path d="M10 318H100L112 326V332H10Z" fill="#303C45"/>
+<path d="M10 318H100V325H10Z" fill="url(#stone)"/>
+<path d="M21 316L29 176H80L87 316Z" fill="url(#stone)"/>
+<path d="M80 176L96 183L103 316H87Z" fill="url(#side)"/>
+<path d="M80 177L87 315" stroke="#DED0A5"/>
+<!-- Octagonal second tier: front plane and two chamfers -->
+<path d="M39 163L46 99H70L77 163Z" fill="url(#stone)"/>
+<path d="M70 99L80 105L87 163H77Z" fill="url(#side)"/>
+<path d="M39 163L33 160L40 105L46 99Z" fill="#424F55"/>
+<!-- Cylindrical upper tier -->
+<path d="M49 56Q58 52 68 56V87Q58 91 49 87Z" fill="url(#stone)"/>
+<path d="M68 56Q75 57 75 60V86L68 87Z" fill="url(#side)"/>'''
+    if level:
+        cut={1:253,2:176,3:99,4:56}[level]
+        b+=f'\n<g clip-path="url(#masonry)"><rect x="18" y="{cut}" width="72" height="{318-cut}" fill="url(#warm)" opacity=".88"/><path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
+    b+='\n<g clip-path="url(#masonry)" stroke="#242F34" stroke-opacity=".43">'
+    for i,y in enumerate(range(63,317,10)):
+        b+=f'<path d="M18 {y}.5H90"/>'
+        for x in ([35,59,82] if i%2 else [24,47,71]): b+=f'<path d="M{x}.5 {y-9}V{y}" opacity=".58"/>'
+    b+='</g>\n'
+    b+='''<!-- Sparse stone variation, recesses and cornice contact shadows -->
+<g clip-path="url(#masonry)"><path d="M18 177H90V191H18Z M35 99H85V113H35Z M46 56H76V65H46Z" fill="url(#ao)"/></g>
+<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#475963" stroke-opacity=".5" filter="url(#soft)"/>
+<path d="M54 315V295Q54 286 60 283Q66 286 66 295V315Z" fill="#182229"/>
+<path d="M61 286Q66 289 66 295V315" stroke="#CDA853" opacity=".6"/>
+<path d="M56 223V211Q59 207 62 211V223Z M56 143V132Q59 129 62 132V143Z M57 78V66Q60 63 63 66V78Z" fill="#273237"/>
+<path d="M62 211V223M62 132V143M63 66V78" stroke="#D0BB86"/>
+<path d="M28 179H80L96 186V190L80 183H28Z M39 101H70L80 107V111L70 105H39Z" fill="#12171C" opacity=".45"/>
+<path d="M23 169H83L99 176H23Z" fill="#B5AD95"/>
+<path d="M23 170H83V177H23Z" fill="url(#stone)"/>
+<path d="M83 170L99 176V182L83 177Z" fill="#4D5B60"/>
+<path d="M23 170H83L99 176" stroke="#D8C99C"/>
+<path d="M35 91H73L84 97H35Z" fill="#B5AD95"/>
+<path d="M35 97H73V101H35Z" fill="#7A817A"/>
+<path d="M73 97H84V101H73Z" fill="#3C4B54"/>
+<path d="M44 49H73L79 53H44Z" fill="#B4A684"/>
+<path d="M44 53H79V57H44Z" fill="#555E59"/>
+<!-- Open circular lantern, without a figurative finial -->
+<path d="M47 26Q60 20 73 26V48H47Z" fill="#192127"/>
+'''
+    if level: b+=f'<g opacity="{ {1:.28,2:.4,3:.5,4:1}[level] }"><ellipse cx="61" cy="34" rx="36" ry="31" fill="url(#halo)"/>\n<path d="M56 46C49 39 60 35 59 26C67 32 62 35 67 39C70 44 64 48 56 46Z" fill="url(#flame)"/><path d="M59 45Q56 41 62 36Q61 41 64 44Z" fill="#F4DBA0"/></g>'
+    b+='''<path d="M46 26V49M54 24V49M68 24V49M75 26V49" stroke="#A89A76" stroke-width="2"/>
+<path d="M69 25V48M76 27V48" stroke="#E0BE73"/>
+<path d="M43 26Q60 10 78 26Z" fill="url(#stone)"/>
+<path d="M60 15Q70 17 78 26H60Z" fill="#BAA16C"/>
+<path d="M43 27H78M44 49H78" stroke="#CDA853" stroke-width="2"/>
+<path d="M60 10V15" stroke="#CDA853" stroke-width="2"/>
+<path d="M15 326H101" stroke="#6C9BC4" opacity=".35"/>
+'''
+    if level < 4:
+        b+=f'<path d="M49 57Q58 53 68 57L75 60V86L68 88Q58 92 49 88Z M43 26Q60 10 78 26V28H43Z M44 49H78V57H44Z" fill="#142330" opacity="{.48 if level == 0 else .38}"/>'
+    return b
+for level in range(5):save(f'pharos-lit-{level}.svg',120,340,tower(level))
+save('pharos.svg',120,340,tower(4))
+emblems={
+'ent':'<path d="M35 35C29 31 29 20 36 19C46 16 51 25 45 31C42 33 44 38 39 38C36 38 35 36 36 34M36 27C34 22 42 21 43 25C44 28 39 28 39 32"/>',
+'ophtho':'<path d="M27 28Q40 14 53 28Q40 42 27 28Z"/><circle cx="40" cy="28" r="5"/><circle cx="40" cy="28" r="1.6" fill="#273039" stroke="none"/>',
+'neuro':'<path d="M40 21C37 16 31 19 32 23C26 23 26 31 30 32C28 37 35 41 40 36C45 41 52 37 50 32C55 29 52 23 48 23C49 18 43 17 40 21ZM40 21V36M32 25Q37 24 36 29M48 27Q43 26 44 31M32 33L35 34"/>',
+'peds':'<path d="M28 20V38H53"/><path d="M31 33C39 33 43 29 49 20M44 20H49V25"/>'}
+for subject,emblem in emblems.items():
+    body='''<defs>
+<linearGradient id="wood" x1="35" y1="44" x2="35" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#C29B5C"/><stop offset=".35" stop-color="#514638"/><stop offset="1" stop-color="#293E4C"/></linearGradient>
+<linearGradient id="linen" x1="29" y1="36" x2="47" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#82949D"/><stop offset=".6" stop-color="#E0CD9D"/><stop offset="1" stop-color="#F5DFAB"/></linearGradient>
+<linearGradient id="roll" x1="0" y1="15" x2="0" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#E1D6B6"/><stop offset=".4" stop-color="#ADA88F"/><stop offset="1" stop-color="#5A615C"/></linearGradient>
+</defs>
+<ellipse cx="43" cy="61" rx="35" ry="3" fill="#080D12" opacity=".55"/>
+<!-- Rigging behind furled linen; fire is above and to the right -->
+<path d="M40 7L12 46M41 7L72 44M17 18L22 46M65 18L60 46" stroke="#A8A393" opacity=".65"/>
+<path d="M40 7V49" stroke="#453C2E" stroke-width="3"/>
+<path d="M41 7V48" stroke="#CDA853"/>
+<path d="M15 16L66 14" stroke="#443B2E" stroke-width="3"/>
+<path d="M15 15L66 13" stroke="#B69A61"/>
+<!-- Sail gathered to the yard; emblem on the central hanging fold -->
+<path d="M17 17Q27 15 40 17Q54 14 64 16L64 23Q53 25 43 22Q28 25 17 22Z" fill="url(#roll)"/>
+<path d="M24 17Q40 20 57 16L55 40Q40 45 26 40Z" fill="url(#linen)"/>
+<path d="M25 20L27 39M55 19L53 39M19 19L22 20M59 19L61 18" stroke="#6D7269"/>
+<path d="M23 16L24 23M57 16L57 23" stroke="#665E47" stroke-width="2"/>
+<path d="M27 41Q41 45 55 40L57 17" stroke="#F1D296"/>
+'''+f'<g stroke="#273039" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{emblem}</g>'+'''
+<!-- Rounded merchant hull, raised stern left, inward-curled bow right -->
+<path d="M8 37C4 34 4 42 10 49C17 62 54 63 68 54C75 50 76 44 77 37C73 35 71 39 72 42L68 46C48 50 24 49 13 43L11 37Z" fill="url(#wood)" stroke="#20282C"/>
+<path d="M7 38Q5 35 7 36C13 51 53 54 70 46L75 39" stroke="#E9BE73" stroke-width="2" stroke-linecap="round"/>
+<path d="M15 49Q39 60 65 51M19 54Q40 61 59 55" stroke="#B19A6A" opacity=".45"/>
+<path d="M23 51L25 56M52 54L53 57" stroke="#242C2D"/>
+<path d="M14 45Q41 54 69 47" stroke="#111B21" stroke-width="2"/>
+<path d="M75 37Q79 34 79 38Q79 41 76 42" stroke="#CDA853" stroke-linecap="round"/>
+<!-- Steering oar at the stern -->
+<path d="M21 43L10 60" stroke="#A48A55" stroke-width="2"/>
+<path d="M11 56L15 58L10 64L6 64Z" fill="#7B735B"/>
+<path d="M15 58L10 64" stroke="#C8AF75"/>
+</svg>'''
+    save(f'ship-{subject}.svg',84,66,body.replace('</svg>',''))
+save('ship-mini.svg',22,17,'''<path d="M10 1V12" stroke="#CDA853"/>
+<path d="M4 4L17 3V7L4 8Z" fill="#A8A393"/>
+<path d="M4 4L17 3V5L4 6Z" fill="#ECE5D3"/>
+<path d="M2 10Q11 15 20 9L19 13Q11 18 4 14Z" fill="#7A7054"/>
+<path d="M2 10Q11 14 20 9" stroke="#CDA853"/>
+<path d="M5 11L2 15" stroke="#A8A393"/>''')
+save('wave-rule.svg',1312,16,'''<defs><pattern id="wave" width="32" height="16" patternUnits="userSpaceOnUse"><path d="M0 12C8 12 9 3 17 3C24 3 27 10 22 11C18 12 16 8 20 7M17 3C25 3 24 12 32 12" stroke="#CDA853" stroke-opacity=".65"/><path d="M0 15.5H32" stroke="#A8A393" stroke-opacity=".22"/></pattern></defs>
+<path d="M0 0H1312V16H0Z" fill="url(#wave)"/>''')
+save('gauge.svg',418,8,'''<defs><linearGradient id="fill"><stop stop-color="#796338"/><stop offset=".85" stop-color="#CDA853"/><stop offset="1" stop-color="#E9B866"/></linearGradient><linearGradient id="channel" x2="0" y2="1"><stop stop-color="#0A1016"/><stop offset="1" stop-color="#2D3942"/></linearGradient></defs>
+<rect x=".5" y=".5" width="417" height="7" rx="3.5" fill="url(#channel)" stroke="#3C4549"/>
+<!-- 418 × .41 = 171.38; fill endpoint retains the exact percentage. -->
+<path d="M4 1H171.38V7H4A3 3 0 0 1 4 1Z" fill="url(#fill)"/>
+<path d="M4 1.5H170.38" stroke="#ECE5D3" opacity=".28"/>
+<path d="M170.38 2V6" stroke="#F0D394" stroke-width="2"/>''')
+files=[('pharos.svg',120,340)]+[(f'pharos-lit-{i}.svg',120,340) for i in range(5)]+[(f'ship-{s}.svg',84,66) for s in emblems]+[('ship-mini.svg',22,17),('wave-rule.svg',1312,16),('gauge.svg',418,8)]
+head='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Herophilus · Harbour icon study C</title><style>
+*{box-sizing:border-box}body{margin:0;background:#12171C;color:#ECE5D3;font-family:Georgia,serif}h1,h2,p{margin:0}header{height:100px;padding:20px 64px}h1{font-size:25px;font-weight:400}p{color:#A8A393;font:14px/1.6 system-ui;margin-top:12px}.scene{position:relative;width:1440px;height:800px;background:linear-gradient(#12171C33,#12171C33),url('ref/harbour-painting.png') center/cover}.nav{position:absolute;left:64px;top:30px;color:#CDA853;letter-spacing:2px}.rule{position:absolute;left:64px;top:78px}.panel{position:absolute;left:64px;top:100px;width:820px;height:620px;background:#12171Cbd;border:1px solid #a8a39324;border-radius:8px}.mastery{position:absolute;left:32px;top:30px}.mastery strong{display:block;color:#CDA853;font-size:56px;font-weight:400}.tower{position:absolute;left:410px;top:72px}.water{position:absolute;left:0;right:0;bottom:0;height:210px;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 51px,#6c9bc455 52px,transparent 54px),linear-gradient(#6c9bc418,#6c9bc42b);border-top:1px solid #6c9bc444}.boat{position:absolute;text-align:center}.boat img{display:block}.boat:after{content:"";position:absolute;left:4px;top:59px;width:78px;height:3px;border-top:1px solid #a8a39388;border-bottom:1px solid #6c9bc455;border-radius:50%}.boat small{display:block;color:#ECE5D3;font:11px system-ui;padding:0 4px;text-shadow:0 1px 3px #080D12}.rows{position:absolute;left:916px;top:100px;width:460px}.row{background:#1b222aeb;border:1px solid #a8a39324;padding:20px;margin-bottom:22px;border-radius:8px}.row h2{font-size:24px;font-weight:400}.row .track{display:block;margin:16px 0}.row small{font:13px system-ui;color:#A8A393;display:flex;gap:8px;align-items:center}.levelstrip{position:absolute;left:64px;top:742px;font:12px system-ui;color:#A8A393}.catalog{padding:36px 64px}.native{display:flex;gap:30px;align-items:end;flex-wrap:wrap;margin-top:28px}.tile{margin:0}.tile figcaption{font:12px/1.5 system-ui;color:#A8A393;margin-top:12px}.inspection{padding:40px 64px;background:#12171C}.inspection figure{margin:36px 0 64px}.inspection img{display:block;max-width:none}.inspection figcaption{font:14px system-ui;color:#A8A393;margin-bottom:18px}.scroll{overflow:auto;border-top:1px solid #a8a39322}img{object-fit:contain}
+</style><header><h1>Pharos at Night · C / game icons with light</h1><p>Original vector study · proposed ships 84 × 66 · tower 120 × 340 · light track 418 × 8</p></header><main><section class="scene" aria-label="Harbour placement at 1440 by 900"><div class="nav">HEROPHILUS</div><img class="rule" src="svg/wave-rule.svg" alt="Running wave ornament"><div class="panel"><div class="mastery"><p>Overall mastery</p><strong>30%</strong><p>The tower lights from the base as you master questions.</p></div><img class="tower" src="svg/pharos-lit-2.svg" alt="Pharos, mastery level two"><div class="water"></div>'''
+for s,label,x,y in [('ent','ENT',85,403),('peds','Pediatrics',310,403),('ophtho','Ophthalmology',215,457),('neuro','Neuropsychiatry',65,511)]:head+=f'<div class="boat" style="left:{x}px;top:{y}px"><img src="svg/ship-{s}.svg" alt="{label} ship"><small>{label}</small></div>'
+head+='</div><div class="rows">'
+for label in ['ENT','Ophthalmology','Neuropsychiatry','Pediatrics']:head+=f'<article class="row"><h2>{label}</h2><img class="track" src="svg/gauge.svg" alt="41 percent light track"><small><img src="svg/ship-mini.svg" alt="">Ships arriving for review</small></article>'
+head+='</div><p class="levelstrip">Placement study · sample tracks all show 41% · complete native-size asset inventory below</p></section><section class="catalog"><h2>Every asset · display size</h2><p>All six tower exports share the same silhouette. The default tower equals level 4. Levels below progress from 0 to 4.</p><div class="native">'
+for name,w,h in files:head+=f'<figure class="tile"><img src="svg/{name}" width="{w}" height="{h}" alt="{name}"><figcaption>{name} · {w} × {h}</figcaption></figure>'
+head+='</div></section><section class="inspection"><h2>Every asset · 4× inspection</h2><p>Exact four-times dimensions; wide ornaments scroll horizontally.</p>'
+for name,w,h in files:head+=f'<figure><figcaption>{name} · 4×</figcaption><div class="scroll"><img src="svg/{name}" width="{w*4}" height="{h*4}" alt="{name} enlarged"></div></figure>'
+head+='</section></main></html>'
+# Catalogue also sits on the same harbour artwork, as required for all display-size exports.
+head=head.replace('.catalog{padding:36px 64px}',".catalog{padding:36px 64px;background:linear-gradient(#12171C88,#12171C88),url('ref/harbour-painting.png') center/cover}")
+Path('preview.html').write_text(head,encoding='utf-8')
+print('Wrote',len(files),'SVGs and preview.html')
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"import importlib.util; print({m:bool(importlib.util.find_spec(m)) for m in ['cairosvg','PIL','playwright']})\"" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c
+ succeeded in 11ms:
+apply patch
+patch: completed
+D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c\build-assets.py
+diff --git a/progress/redesign-2026-12/icons-c/build-assets.py b/progress/redesign-2026-12/icons-c/build-assets.py
+index 690bff77afe8bc7943b372ad952e6961e7b71139..fbcf9d6564ff1b1914f2ece457f5a4c68f8d1042
+--- a/progress/redesign-2026-12/icons-c/build-assets.py
++++ b/progress/redesign-2026-12/icons-c/build-assets.py
+@@ -14,7 +14,10 @@
+   <filter id="soft" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation=".5"/></filter>
+   <clipPath id="masonry"><path d="M29 176H80L87 316H21Z M46 99H70L77 163H39Z M49 56H68V87H49Z"/></clipPath>
+ </defs>'''
+-    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
++    # Each tier needs its own full tonal range, independent of tier width.
++    for name,left,right in [('baseWarm',21,87),('midWarm',39,77),('topWarm',49,68)]:
++        defs=defs.replace('</defs>',f'<linearGradient id="{name}" x1="{left}" y1="0" x2="{right}" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#493E30"/><stop offset=".28" stop-color="#95713C"/><stop offset=".68" stop-color="#F2D99C"/><stop offset=".83" stop-color="#DCC18A"/><stop offset="1" stop-color="#A88A52"/></linearGradient></defs>')
++    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
+ <!-- Square limestone podium and tapered square first tier -->
+ <path d="M10 318H100L112 326V332H10Z" fill="#303C45"/>
+ <path d="M10 318H100V325H10Z" fill="url(#stone)"/>
+@@ -30,15 +33,20 @@
+ <path d="M68 56Q75 57 75 60V86L68 87Z" fill="url(#side)"/>'''
+     if level:
+         cut={1:253,2:176,3:99,4:56}[level]
+-        b+=f'\n<g clip-path="url(#masonry)"><rect x="18" y="{cut}" width="72" height="{318-cut}" fill="url(#warm)" opacity=".88"/><path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
++        b+='\n<g clip-path="url(#masonry)">'
++        for name,top,bottom in [('baseWarm',176,318),('midWarm',99,164),('topWarm',56,90)]:
++            start=max(cut,top)
++            if start<bottom:
++                b+=f'<rect x="18" y="{start}" width="72" height="{bottom-start}" fill="url(#{name})" opacity=".88"/>'
++        b+=f'<path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
+     b+='\n<g clip-path="url(#masonry)" stroke="#242F34" stroke-opacity=".43">'
+     for i,y in enumerate(range(63,317,10)):
+         b+=f'<path d="M18 {y}.5H90"/>'
+         for x in ([35,59,82] if i%2 else [24,47,71]): b+=f'<path d="M{x}.5 {y-9}V{y}" opacity=".58"/>'
+     b+='</g>\n'
+     b+='''<!-- Sparse stone variation, recesses and cornice contact shadows -->
+-<g clip-path="url(#masonry)"><path d="M18 177H90V191H18Z M35 99H85V113H35Z M46 56H76V65H46Z" fill="url(#ao)"/></g>
+-<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#475963" stroke-opacity=".5" filter="url(#soft)"/>
++<g clip-path="url(#masonry)" fill="url(#ao)"><path d="M18 177H90V189H18Z"/><path d="M35 101H85V112H35Z"/><path d="M46 57H76V65H46Z"/></g>
++<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#12171C" stroke-width="2" stroke-opacity=".7" filter="url(#soft)"/>
+ <path d="M54 315V295Q54 286 60 283Q66 286 66 295V315Z" fill="#182229"/>
+ <path d="M61 286Q66 289 66 295V315" stroke="#CDA853" opacity=".6"/>
+ <path d="M56 223V211Q59 207 62 211V223Z M56 143V132Q59 129 62 132V143Z M57 78V66Q60 63 63 66V78Z" fill="#273237"/>
+@@ -71,7 +79,7 @@
+ for level in range(5):save(f'pharos-lit-{level}.svg',120,340,tower(level))
+ save('pharos.svg',120,340,tower(4))
+ emblems={
+-'ent':'<path d="M35 35C29 31 29 20 36 19C46 16 51 25 45 31C42 33 44 38 39 38C36 38 35 36 36 34M36 27C34 22 42 21 43 25C44 28 39 28 39 32"/>',
++'ent':'<path d="M33 22C36 16 47 17 49 24C51 31 46 38 40 39C37 40 34 38 34 35M35 25C38 21 44 22 45 26C46 30 42 33 39 32L38 29"/>',
+ 'ophtho':'<path d="M27 28Q40 14 53 28Q40 42 27 28Z"/><circle cx="40" cy="28" r="5"/><circle cx="40" cy="28" r="1.6" fill="#273039" stroke="none"/>',
+ 'neuro':'<path d="M40 21C37 16 31 19 32 23C26 23 26 31 30 32C28 37 35 41 40 36C45 41 52 37 50 32C55 29 52 23 48 23C49 18 43 17 40 21ZM40 21V36M32 25Q37 24 36 29M48 27Q43 26 44 31M32 33L35 34"/>',
+ 'peds':'<path d="M28 20V38H53"/><path d="M31 33C39 33 43 29 49 20M44 20H49V25"/>'}
+
+diff --git a/progress/redesign-2026-12/icons-c/build-assets.py b/progress/redesign-2026-12/icons-c/build-assets.py
+index 690bff77afe8bc7943b372ad952e6961e7b71139..fbcf9d6564ff1b1914f2ece457f5a4c68f8d1042
+--- a/progress/redesign-2026-12/icons-c/build-assets.py
++++ b/progress/redesign-2026-12/icons-c/build-assets.py
+@@ -14,7 +14,10 @@
+   <filter id="soft" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation=".5"/></filter>
+   <clipPath id="masonry"><path d="M29 176H80L87 316H21Z M46 99H70L77 163H39Z M49 56H68V87H49Z"/></clipPath>
+ </defs>'''
+-    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
++    # Each tier needs its own full tonal range, independent of tier width.
++    for name,left,right in [('baseWarm',21,87),('midWarm',39,77),('topWarm',49,68)]:
++        defs=defs.replace('</defs>',f'<linearGradient id="{name}" x1="{left}" y1="0" x2="{right}" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#493E30"/><stop offset=".28" stop-color="#95713C"/><stop offset=".68" stop-color="#F2D99C"/><stop offset=".83" stop-color="#DCC18A"/><stop offset="1" stop-color="#A88A52"/></linearGradient></defs>')
++    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
+ <!-- Square limestone podium and tapered square first tier -->
+ <path d="M10 318H100L112 326V332H10Z" fill="#303C45"/>
+ <path d="M10 318H100V325H10Z" fill="url(#stone)"/>
+@@ -30,15 +33,20 @@
+ <path d="M68 56Q75 57 75 60V86L68 87Z" fill="url(#side)"/>'''
+     if level:
+         cut={1:253,2:176,3:99,4:56}[level]
+-        b+=f'\n<g clip-path="url(#masonry)"><rect x="18" y="{cut}" width="72" height="{318-cut}" fill="url(#warm)" opacity=".88"/><path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
++        b+='\n<g clip-path="url(#masonry)">'
++        for name,top,bottom in [('baseWarm',176,318),('midWarm',99,164),('topWarm',56,90)]:
++            start=max(cut,top)
++            if start<bottom:
++                b+=f'<rect x="18" y="{start}" width="72" height="{bottom-start}" fill="url(#{name})" opacity=".88"/>'
++        b+=f'<path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
+     b+='\n<g clip-path="url(#masonry)" stroke="#242F34" stroke-opacity=".43">'
+     for i,y in enumerate(range(63,317,10)):
+         b+=f'<path d="M18 {y}.5H90"/>'
+         for x in ([35,59,82] if i%2 else [24,47,71]): b+=f'<path d="M{x}.5 {y-9}V{y}" opacity=".58"/>'
+     b+='</g>\n'
+     b+='''<!-- Sparse stone variation, recesses and cornice contact shadows -->
+-<g clip-path="url(#masonry)"><path d="M18 177H90V191H18Z M35 99H85V113H35Z M46 56H76V65H46Z" fill="url(#ao)"/></g>
+-<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#475963" stroke-opacity=".5" filter="url(#soft)"/>
++<g clip-path="url(#masonry)" fill="url(#ao)"><path d="M18 177H90V189H18Z"/><path d="M35 101H85V112H35Z"/><path d="M46 57H76V65H46Z"/></g>
++<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#12171C" stroke-width="2" stroke-opacity=".7" filter="url(#soft)"/>
+ <path d="M54 315V295Q54 286 60 283Q66 286 66 295V315Z" fill="#182229"/>
+ <path d="M61 286Q66 289 66 295V315" stroke="#CDA853" opacity=".6"/>
+ <path d="M56 223V211Q59 207 62 211V223Z M56 143V132Q59 129 62 132V143Z M57 78V66Q60 63 63 66V78Z" fill="#273237"/>
+@@ -71,7 +79,7 @@
+ for level in range(5):save(f'pharos-lit-{level}.svg',120,340,tower(level))
+ save('pharos.svg',120,340,tower(4))
+ emblems={
+-'ent':'<path d="M35 35C29 31 29 20 36 19C46 16 51 25 45 31C42 33 44 38 39 38C36 38 35 36 36 34M36 27C34 22 42 21 43 25C44 28 39 28 39 32"/>',
++'ent':'<path d="M33 22C36 16 47 17 49 24C51 31 46 38 40 39C37 40 34 38 34 35M35 25C38 21 44 22 45 26C46 30 42 33 39 32L38 29"/>',
+ 'ophtho':'<path d="M27 28Q40 14 53 28Q40 42 27 28Z"/><circle cx="40" cy="28" r="5"/><circle cx="40" cy="28" r="1.6" fill="#273039" stroke="none"/>',
+ 'neuro':'<path d="M40 21C37 16 31 19 32 23C26 23 26 31 30 32C28 37 35 41 40 36C45 41 52 37 50 32C55 29 52 23 48 23C49 18 43 17 40 21ZM40 21V36M32 25Q37 24 36 29M48 27Q43 26 44 31M32 33L35 34"/>',
+ 'peds':'<path d="M28 20V38H53"/><path d="M31 33C39 33 43 29 49 20M44 20H49V25"/>'}
+
+codex
+The supplied renders show the ear’s question-mark shape and the left-heavy ship placement. I also found why the tower shading stayed flat: one gradient spans all three tier widths, and one contact-shadow gradient spans all tier junctions. I’m giving each tier its own tonal range and shadow while keeping the mastery cutoffs and lantern opacities unchanged.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+p=Path('build-assets.py')
+s=p.read_text(encoding='utf-8')
+s=s.replace('stop-opacity=\".65\"/><stop offset=\"1\" stop-color=\"#080F16\"','stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#080F16\"')
+s=s.replace('x1=\"35\" y1=\"44\" x2=\"35\" y2=\"62\"','x1=\"14\" y1=\"60\" x2=\"70\" y2=\"37\"').replace('<stop stop-color=\"#C29B5C\"/><stop offset=\".35\" stop-color=\"#514638\"/><stop offset=\"1\" stop-color=\"#293E4C\"/>','<stop stop-color=\"#293E4C\"/><stop offset=\".45\" stop-color=\"#414B4E\"/><stop offset=\".72\" stop-color=\"#82633D\"/><stop offset=\"1\" stop-color=\"#D7AF69\"/>')
+s=s.replace('x1=\"29\" y1=\"36\" x2=\"47\" y2=\"17\"','x1=\"27\" y1=\"39\" x2=\"55\" y2=\"18\"').replace('<stop stop-color=\"#82949D\"/><stop offset=\".6\" stop-color=\"#E0CD9D\"/><stop offset=\"1\" stop-color=\"#F5DFAB\"/>','<stop stop-color=\"#63869E\"/><stop offset=\".38\" stop-color=\"#A6B6BB\"/><stop offset=\".7\" stop-color=\"#DED0A8\"/><stop offset=\"1\" stop-color=\"#FFE6AD\"/>')
+s=s.replace('<linearGradient id=\"roll\"','<linearGradient id=\"rim\" x1=\"7\" y1=\"48\" x2=\"75\" y2=\"38\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#6C9BC4\"/><stop offset=\".45\" stop-color=\"#A8A393\"/><stop offset=\".75\" stop-color=\"#E9BE73\"/><stop offset=\"1\" stop-color=\"#FFE0A0\"/></linearGradient>\\n<linearGradient id=\"roll\"')
+s=s.replace('<path d=\"M41 7V48\" stroke=\"#CDA853\"/>','<path d=\"M41 7V48\" stroke=\"#E9BE73\" stroke-width=\"1.5\"/>')
+s=s.replace('<path d=\"M15 15L66 13\" stroke=\"#B69A61\"/>','<path d=\"M15 15L66 13\" stroke=\"url(#rim)\" stroke-width=\"1.5\"/>')
+s=s.replace('<path d=\"M27 41Q41 45 55 40L57 17\" stroke=\"#F1D296\"/>','<path d=\"M40 43Q49 43 55 40L57 17L48 18\" stroke=\"#F1D296\" stroke-width=\"1.75\"/>')
+s=s.replace('stroke=\"#E9BE73\" stroke-width=\"2\" stroke-linecap=\"round\"','stroke=\"url(#rim)\" stroke-width=\"2\" stroke-linecap=\"round\"')
+s=s.replace('stroke=\"#CDA853\" stroke-linecap=\"round\"','stroke=\"#F1D296\" stroke-width=\"1.5\" stroke-linecap=\"round\"')
+s=s.replace(\"('ent','ENT',85,403),('peds','Pediatrics',310,403),('ophtho','Ophthalmology',215,457),('neuro','Neuropsychiatry',65,511)\",\"('ent','ENT',215,403),('peds','Pediatrics',555,403),('ophtho','Ophthalmology',410,457),('neuro','Neuropsychiatry',690,511)\")
+s=s.replace('fill=\"#A8A393\"/>\\n<path d=\"M4 4L17 3V5L4 6Z\" fill=\"#ECE5D3\"','fill=\"#7893A5\"/>\\n<path d=\"M4 4L17 3V5L4 6Z\" fill=\"#E6D4A5\"')
+s=s.replace('<path d=\"M2 10Q11 14 20 9\" stroke=\"#CDA853\"/>','<path d=\"M2 10Q11 14 20 9\" stroke=\"#8DA5B1\"/><path d=\"M11 12Q16 12 20 9\" stroke=\"#E9BE73\" stroke-width=\"1.5\"/>')
+p.write_text(s,encoding='utf-8')
+'@ | python -
+python build-assets.py" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c
+ succeeded in 165ms:
+Wrote 13 SVGs and preview.html
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Command inkscape,magick,chrome,msedge,resvg -ErrorAction SilentlyContinue | Select-Object Name,Source; python -c \"import importlib.util; print({m:bool(importlib.util.find_spec(m)) for m in ['reportlab','svglib']})\"" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c
+ succeeded in 279ms:
+{'reportlab': True, 'svglib': False}
+
+diff --git a/progress/redesign-2026-12/icons-c/build-assets.py b/progress/redesign-2026-12/icons-c/build-assets.py
+index 690bff77afe8bc7943b372ad952e6961e7b71139..fbcf9d6564ff1b1914f2ece457f5a4c68f8d1042
+--- a/progress/redesign-2026-12/icons-c/build-assets.py
++++ b/progress/redesign-2026-12/icons-c/build-assets.py
+@@ -14,7 +14,10 @@
+   <filter id="soft" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation=".5"/></filter>
+   <clipPath id="masonry"><path d="M29 176H80L87 316H21Z M46 99H70L77 163H39Z M49 56H68V87H49Z"/></clipPath>
+ </defs>'''
+-    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
++    # Each tier needs its own full tonal range, independent of tier width.
++    for name,left,right in [('baseWarm',21,87),('midWarm',39,77),('topWarm',49,68)]:
++        defs=defs.replace('</defs>',f'<linearGradient id="{name}" x1="{left}" y1="0" x2="{right}" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#493E30"/><stop offset=".28" stop-color="#95713C"/><stop offset=".68" stop-color="#F2D99C"/><stop offset=".83" stop-color="#DCC18A"/><stop offset="1" stop-color="#A88A52"/></linearGradient></defs>')
++    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
+ <!-- Square limestone podium and tapered square first tier -->
+ <path d="M10 318H100L112 326V332H10Z" fill="#303C45"/>
+ <path d="M10 318H100V325H10Z" fill="url(#stone)"/>
+@@ -30,15 +33,20 @@
+ <path d="M68 56Q75 57 75 60V86L68 87Z" fill="url(#side)"/>'''
+     if level:
+         cut={1:253,2:176,3:99,4:56}[level]
+-        b+=f'\n<g clip-path="url(#masonry)"><rect x="18" y="{cut}" width="72" height="{318-cut}" fill="url(#warm)" opacity=".88"/><path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
++        b+='\n<g clip-path="url(#masonry)">'
++        for name,top,bottom in [('baseWarm',176,318),('midWarm',99,164),('topWarm',56,90)]:
++            start=max(cut,top)
++            if start<bottom:
++                b+=f'<rect x="18" y="{start}" width="72" height="{bottom-start}" fill="url(#{name})" opacity=".88"/>'
++        b+=f'<path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
+     b+='\n<g clip-path="url(#masonry)" stroke="#242F34" stroke-opacity=".43">'
+     for i,y in enumerate(range(63,317,10)):
+         b+=f'<path d="M18 {y}.5H90"/>'
+         for x in ([35,59,82] if i%2 else [24,47,71]): b+=f'<path d="M{x}.5 {y-9}V{y}" opacity=".58"/>'
+     b+='</g>\n'
+     b+='''<!-- Sparse stone variation, recesses and cornice contact shadows -->
+-<g clip-path="url(#masonry)"><path d="M18 177H90V191H18Z M35 99H85V113H35Z M46 56H76V65H46Z" fill="url(#ao)"/></g>
+-<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#475963" stroke-opacity=".5" filter="url(#soft)"/>
++<g clip-path="url(#masonry)" fill="url(#ao)"><path d="M18 177H90V189H18Z"/><path d="M35 101H85V112H35Z"/><path d="M46 57H76V65H46Z"/></g>
++<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#12171C" stroke-width="2" stroke-opacity=".7" filter="url(#soft)"/>
+ <path d="M54 315V295Q54 286 60 283Q66 286 66 295V315Z" fill="#182229"/>
+ <path d="M61 286Q66 289 66 295V315" stroke="#CDA853" opacity=".6"/>
+ <path d="M56 223V211Q59 207 62 211V223Z M56 143V132Q59 129 62 132V143Z M57 78V66Q60 63 63 66V78Z" fill="#273237"/>
+@@ -71,7 +79,7 @@
+ for level in range(5):save(f'pharos-lit-{level}.svg',120,340,tower(level))
+ save('pharos.svg',120,340,tower(4))
+ emblems={
+-'ent':'<path d="M35 35C29 31 29 20 36 19C46 16 51 25 45 31C42 33 44 38 39 38C36 38 35 36 36 34M36 27C34 22 42 21 43 25C44 28 39 28 39 32"/>',
++'ent':'<path d="M33 22C36 16 47 17 49 24C51 31 46 38 40 39C37 40 34 38 34 35M35 25C38 21 44 22 45 26C46 30 42 33 39 32L38 29"/>',
+ 'ophtho':'<path d="M27 28Q40 14 53 28Q40 42 27 28Z"/><circle cx="40" cy="28" r="5"/><circle cx="40" cy="28" r="1.6" fill="#273039" stroke="none"/>',
+ 'neuro':'<path d="M40 21C37 16 31 19 32 23C26 23 26 31 30 32C28 37 35 41 40 36C45 41 52 37 50 32C55 29 52 23 48 23C49 18 43 17 40 21ZM40 21V36M32 25Q37 24 36 29M48 27Q43 26 44 31M32 33L35 34"/>',
+ 'peds':'<path d="M28 20V38H53"/><path d="M31 33C39 33 43 29 49 20M44 20H49V25"/>'}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$browserPath = '"'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'; if (Test-Path -LiteralPath "'$browserPath) { & $browserPath --headless --disable-gpu --no-sandbox --disable-software-rasterizer --no-first-run --user-data-dir="D:'"\\claude os\\Medical school\\Herophilus\\progress\\redesign-2026-12\\icons-c\\render\\chrome-round3\" --screenshot=\"D:\\claude os\\Medical school\\Herophilus\\progress\\redesign-2026-12\\icons-c\\render\\composition-r3.png\" --window-size=1440,900 \"file:///D:/claude%20os/Medical%20school/Herophilus/progress/redesign-2026-12/icons-c/preview.html\" }" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c
+ succeeded in 930ms:
+[29180:22760:1214/192312.391:ERROR:components\os_crypt\async\browser\os_crypt_win.cc:63] Failed to encrypt: The system cannot find the file specified. (0x2)
+[29180:27052:1214/192312.417:ERROR:chrome\installer\util\google_update_settings_win.cc:272] Failed opening key Software\Google\Update\ClientStateMedium\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5
+[29180:27820:1214/192312.505:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:100] Encryption is not available.
+[29180:34516:1214/192312.520:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:100] Encryption is not available.
+840898 bytes written to file D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c\render\composition-r3.png
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+import xml.etree.ElementTree as ET
+import re
+files=list(Path('svg').glob('*.svg'))
+for p in files:
+ root=ET.fromstring(p.read_text())
+ ids={e.get('id') for e in root.iter() if e.get('id')}
+ assert not any(e.tag.split('}')[-1] in ['text','image','script','foreignObject'] for e in root.iter()),p
+ assert set(re.findall(r'url\\(#(["'^)]*)'"\\)',p.read_text())) <= ids,p
+levels=[Path(f'svg/pharos-lit-{i}.svg').read_bytes() for i in range(5)]
+assert len(set(levels))==5
+assert Path('svg/pharos.svg').read_bytes()==levels[4]
+for i,cut in [(1,253),(2,176),(3,99),(4,56)]:
+ assert f'M18 {cut+1}H90' in levels[i].decode()
+print(f'Parsed {len(files)} SVGs; prohibited elements absent; paint references resolve; five distinct levels; default equals level 4; mastery cutoffs retained.')
+print('Round 3 screenshot exists:',Path('render/composition-r3.png').exists())
+'@ | python -" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c
+ succeeded in 116ms:
+Parsed 13 SVGs; prohibited elements absent; paint references resolve; five distinct levels; default equals level 4; mastery cutoffs retained.
+Round 3 screenshot exists: True
+
+diff --git a/progress/redesign-2026-12/icons-c/build-assets.py b/progress/redesign-2026-12/icons-c/build-assets.py
+index 690bff77afe8bc7943b372ad952e6961e7b71139..fbcf9d6564ff1b1914f2ece457f5a4c68f8d1042
+--- a/progress/redesign-2026-12/icons-c/build-assets.py
++++ b/progress/redesign-2026-12/icons-c/build-assets.py
+@@ -14,7 +14,10 @@
+   <filter id="soft" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation=".5"/></filter>
+   <clipPath id="masonry"><path d="M29 176H80L87 316H21Z M46 99H70L77 163H39Z M49 56H68V87H49Z"/></clipPath>
+ </defs>'''
+-    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
++    # Each tier needs its own full tonal range, independent of tier width.
++    for name,left,right in [('baseWarm',21,87),('midWarm',39,77),('topWarm',49,68)]:
++        defs=defs.replace('</defs>',f'<linearGradient id="{name}" x1="{left}" y1="0" x2="{right}" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#493E30"/><stop offset=".28" stop-color="#95713C"/><stop offset=".68" stop-color="#F2D99C"/><stop offset=".83" stop-color="#DCC18A"/><stop offset="1" stop-color="#A88A52"/></linearGradient></defs>')
++    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
+ <!-- Square limestone podium and tapered square first tier -->
+ <path d="M10 318H100L112 326V332H10Z" fill="#303C45"/>
+ <path d="M10 318H100V325H10Z" fill="url(#stone)"/>
+@@ -30,15 +33,20 @@
+ <path d="M68 56Q75 57 75 60V86L68 87Z" fill="url(#side)"/>'''
+     if level:
+         cut={1:253,2:176,3:99,4:56}[level]
+-        b+=f'\n<g clip-path="url(#masonry)"><rect x="18" y="{cut}" width="72" height="{318-cut}" fill="url(#warm)" opacity=".88"/><path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
++        b+='\n<g clip-path="url(#masonry)">'
++        for name,top,bottom in [('baseWarm',176,318),('midWarm',99,164),('topWarm',56,90)]:
++            start=max(cut,top)
++            if start<bottom:
++                b+=f'<rect x="18" y="{start}" width="72" height="{bottom-start}" fill="url(#{name})" opacity=".88"/>'
++        b+=f'<path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
+     b+='\n<g clip-path="url(#masonry)" stroke="#242F34" stroke-opacity=".43">'
+     for i,y in enumerate(range(63,317,10)):
+         b+=f'<path d="M18 {y}.5H90"/>'
+         for x in ([35,59,82] if i%2 else [24,47,71]): b+=f'<path d="M{x}.5 {y-9}V{y}" opacity=".58"/>'
+     b+='</g>\n'
+     b+='''<!-- Sparse stone variation, recesses and cornice contact shadows -->
+-<g clip-path="url(#masonry)"><path d="M18 177H90V191H18Z M35 99H85V113H35Z M46 56H76V65H46Z" fill="url(#ao)"/></g>
+-<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#475963" stroke-opacity=".5" filter="url(#soft)"/>
++<g clip-path="url(#masonry)" fill="url(#ao)"><path d="M18 177H90V189H18Z"/><path d="M35 101H85V112H35Z"/><path d="M46 57H76V65H46Z"/></g>
++<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#12171C" stroke-width="2" stroke-opacity=".7" filter="url(#soft)"/>
+ <path d="M54 315V295Q54 286 60 283Q66 286 66 295V315Z" fill="#182229"/>
+ <path d="M61 286Q66 289 66 295V315" stroke="#CDA853" opacity=".6"/>
+ <path d="M56 223V211Q59 207 62 211V223Z M56 143V132Q59 129 62 132V143Z M57 78V66Q60 63 63 66V78Z" fill="#273237"/>
+@@ -71,7 +79,7 @@
+ for level in range(5):save(f'pharos-lit-{level}.svg',120,340,tower(level))
+ save('pharos.svg',120,340,tower(4))
+ emblems={
+-'ent':'<path d="M35 35C29 31 29 20 36 19C46 16 51 25 45 31C42 33 44 38 39 38C36 38 35 36 36 34M36 27C34 22 42 21 43 25C44 28 39 28 39 32"/>',
++'ent':'<path d="M33 22C36 16 47 17 49 24C51 31 46 38 40 39C37 40 34 38 34 35M35 25C38 21 44 22 45 26C46 30 42 33 39 32L38 29"/>',
+ 'ophtho':'<path d="M27 28Q40 14 53 28Q40 42 27 28Z"/><circle cx="40" cy="28" r="5"/><circle cx="40" cy="28" r="1.6" fill="#273039" stroke="none"/>',
+ 'neuro':'<path d="M40 21C37 16 31 19 32 23C26 23 26 31 30 32C28 37 35 41 40 36C45 41 52 37 50 32C55 29 52 23 48 23C49 18 43 17 40 21ZM40 21V36M32 25Q37 24 36 29M48 27Q43 26 44 31M32 33L35 34"/>',
+ 'peds':'<path d="M28 20V38H53"/><path d="M31 33C39 33 43 29 49 20M44 20H49V25"/>'}
+
+diff --git a/progress/redesign-2026-12/icons-c/build-assets.py b/progress/redesign-2026-12/icons-c/build-assets.py
+index 690bff77afe8bc7943b372ad952e6961e7b71139..fbcf9d6564ff1b1914f2ece457f5a4c68f8d1042
+--- a/progress/redesign-2026-12/icons-c/build-assets.py
++++ b/progress/redesign-2026-12/icons-c/build-assets.py
+@@ -14,7 +14,10 @@
+   <filter id="soft" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation=".5"/></filter>
+   <clipPath id="masonry"><path d="M29 176H80L87 316H21Z M46 99H70L77 163H39Z M49 56H68V87H49Z"/></clipPath>
+ </defs>'''
+-    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
++    # Each tier needs its own full tonal range, independent of tier width.
++    for name,left,right in [('baseWarm',21,87),('midWarm',39,77),('topWarm',49,68)]:
++        defs=defs.replace('</defs>',f'<linearGradient id="{name}" x1="{left}" y1="0" x2="{right}" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#493E30"/><stop offset=".28" stop-color="#95713C"/><stop offset=".68" stop-color="#F2D99C"/><stop offset=".83" stop-color="#DCC18A"/><stop offset="1" stop-color="#A88A52"/></linearGradient></defs>')
++    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
+ <!-- Square limestone podium and tapered square first tier -->
+ <path d="M10 318H100L112 326V332H10Z" fill="#303C45"/>
+ <path d="M10 318H100V325H10Z" fill="url(#stone)"/>
+@@ -30,15 +33,20 @@
+ <path d="M68 56Q75 57 75 60V86L68 87Z" fill="url(#side)"/>'''
+     if level:
+         cut={1:253,2:176,3:99,4:56}[level]
+-        b+=f'\n<g clip-path="url(#masonry)"><rect x="18" y="{cut}" width="72" height="{318-cut}" fill="url(#warm)" opacity=".88"/><path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
++        b+='\n<g clip-path="url(#masonry)">'
++        for name,top,bottom in [('baseWarm',176,318),('midWarm',99,164),('topWarm',56,90)]:
++            start=max(cut,top)
++            if start<bottom:
++                b+=f'<rect x="18" y="{start}" width="72" height="{bottom-start}" fill="url(#{name})" opacity=".88"/>'
++        b+=f'<path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
+     b+='\n<g clip-path="url(#masonry)" stroke="#242F34" stroke-opacity=".43">'
+     for i,y in enumerate(range(63,317,10)):
+         b+=f'<path d="M18 {y}.5H90"/>'
+         for x in ([35,59,82] if i%2 else [24,47,71]): b+=f'<path d="M{x}.5 {y-9}V{y}" opacity=".58"/>'
+     b+='</g>\n'
+     b+='''<!-- Sparse stone variation, recesses and cornice contact shadows -->
+-<g clip-path="url(#masonry)"><path d="M18 177H90V191H18Z M35 99H85V113H35Z M46 56H76V65H46Z" fill="url(#ao)"/></g>
+-<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#475963" stroke-opacity=".5" filter="url(#soft)"/>
++<g clip-path="url(#masonry)" fill="url(#ao)"><path d="M18 177H90V189H18Z"/><path d="M35 101H85V112H35Z"/><path d="M46 57H76V65H46Z"/></g>
++<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#12171C" stroke-width="2" stroke-opacity=".7" filter="url(#soft)"/>
+ <path d="M54 315V295Q54 286 60 283Q66 286 66 295V315Z" fill="#182229"/>
+ <path d="M61 286Q66 289 66 295V315" stroke="#CDA853" opacity=".6"/>
+ <path d="M56 223V211Q59 207 62 211V223Z M56 143V132Q59 129 62 132V143Z M57 78V66Q60 63 63 66V78Z" fill="#273237"/>
+@@ -71,7 +79,7 @@
+ for level in range(5):save(f'pharos-lit-{level}.svg',120,340,tower(level))
+ save('pharos.svg',120,340,tower(4))
+ emblems={
+-'ent':'<path d="M35 35C29 31 29 20 36 19C46 16 51 25 45 31C42 33 44 38 39 38C36 38 35 36 36 34M36 27C34 22 42 21 43 25C44 28 39 28 39 32"/>',
++'ent':'<path d="M33 22C36 16 47 17 49 24C51 31 46 38 40 39C37 40 34 38 34 35M35 25C38 21 44 22 45 26C46 30 42 33 39 32L38 29"/>',
+ 'ophtho':'<path d="M27 28Q40 14 53 28Q40 42 27 28Z"/><circle cx="40" cy="28" r="5"/><circle cx="40" cy="28" r="1.6" fill="#273039" stroke="none"/>',
+ 'neuro':'<path d="M40 21C37 16 31 19 32 23C26 23 26 31 30 32C28 37 35 41 40 36C45 41 52 37 50 32C55 29 52 23 48 23C49 18 43 17 40 21ZM40 21V36M32 25Q37 24 36 29M48 27Q43 26 44 31M32 33L35 34"/>',
+ 'peds':'<path d="M28 20V38H53"/><path d="M31 33C39 33 43 29 49 20M44 20H49V25"/>'}
+
+codex
+The new composition rendered successfully. The ships now span the water, and the cool-left/warm-right lighting is visible at 84 px. I’m checking the ear at enlarged size and the five tower levels together before recording the changes.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+html='<html><body style=\"margin:24px;background:#12171C;color:#ECE5D3\"><div style=\"display:flex;gap:36px\">'
+for i in range(5): html+=f'<div><p>Level {i}</p><img src=\"../svg/pharos-lit-{i}.svg\" width=\"120\" height=\"340\"></div>'
+html+='</div><div style=\"display:flex;gap:12px;margin-top:30px\">'
+for s in ['ent','ophtho','neuro','peds']: html+=f'<img src=\"../svg/ship-{s}.svg\" width=\"336\" height=\"264\">'
+html+='</div></body></html>'
+Path('render/inspection-r3.html').write_text(html)
+'@ | python -
+& 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' --headless --disable-gpu --no-sandbox --disable-software-rasterizer --no-first-run --hide-scrollbars --user-data-dir=\"D:\\claude os\\Medical school\\Herophilus\\progress\\redesign-2026-12\\icons-c\\render\\chrome-round3\" --screenshot=\"D:\\claude os\\Medical school\\Herophilus\\progress\\redesign-2026-12\\icons-c\\render\\inspection-r3.png\" --window-size=1440,760 \"file:///D:/claude%20os/Medical%20school/Herophilus/progress/redesign-2026-12/icons-c/render/inspection-r3.html\"" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c
+ succeeded in 693ms:
+[20756:33608:1214/192331.165:ERROR:components\os_crypt\async\browser\os_crypt_win.cc:63] Failed to encrypt: The system cannot find the file specified. (0x2)
+[20756:25700:1214/192331.192:ERROR:chrome\installer\util\google_update_settings_win.cc:272] Failed opening key Software\Google\Update\ClientStateMedium\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5
+[20756:17456:1214/192331.268:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:100] Encryption is not available.
+[20756:8236:1214/192331.268:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:100] Encryption is not available.
+166645 bytes written to file D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c\render\inspection-r3.png
+
+diff --git a/progress/redesign-2026-12/icons-c/build-assets.py b/progress/redesign-2026-12/icons-c/build-assets.py
+index 690bff77afe8bc7943b372ad952e6961e7b71139..fbcf9d6564ff1b1914f2ece457f5a4c68f8d1042
+--- a/progress/redesign-2026-12/icons-c/build-assets.py
++++ b/progress/redesign-2026-12/icons-c/build-assets.py
+@@ -14,7 +14,10 @@
+   <filter id="soft" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation=".5"/></filter>
+   <clipPath id="masonry"><path d="M29 176H80L87 316H21Z M46 99H70L77 163H39Z M49 56H68V87H49Z"/></clipPath>
+ </defs>'''
+-    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
++    # Each tier needs its own full tonal range, independent of tier width.
++    for name,left,right in [('baseWarm',21,87),('midWarm',39,77),('topWarm',49,68)]:
++        defs=defs.replace('</defs>',f'<linearGradient id="{name}" x1="{left}" y1="0" x2="{right}" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#493E30"/><stop offset=".28" stop-color="#95713C"/><stop offset=".68" stop-color="#F2D99C"/><stop offset=".83" stop-color="#DCC18A"/><stop offset="1" stop-color="#A88A52"/></linearGradient></defs>')
++    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
+ <!-- Square limestone podium and tapered square first tier -->
+ <path d="M10 318H100L112 326V332H10Z" fill="#303C45"/>
+ <path d="M10 318H100V325H10Z" fill="url(#stone)"/>
+@@ -30,15 +33,20 @@
+ <path d="M68 56Q75 57 75 60V86L68 87Z" fill="url(#side)"/>'''
+     if level:
+         cut={1:253,2:176,3:99,4:56}[level]
+-        b+=f'\n<g clip-path="url(#masonry)"><rect x="18" y="{cut}" width="72" height="{318-cut}" fill="url(#warm)" opacity=".88"/><path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
++        b+='\n<g clip-path="url(#masonry)">'
++        for name,top,bottom in [('baseWarm',176,318),('midWarm',99,164),('topWarm',56,90)]:
++            start=max(cut,top)
++            if start<bottom:
++                b+=f'<rect x="18" y="{start}" width="72" height="{bottom-start}" fill="url(#{name})" opacity=".88"/>'
++        b+=f'<path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
+     b+='\n<g clip-path="url(#masonry)" stroke="#242F34" stroke-opacity=".43">'
+     for i,y in enumerate(range(63,317,10)):
+         b+=f'<path d="M18 {y}.5H90"/>'
+         for x in ([35,59,82] if i%2 else [24,47,71]): b+=f'<path d="M{x}.5 {y-9}V{y}" opacity=".58"/>'
+     b+='</g>\n'
+     b+='''<!-- Sparse stone variation, recesses and cornice contact shadows -->
+-<g clip-path="url(#masonry)"><path d="M18 177H90V191H18Z M35 99H85V113H35Z M46 56H76V65H46Z" fill="url(#ao)"/></g>
+-<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#475963" stroke-opacity=".5" filter="url(#soft)"/>
++<g clip-path="url(#masonry)" fill="url(#ao)"><path d="M18 177H90V189H18Z"/><path d="M35 101H85V112H35Z"/><path d="M46 57H76V65H46Z"/></g>
++<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#12171C" stroke-width="2" stroke-opacity=".7" filter="url(#soft)"/>
+ <path d="M54 315V295Q54 286 60 283Q66 286 66 295V315Z" fill="#182229"/>
+ <path d="M61 286Q66 289 66 295V315" stroke="#CDA853" opacity=".6"/>
+ <path d="M56 223V211Q59 207 62 211V223Z M56 143V132Q59 129 62 132V143Z M57 78V66Q60 63 63 66V78Z" fill="#273237"/>
+@@ -71,7 +79,7 @@
+ for level in range(5):save(f'pharos-lit-{level}.svg',120,340,tower(level))
+ save('pharos.svg',120,340,tower(4))
+ emblems={
+-'ent':'<path d="M35 35C29 31 29 20 36 19C46 16 51 25 45 31C42 33 44 38 39 38C36 38 35 36 36 34M36 27C34 22 42 21 43 25C44 28 39 28 39 32"/>',
++'ent':'<path d="M33 22C36 16 47 17 49 24C51 31 46 38 40 39C37 40 34 38 34 35M35 25C38 21 44 22 45 26C46 30 42 33 39 32L38 29"/>',
+ 'ophtho':'<path d="M27 28Q40 14 53 28Q40 42 27 28Z"/><circle cx="40" cy="28" r="5"/><circle cx="40" cy="28" r="1.6" fill="#273039" stroke="none"/>',
+ 'neuro':'<path d="M40 21C37 16 31 19 32 23C26 23 26 31 30 32C28 37 35 41 40 36C45 41 52 37 50 32C55 29 52 23 48 23C49 18 43 17 40 21ZM40 21V36M32 25Q37 24 36 29M48 27Q43 26 44 31M32 33L35 34"/>',
+ 'peds':'<path d="M28 20V38H53"/><path d="M31 33C39 33 43 29 49 20M44 20H49V25"/>'}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+p=Path('NOTES.md')
+with p.open('a',encoding='utf-8') as f:
+ f.write('''
+
+## Round 3
+
+1. **ENT ear:** replaced the enclosed spiral/question-mark construction with an open-left outer helix, a short rounded lobe and a separate inner antihelix curl. Retained the shared 2.2 px rounded ink stroke. The eye, brain and growth-curve paths are unchanged.
+2. **Ship lighting:** extended the sail gradient across the whole hanging face, with a stronger cool blue-grey lower left and pale warm gold upper right. Hull shading now runs diagonally from cool dark wood to a warm right bow. The gunwale grades from cool left to gold right; sail rim is 1.75 px, mast/yard and bow rims 1.5 px, gunwale 2 px. The mini ship has a cool sail and a separate warm right gunwale highlight. Sizes remain 84 x 66 and 22 x 17.
+3. **Tower tone:** each lit tier now has its own full-width gradient with deep warm left shadow, a brighter highlight right of centre and a restrained edge midtone. Split the former combined contact-shadow path into three independent gradients so each cornice casts its own short fading shadow. Darkened those contact shadows and added a softened 2 px shadow-side edge blend. Mastery cutoffs (253/176/99/56), light overlay opacity, upper dimming and lantern/halo progression remain unchanged; the default still equals level 4. No isolated stone patches were added.
+4. **Composition:** moved ships to panel x positions 215, 410, 555 and 690, spanning the water around the tower. Existing water-band y positions and native ship sizes remain; wakes stay on their bands and labels fit inside the panel.
+
+Updated build-assets.py and regenerated the SVGs and preview.html. Reviewed the supplied round-2 renders and the original references. Local Chrome successfully rendered render/composition-r3.png and render/inspection-r3.png; inspected the composition at display size, the five tower levels together and the four ship emblems enlarged. These are visual review aids awaiting human judgment. Structural checks parsed all 13 SVGs, found no prohibited elements or unresolved paint references, and found five distinct mastery exports with pharos.svg equal to level 4. No files were deleted and no processes were stopped.
+''')
+'@ | python -" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\icons-c
+ succeeded in 51ms:
+diff --git a/progress/redesign-2026-12/icons-c/build-assets.py b/progress/redesign-2026-12/icons-c/build-assets.py
+index 690bff77afe8bc7943b372ad952e6961e7b71139..fbcf9d6564ff1b1914f2ece457f5a4c68f8d1042
+--- a/progress/redesign-2026-12/icons-c/build-assets.py
++++ b/progress/redesign-2026-12/icons-c/build-assets.py
+@@ -14,7 +14,10 @@
+   <filter id="soft" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation=".5"/></filter>
+   <clipPath id="masonry"><path d="M29 176H80L87 316H21Z M46 99H70L77 163H39Z M49 56H68V87H49Z"/></clipPath>
+ </defs>'''
+-    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
++    # Each tier needs its own full tonal range, independent of tier width.
++    for name,left,right in [('baseWarm',21,87),('midWarm',39,77),('topWarm',49,68)]:
++        defs=defs.replace('</defs>',f'<linearGradient id="{name}" x1="{left}" y1="0" x2="{right}" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#493E30"/><stop offset=".28" stop-color="#95713C"/><stop offset=".68" stop-color="#F2D99C"/><stop offset=".83" stop-color="#DCC18A"/><stop offset="1" stop-color="#A88A52"/></linearGradient></defs>')
++    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
+ <!-- Square limestone podium and tapered square first tier -->
+ <path d="M10 318H100L112 326V332H10Z" fill="#303C45"/>
+ <path d="M10 318H100V325H10Z" fill="url(#stone)"/>
+@@ -30,15 +33,20 @@
+ <path d="M68 56Q75 57 75 60V86L68 87Z" fill="url(#side)"/>'''
+     if level:
+         cut={1:253,2:176,3:99,4:56}[level]
+-        b+=f'\n<g clip-path="url(#masonry)"><rect x="18" y="{cut}" width="72" height="{318-cut}" fill="url(#warm)" opacity=".88"/><path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
++        b+='\n<g clip-path="url(#masonry)">'
++        for name,top,bottom in [('baseWarm',176,318),('midWarm',99,164),('topWarm',56,90)]:
++            start=max(cut,top)
++            if start<bottom:
++                b+=f'<rect x="18" y="{start}" width="72" height="{bottom-start}" fill="url(#{name})" opacity=".88"/>'
++        b+=f'<path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
+     b+='\n<g clip-path="url(#masonry)" stroke="#242F34" stroke-opacity=".43">'
+     for i,y in enumerate(range(63,317,10)):
+         b+=f'<path d="M18 {y}.5H90"/>'
+         for x in ([35,59,82] if i%2 else [24,47,71]): b+=f'<path d="M{x}.5 {y-9}V{y}" opacity=".58"/>'
+     b+='</g>\n'
+     b+='''<!-- Sparse stone variation, recesses and cornice contact shadows -->
+-<g clip-path="url(#masonry)"><path d="M18 177H90V191H18Z M35 99H85V113H35Z M46 56H76V65H46Z" fill="url(#ao)"/></g>
+-<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#475963" stroke-opacity=".5" filter="url(#soft)"/>
++<g clip-path="url(#masonry)" fill="url(#ao)"><path d="M18 177H90V189H18Z"/><path d="M35 101H85V112H35Z"/><path d="M46 57H76V65H46Z"/></g>
++<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#12171C" stroke-width="2" stroke-opacity=".7" filter="url(#soft)"/>
+ <path d="M54 315V295Q54 286 60 283Q66 286 66 295V315Z" fill="#182229"/>
+ <path d="M61 286Q66 289 66 295V315" stroke="#CDA853" opacity=".6"/>
+ <path d="M56 223V211Q59 207 62 211V223Z M56 143V132Q59 129 62 132V143Z M57 78V66Q60 63 63 66V78Z" fill="#273237"/>
+@@ -71,7 +79,7 @@
+ for level in range(5):save(f'pharos-lit-{level}.svg',120,340,tower(level))
+ save('pharos.svg',120,340,tower(4))
+ emblems={
+-'ent':'<path d="M35 35C29 31 29 20 36 19C46 16 51 25 45 31C42 33 44 38 39 38C36 38 35 36 36 34M36 27C34 22 42 21 43 25C44 28 39 28 39 32"/>',
++'ent':'<path d="M33 22C36 16 47 17 49 24C51 31 46 38 40 39C37 40 34 38 34 35M35 25C38 21 44 22 45 26C46 30 42 33 39 32L38 29"/>',
+ 'ophtho':'<path d="M27 28Q40 14 53 28Q40 42 27 28Z"/><circle cx="40" cy="28" r="5"/><circle cx="40" cy="28" r="1.6" fill="#273039" stroke="none"/>',
+ 'neuro':'<path d="M40 21C37 16 31 19 32 23C26 23 26 31 30 32C28 37 35 41 40 36C45 41 52 37 50 32C55 29 52 23 48 23C49 18 43 17 40 21ZM40 21V36M32 25Q37 24 36 29M48 27Q43 26 44 31M32 33L35 34"/>',
+ 'peds':'<path d="M28 20V38H53"/><path d="M31 33C39 33 43 29 49 20M44 20H49V25"/>'}
+
+codex
+AGENTS.md loaded — Herophilus
+
+Updated all four requested items and appended `## Round 3` to `NOTES.md`. Preserved mastery progression and the other three emblems.
+
+Rendered and inspected the composition and enlarged ships. All 13 SVGs passed structural checks; visual quality awaits human review.
+
+[View round-3 render](<D:/claude os/Medical school/Herophilus/progress/redesign-2026-12/icons-c/render/composition-r3.png>)
+diff --git a/progress/redesign-2026-12/icons-c/build-assets.py b/progress/redesign-2026-12/icons-c/build-assets.py
+index 690bff77afe8bc7943b372ad952e6961e7b71139..fbcf9d6564ff1b1914f2ece457f5a4c68f8d1042
+--- a/progress/redesign-2026-12/icons-c/build-assets.py
++++ b/progress/redesign-2026-12/icons-c/build-assets.py
+@@ -14,7 +14,10 @@
+   <filter id="soft" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation=".5"/></filter>
+   <clipPath id="masonry"><path d="M29 176H80L87 316H21Z M46 99H70L77 163H39Z M49 56H68V87H49Z"/></clipPath>
+ </defs>'''
+-    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
++    # Each tier needs its own full tonal range, independent of tier width.
++    for name,left,right in [('baseWarm',21,87),('midWarm',39,77),('topWarm',49,68)]:
++        defs=defs.replace('</defs>',f'<linearGradient id="{name}" x1="{left}" y1="0" x2="{right}" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#493E30"/><stop offset=".28" stop-color="#95713C"/><stop offset=".68" stop-color="#F2D99C"/><stop offset=".83" stop-color="#DCC18A"/><stop offset="1" stop-color="#A88A52"/></linearGradient></defs>')
++    b=defs+'''\n<ellipse cx="60" cy="331" rx="57" ry="7" fill="#080D12" opacity=".65"/>
+ <!-- Square limestone podium and tapered square first tier -->
+ <path d="M10 318H100L112 326V332H10Z" fill="#303C45"/>
+ <path d="M10 318H100V325H10Z" fill="url(#stone)"/>
+@@ -30,15 +33,20 @@
+ <path d="M68 56Q75 57 75 60V86L68 87Z" fill="url(#side)"/>'''
+     if level:
+         cut={1:253,2:176,3:99,4:56}[level]
+-        b+=f'\n<g clip-path="url(#masonry)"><rect x="18" y="{cut}" width="72" height="{318-cut}" fill="url(#warm)" opacity=".88"/><path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
++        b+='\n<g clip-path="url(#masonry)">'
++        for name,top,bottom in [('baseWarm',176,318),('midWarm',99,164),('topWarm',56,90)]:
++            start=max(cut,top)
++            if start<bottom:
++                b+=f'<rect x="18" y="{start}" width="72" height="{bottom-start}" fill="url(#{name})" opacity=".88"/>'
++        b+=f'<path d="M18 {cut+1}H90" stroke="#E9B866" stroke-width="2" opacity=".65"/></g>'
+     b+='\n<g clip-path="url(#masonry)" stroke="#242F34" stroke-opacity=".43">'
+     for i,y in enumerate(range(63,317,10)):
+         b+=f'<path d="M18 {y}.5H90"/>'
+         for x in ([35,59,82] if i%2 else [24,47,71]): b+=f'<path d="M{x}.5 {y-9}V{y}" opacity=".58"/>'
+     b+='</g>\n'
+     b+='''<!-- Sparse stone variation, recesses and cornice contact shadows -->
+-<g clip-path="url(#masonry)"><path d="M18 177H90V191H18Z M35 99H85V113H35Z M46 56H76V65H46Z" fill="url(#ao)"/></g>
+-<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#475963" stroke-opacity=".5" filter="url(#soft)"/>
++<g clip-path="url(#masonry)" fill="url(#ao)"><path d="M18 177H90V189H18Z"/><path d="M35 101H85V112H35Z"/><path d="M46 57H76V65H46Z"/></g>
++<path d="M96 185L103 316M80 106L87 163M75 60V86" stroke="#12171C" stroke-width="2" stroke-opacity=".7" filter="url(#soft)"/>
+ <path d="M54 315V295Q54 286 60 283Q66 286 66 295V315Z" fill="#182229"/>
+ <path d="M61 286Q66 289 66 295V315" stroke="#CDA853" opacity=".6"/>
+ <path d="M56 223V211Q59 207 62 211V223Z M56 143V132Q59 129 62 132V143Z M57 78V66Q60 63 63 66V78Z" fill="#273237"/>
+@@ -71,7 +79,7 @@
+ for level in range(5):save(f'pharos-lit-{level}.svg',120,340,tower(level))
+ save('pharos.svg',120,340,tower(4))
+ emblems={
+-'ent':'<path d="M35 35C29 31 29 20 36 19C46 16 51 25 45 31C42 33 44 38 39 38C36 38 35 36 36 34M36 27C34 22 42 21 43 25C44 28 39 28 39 32"/>',
++'ent':'<path d="M33 22C36 16 47 17 49 24C51 31 46 38 40 39C37 40 34 38 34 35M35 25C38 21 44 22 45 26C46 30 42 33 39 32L38 29"/>',
+ 'ophtho':'<path d="M27 28Q40 14 53 28Q40 42 27 28Z"/><circle cx="40" cy="28" r="5"/><circle cx="40" cy="28" r="1.6" fill="#273039" stroke="none"/>',
+ 'neuro':'<path d="M40 21C37 16 31 19 32 23C26 23 26 31 30 32C28 37 35 41 40 36C45 41 52 37 50 32C55 29 52 23 48 23C49 18 43 17 40 21ZM40 21V36M32 25Q37 24 36 29M48 27Q43 26 44 31M32 33L35 34"/>',
+ 'peds':'<path d="M28 20V38H53"/><path d="M31 33C39 33 43 29 49 20M44 20H49V25"/>'}
+
+tokens used
+39,557
+AGENTS.md loaded — Herophilus
+
+Updated all four requested items and appended `## Round 3` to `NOTES.md`. Preserved mastery progression and the other three emblems.
+
+Rendered and inspected the composition and enlarged ships. All 13 SVGs passed structural checks; visual quality awaits human review.
+
+[View round-3 render](<D:/claude os/Medical school/Herophilus/progress/redesign-2026-12/icons-c/render/composition-r3.png>)

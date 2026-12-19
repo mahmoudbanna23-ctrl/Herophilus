@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="418" height="8" viewBox="0 0 418 8" fill="none">
+<defs><linearGradient id="fill"><stop stop-color="#796338"/><stop offset=".85" stop-color="#CDA853"/><stop offset="1" stop-color="#E9B866"/></linearGradient><linearGradient id="channel" x2="0" y2="1"><stop stop-color="#0A1016"/><stop offset="1" stop-color="#2D3942"/></linearGradient></defs>
+<rect x=".5" y=".5" width="417" height="7" rx="3.5" fill="url(#channel)" stroke="#3C4549"/>
+<!-- 418 × .41 = 171.38; fill endpoint retains the exact percentage. -->
+<path d="M4 1H171.38V7H4A3 3 0 0 1 4 1Z" fill="url(#fill)"/>
+<path d="M4 1.5H170.38" stroke="#ECE5D3" opacity=".28"/>
+<path d="M170.38 2V6" stroke="#F0D394" stroke-width="2"/>
+</svg>
