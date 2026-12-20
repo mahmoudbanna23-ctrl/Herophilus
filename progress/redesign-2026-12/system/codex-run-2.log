@@ -1,0 +1,927 @@
+OpenAI Codex v0.153.2
+--------
+workdir: D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\system
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a29337-4c96-7d80-bf27-4768a7b502e8
+--------
+user
+# Fix round 1 — design system board
+
+Read `BRIEF.md`, `NOTES.md` and `render/check-1.md` (independent review: PASS WITH FIXES).
+Same rules as BRIEF.md: write only in this folder, no render, no git, no network, no deletes.
+
+1. `tokens.css`: the Grade Gain and Self assessment tag fills are nearly identical (#333438 vs
+   #32373B dark; same in light). Give them clearly different hues that still sit in the palette
+   (Grade Gain = muted pink, Self assessment = pick a muted hue not used by the other three banks),
+   in both themes. Re-measure tag text contrast and update NOTES.md.
+2. `index.html`: label "Ipad" must read "iPad".
+3. Locked and empty chapter rows look identical. Keep empty = greyed (no questions yet); give
+   locked a small flat padlock-free marker that is not a letter — e.g. a short gold-muted bar
+   or a dot — plus the word "Locked" in muted text.
+4. Light theme: gold progress fill on the light track is 1.97:1. Darken `--fill-track` (light)
+   or add a 1 px `--line-*` outline to the track so the fill reads at ≥3:1 against its neighbour.
+   Record the measured value.
+5. Remove the stray dark strip below the light section (page should end on the light background).
+
+Re-run your checks (contrast script, var() defined, UTF-8). Append `## Round 2` to NOTES.md.
+
+codex
+I’ll read the brief and review notes, make the five fixes, then run the requested checks without rendering.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content BRIEF.md; Get-Content NOTES.md; Get-Content render/check-1.md' in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\system
+ succeeded in 49ms:
+# S3 â€” design system board (Herophilus redesign, Alexandria harbour look)
+
+You are drawing the building blocks every later screen will use. Output is a static board, not app
+code. Write ONLY inside this folder (`progress/redesign-2026-12/system/`). Do not delete files, stop
+processes, use git or the network. Your sandbox cannot render â€” do source checks only.
+
+## Read first
+- `../icons-c-flat/index.html` and `../icons-c-flat/svg/` â€” the approved home screen (owner approved
+  2026-12-19). Its colours, gold, serif headings and flat style are the source of truth.
+- Attached `home-r4.png` â€” that home screen rendered at 1440 x 900.
+- `../research-spec.md` â€” research decisions (fonts, colour, study-app patterns). Use it.
+- `../../../style/*.md` â€” style rules, especially `never.md`.
+
+## Owner rulings that bind this
+- The painted harbour appears on the HOME screen only. Every other screen (subject page, question,
+  mock exam, review, reading page, settings) is plain and calm: same palette and gold, NO painting,
+  no busy texture. People study here for hours.
+- Flat style. No emoji. No people or faces. No neon, purple, lens flare or glassy blur on cards.
+  Must not look AI-made: no chirpy copy, one radius scale only.
+- Laptop and iPad first, phones second.
+
+## Fixed constraints from the app's rules
+- Palette (dark): bg #12171C, surface #1B222A, text #ECE5D3, muted #A8A393, gold #CDA853,
+  blue #6C9BC4. Derive any extra tones from these; add green/red only for correct/wrong answers,
+  muted to sit in this palette.
+- Radius scale is exactly 2 / 6 / 12 px. The home screen drifted (10, 5, 4 px) â€” show the
+  corrected values and list the drift in NOTES.md.
+- Three token families that must never merge: text colours (`--tx-*`), hairlines (`--line-*`),
+  raised fills (`--fill-*`). Plus brand (`--gold`, `--blue`) and state colours.
+- Light theme too: restate tokens only. Gold stays bright in light mode.
+- Text placed on a brand colour (e.g. on the gold button) is chosen by MEASURED contrast (WCAG AA,
+  4.5:1 body, 3:1 large text). Compute every text/background pair you use with a script and print
+  the ratios on the board next to each swatch.
+- Fonts: use what research-spec.md recommends (option A), but font files are not installed yet â€”
+  write the font stack with local fallbacks (Georgia / 'Times New Roman' for serif, Arial /
+  Helvetica for sans) and name the intended family in the CSS comment and on the board.
+- Numbers on timers and counts: `font-variant-numeric: tabular-nums lining-nums`.
+
+## Deliverables
+1. `tokens.css` â€” all tokens as CSS custom properties: `:root` (dark) and
+   `:root[data-theme="light"]`; colours, type scale (size / line-height / weight per step),
+   spacing scale (4-based), radius, hairline widths, shadows (if any, subtle), motion durations
+   and easing (short; with a `prefers-reduced-motion` block).
+2. `index.html` â€” one long board, 1440 px wide, dark theme first, then the same components in light
+   theme. Sections, in order:
+   - Colour swatches with token names, hex and measured contrast ratios.
+   - Type scale with sample lines (wordmark, page title, card title, body, small, number).
+   - Spacing and radius rulers.
+   - Buttons: primary (gold), secondary, quiet/text, danger; states default, hover, pressed,
+     focus ring (visible, measured â‰¥3:1 against bg), disabled. Sizes for laptop and iPad touch
+     (min 44 px tall on iPad).
+   - Cards: subject card (as on home), continue card, chapter row (title, question count, progress,
+     locked/empty greyed state).
+   - Progress pieces: the gauge from home, a thin chapter bar, a ring or tally for a session.
+   - Question pieces: question stem block, answer option in states default / hover / selected /
+     correct / wrong / disabled-after-answer, explanation box, figure frame with caption, the
+     question counter and timer.
+   - Form bits: text input, search field, checkbox, toggle, segmented control, chip/tag
+     (bank tags: Endpoint amber, House sky, Grade Gain pink, Self assessment â€” derive muted
+     versions that fit this palette).
+   - Overlays: modal, toast, tooltip.
+   - Two small mini-frames showing the calm plain background with a card on it: laptop 1440 x 900
+     scaled to 50%, and iPad 1180 x 820 scaled to 50%.
+   Use only `tokens.css` variables in `index.html` styles. Label every component with its name.
+3. `NOTES.md` â€” decisions, every contrast ratio computed, the home-screen drift list, anything you
+   could not decide.
+
+Checks before you finish: strict UTF-8, `<meta charset="utf-8">` first in head, every `var(--â€¦)`
+used in index.html is defined in tokens.css (script it), no non-palette colours outside the
+derived set, the light theme block restates tokens only.
+# S3 â€” Herophilus design system
+
+Static board awaiting human review. No rendering or visual inspection was performed. Source checks and mathematical contrast calculations only; no claim of clinical or visual verification.
+
+## Decisions
+
+- Read the approved icons-c-flat/index.html and all SVG sources, research-spec.md, the supplied rendered home reference and ../../../style/*.md. No network, git, app access or scanned-page handling.
+- Preserved the dark palette exactly. Study screens are opaque, plain and flat. No painting, texture, blur, glow, people, faces or emoji. Textual check and cross symbols are state indicators, not emoji.
+- Pair A: GFS Didot display, Literata reading, Inter UI. Local fallback fonts only; no @font-face or download. Font metrics await review when intended files are available.
+- 18px/1.6 reading, 17px/1.6 stem, 20px/1.6 iPad reading; 65ch reading measure. Counts/timers have tabular-nums lining-nums. Mastery uses the 60px serif number; timers use UI type.
+- Radius is exactly 2 / 6 / 12px. Spacing uses multiples of 4. Laptop buttons 40px; iPad buttons and options 48px. Checkbox and switch are labelled static specimens; product hit wrappers must be at least 44px.
+- Text (--tx-*), borders (--line-*) and raised fills (--fill-*) are independent semantic families. Never substitute one for another just because their hex values coincide.
+- Gold remains #CDA853 in both themes. Dark ink #12171C is selected for gold fills by calculation. Light accent text uses a dark gold-derived tone; bright gold itself is not used for light-theme text.
+- Correct/wrong use the research verdigris and terracotta seeds and explicit state labels. Danger uses a strong neutral outline to reserve red for wrong answers. Grade Gain pink is a muted mixture, not a new vivid accent.
+- Native-looking flat gold gauge preserves the home's fill percentage. Removed its gradient glow and changed the 3px rounding to 2px. Tally counts answers without punishing wrong outcomes.
+- Tutor explanation follows the options; timed explanations wait until completion. No real clinical question or answer key is invented.
+- Laptop miniature is 1440Ã—900 at transform scale(.5), with a 720Ã—450 wrapper. iPad is 1180Ã—820 at .5, with a 590Ã—410 wrapper. Both fit beside each other on the 1440px board.
+- Light overrides contain custom-property declarations only. The additional .theme[data-theme="light"] selector shares exactly the root theme values so both themes appear in one static file. No component CSS is duplicated by theme.
+- No shadows. Short 120/180ms token budget; reduced motion sets both durations to 0ms. No looping effects.
+- Overlays are intentionally in normal document flow; no application behaviour, focus trap, persistence or modal dismissal logic is shipped.
+
+## Home drift and corrections
+
+| Approved source | Drift | Board |
+|---|---|---|
+| mastery, subject, continue | radius 10px | 12px |
+| continue button | radius 5px | 6px |
+| due badge, ship captions | radius 4px | 2px tags / 6px controls |
+| SVG gauge track and fill | rx 3px | 2px |
+| continue button | height 43px | 40px laptop, 48px iPad |
+| cards | near-opaque alpha fills over painting | opaque surface |
+| gauge tip | radial glow | flat endpoint |
+| score | lining-nums only | tabular-nums lining-nums |
+
+## Colour derivation
+
+All blends are rounded per sRGB channel, not optical or linear-light blends. Contrast calculation subsequently linearises sRGB. Base seeds are the six owner colours. White is used solely as a neutral lightening endpoint for the cream, never as a standalone UI colour. The two research state seeds are #6FB48E and #E0795F. Every output colour appears in tokens.css and the board swatches.
+
+- Dark bg/surface/primary/muted/gold/blue: exact owner colours.
+- Light bg = cream â†’ white 40%; surface = cream â†’ white 75%; primary = dark bg; muted = dark bg â†’ owner muted 43%.
+- Light accent text = gold â†’ dark bg 60%; dark accent text = gold.
+- Subtle line = surface â†’ primary 22%; control line = surface â†’ primary 55%.
+- Focus = blue â†’ cream 28% dark, blue â†’ dark bg 55% light.
+- Hover/pressed = surface â†’ primary 5.5%/10%; disabled = surface â†’ muted 9%; track = surface â†’ primary 20%.
+- Gold hover = gold â†’ cream 15%; pressed = gold â†’ dark bg 12%.
+- Selected = surface â†’ blue 13%; correct/wrong fill = surface â†’ corresponding state seed 10%.
+- Correct/wrong foreground in light = state seed â†’ dark bg 58%/52%; dark = original seeds.
+- Endpoint = surface â†’ gold 18%; House = surface â†’ blue 18%; Grade Gain = surface â†’ (terracotta â†’ cream 55%) 12%; Self assessment = surface â†’ muted 16%.
+
+## Contrast ledger
+
+Reproduce with `python build_board.py` (offline; writes only beside this script). WCAG contrast = (Llighter + 0.05)/(Ldarker + 0.05). sRGB channels use the 0.04045 threshold, division by 12.92 below it, and exponent 2.4 above it; luminance weights 0.2126, 0.7152, 0.0722. Decisions use unrounded ratios; display uses two decimals. Body text threshold 4.5:1 is applied to all text, including large text (whose minimum would be 3:1). Focus/control boundaries use 3:1. Disabled text also meets 4.5:1 voluntarily. Decorative tracks, chips' nonessential borders and dividers are exempt; they never carry the sole indication of a control or outcome.
+
+The ledger includes conservative text/fill combinations beyond the actual specimens so variants do not silently create unmeasured pairs. Focus is offset by 4px, adjoining the parent background/surface rather than the gold fill.
+
+| Theme | Foreground | Background | Ratio | Required | Role |
+|---|---|---|---:|---:|---|
+| dark | --tx-primary #ECE5D3 | --bg #12171C | 14.35:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-surface #1B222A | 12.77:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-hover #262D33 | 11.10:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-pressed #30363B | 9.74:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-disabled #282E33 | 10.93:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-selected #26323E | 10.39:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-correct #233134 | 10.71:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-wrong #2F2B2F | 11.09:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-endpoint #3B3A31 | 9.11:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-house #2A3846 | 9.54:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-grade #333438 | 9.90:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-self #32373B | 9.58:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --bg #12171C | 7.15:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-surface #1B222A | 6.36:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-hover #262D33 | 5.53:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-pressed #30363B | 4.85:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-disabled #282E33 | 5.45:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-selected #26323E | 5.18:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-correct #233134 | 5.34:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-wrong #2F2B2F | 5.52:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-endpoint #3B3A31 | 4.54:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-house #2A3846 | 4.75:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-grade #333438 | 4.93:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-self #32373B | 4.77:1 | 4.5:1 | body |
+| dark | --tx-accent #CDA853 | --bg #12171C | 8.00:1 | 4.5:1 | body |
+| dark | --tx-accent #CDA853 | --fill-surface #1B222A | 7.12:1 | 4.5:1 | body |
+| dark | --tx-on-brand #12171C | --gold #CDA853 | 8.00:1 | 4.5:1 | body |
+| dark | --tx-on-brand #12171C | --fill-gold-hover #D2B166 | 8.77:1 | 4.5:1 | body |
+| dark | --tx-on-brand #12171C | --fill-gold-pressed #B7974C | 6.48:1 | 4.5:1 | body |
+| dark | --state-correct #6FB48E | --fill-correct #233134 | 5.51:1 | 4.5:1 | body |
+| dark | --state-wrong #E0795F | --fill-wrong #2F2B2F | 4.69:1 | 4.5:1 | body |
+| dark | --line-focus #90B0C8 | --bg #12171C | 7.92:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-surface #1B222A | 7.05:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-hover #262D33 | 6.13:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-pressed #30363B | 5.38:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-disabled #282E33 | 6.04:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-selected #26323E | 5.74:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-correct #233134 | 5.92:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-wrong #2F2B2F | 6.12:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-endpoint #3B3A31 | 5.03:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-house #2A3846 | 5.27:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-grade #333438 | 5.46:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-self #32373B | 5.29:1 | 3:1 | focus |
+| dark | --line-control #8E8D87 | --bg #12171C | 5.42:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-surface #1B222A | 4.82:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-hover #262D33 | 4.19:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-pressed #30363B | 3.68:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-selected #26323E | 3.92:1 | 3:1 | control |
+| light | --tx-primary #12171C | --bg #F4EFE5 | 15.73:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-surface #FAF8F4 | 16.99:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-hover #EDECE8 | 15.25:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-pressed #E3E2DE | 13.90:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-disabled #EBE9E5 | 14.87:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-selected #E8ECEE | 15.16:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-correct #ECF1EA | 15.74:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-wrong #F7EBE5 | 15.42:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-endpoint #F2EAD7 | 15.04:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-house #E0E7EB | 14.42:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-grade #F8F0EA | 16.00:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-self #EDEAE4 | 15.01:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --bg #F4EFE5 | 6.76:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-surface #FAF8F4 | 7.31:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-hover #EDECE8 | 6.56:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-pressed #E3E2DE | 5.98:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-disabled #EBE9E5 | 6.39:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-selected #E8ECEE | 6.52:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-correct #ECF1EA | 6.77:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-wrong #F7EBE5 | 6.63:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-endpoint #F2EAD7 | 6.47:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-house #E0E7EB | 6.20:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-grade #F8F0EA | 6.88:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-self #EDEAE4 | 6.46:1 | 4.5:1 | body |
+| light | --tx-accent #5D5132 | --bg #F4EFE5 | 6.82:1 | 4.5:1 | body |
+| light | --tx-accent #5D5132 | --fill-surface #FAF8F4 | 7.36:1 | 4.5:1 | body |
+| light | --tx-on-brand #12171C | --gold #CDA853 | 8.00:1 | 4.5:1 | body |
+| light | --tx-on-brand #12171C | --fill-gold-hover #D2B166 | 8.77:1 | 4.5:1 | body |
+| light | --tx-on-brand #12171C | --fill-gold-pressed #B7974C | 6.48:1 | 4.5:1 | body |
+| light | --state-correct #39594C | --fill-correct #ECF1EA | 6.77:1 | 4.5:1 | body |
+| light | --state-wrong #75463C | --fill-wrong #F7EBE5 | 6.66:1 | 4.5:1 | body |
+| light | --line-focus #3A5268 | --bg #F4EFE5 | 7.08:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-surface #FAF8F4 | 7.65:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-hover #EDECE8 | 6.87:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-pressed #E3E2DE | 6.26:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-disabled #EBE9E5 | 6.70:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-selected #E8ECEE | 6.83:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-correct #ECF1EA | 7.09:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-wrong #F7EBE5 | 6.95:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-endpoint #F2EAD7 | 6.78:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-house #E0E7EB | 6.49:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-grade #F8F0EA | 7.21:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-self #EDEAE4 | 6.76:1 | 3:1 | focus |
+| light | --line-control #7A7C7D | --bg #F4EFE5 | 3.66:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-surface #FAF8F4 | 3.95:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-hover #EDECE8 | 3.55:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-pressed #E3E2DE | 3.24:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-selected #E8ECEE | 3.53:1 | 3:1 | control |
+
+## Remaining review
+
+No unresolved design choice prevented this board. Human review still needed for overall appearance, fallback-font wrapping, intended font metrics, exact visual fit, iPad touch ergonomics and assistive-technology interaction in later implementation. No screenshot or browser rendering is claimed. The board is deliberately 1440px fixed width; phone layout is a later screen concern.
+
+## Source check results
+
+- variable_references: 112
+- defined_tokens: 118
+- missing_tokens: []
+- contrast_pairs: 96
+- contrast_failures: 0
+- strict_utf8: True
+- charset_first: True
+- light_declarations_only: True
+- radius_scale: [2, 6, 12]
+- balanced_html: True
+- unique_ids: True
+- sections_per_theme: 10
+- external_resources: 0
+- literal_style_dimensions: 0
+- rendered: False
+# check-1 â€” S3 design board â€” PASS WITH FIXES
+Date 2026-12-20. Refuter read all 9 parts + home-r4; page not cut off (ends with 10 Study surfaces, light, then a stray dark strip).
+
+1 Sections: all 10 present in dark AND light (colour, type, spacing/radius, buttons, cards, progress, question, forms, overlays, mini-frames).
+2 Look: matches home (gold, serif, flat, opaque). No emoji, blur, gradient, neon. Radii via tokens only 2/6/12; shadow none. Copy calm.
+3 Contrast re-run (WCAG script): on-gold 8.00, muted/surface 6.36, focus/bg 7.92, correct 5.51, wrong 4.69, light muted 7.31/6.76, light correct 6.77, wrong 6.66, light focus 7.08. All match NOTES.md. Not covered by NOTES: gold #CDA853 on light bg = 1.97 (gold gauge/tally fill vs light track ~1.3) â€” decorative, % text beside it, but weak.
+4 Tokens: 0 undefined var(); light block is declarations only (plus .theme twin selector); families separate.
+5 States: six option states distinct in both themes; correct/wrong carry check/cross + words. Defect: bank tags Grade Gain (#333438) and Self assessment (#32373B) near identical in dark; light Grade/Self also near identical â€” only label tells them apart.
+6 Visual: no overlaps/clipping. Mini-frames tiny text (expected), mostly empty.
+
+Fixes, ranked
+1 tokens.css --fill-grade / --fill-self (both themes): separate hue/lightness so tags differ (e.g. tint grade toward terracotta, self toward neutral). Re-measure.
+2 index.html mini-frame label "Ipad" -> "iPad".
+3 Chapter rows: locked vs empty look identical; add lock glyph/text marker or different treatment.
+4 Light-theme gauge/tally: darken --fill-track or add outline so gold reads >=3:1 (or note exemption in NOTES).
+5 Stray dark strip under light section: body bg / wrapper height.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 build_board.py' in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\system
+ succeeded in 38ms:
+"""Offline, source-only board generator and contrast audit. Run: python build_board.py"""
+from pathlib import Path
+import re
+import html
+import json
+from html.parser import HTMLParser
+
+ROOT = Path(__file__).resolve().parent
+def mix(a, b, t):
+    a, b = a.lstrip('#'), b.lstrip('#')
+    return '#' + ''.join(f'{round(int(a[i:i+2],16)*(1-t)+int(b[i:i+2],16)*t):02X}' for i in (0,2,4))
+def luminance(c):
+    channels = [int(c[i:i+2],16)/255 for i in (1,3,5)]
+    channels = [v/12.92 if v <= .04045 else ((v+.055)/1.055)**2.4 for v in channels]
+    return sum(v*w for v,w in zip(channels,(.2126,.7152,.0722)))
+def contrast(a,b):
+    a,b=sorted((luminance(a),luminance(b)))
+    return (b+.05)/(a+.05)
+
+BG='#12171C'; SURFACE='#1B222A'; TEXT='#ECE5D3'; MUTED='#A8A393'; GOLD='#CDA853'; BLUE='#6C9BC4'
+GREEN='#6FB48E'; RED='#E0795F'
+# Pink is a desaturated red/cream mixture, never an additional saturated accent.
+PINK=mix(RED,TEXT,.55)
+recipes=[]
+def palette(light=False):
+    bg=mix(TEXT,'#FFFFFF',.40) if light else BG
+    surface=mix(TEXT,'#FFFFFF',.75) if light else SURFACE
+    text=BG if light else TEXT
+    muted=mix(BG,MUTED,.43) if light else MUTED
+    p={'bg':bg,'fill-surface':surface,'tx-primary':text,'tx-muted':muted,'tx-on-brand':BG,
+       'gold':GOLD,'blue':BLUE,'tx-accent':mix(GOLD,BG,.60) if light else GOLD,
+       'line-subtle':mix(surface,text,.22),'line-control':mix(surface,text,.55),
+       'line-focus':mix(BLUE,BG,.55) if light else mix(BLUE,TEXT,.28),
+       'fill-hover':mix(surface,text,.055),'fill-pressed':mix(surface,text,.10),
+       'fill-disabled':mix(surface,muted,.09),'fill-track':mix(surface,text,.20),
+       'fill-gold-hover':mix(GOLD,TEXT,.15),'fill-gold-pressed':mix(GOLD,BG,.12),
+       'fill-selected':mix(surface,BLUE,.13),
+       'state-correct':mix(GREEN,BG,.58) if light else GREEN,
+       'state-wrong':mix(RED,BG,.52) if light else RED,
+       'fill-correct':mix(surface,GREEN,.10),'fill-wrong':mix(surface,RED,.10),
+       'fill-endpoint':mix(surface,GOLD,.18),'fill-house':mix(surface,BLUE,.18),
+       'fill-grade':mix(surface,PINK,.12),'fill-self':mix(surface,MUTED,.16)}
+    return p
+palettes={'dark':palette(),'light':palette(True)}
+metrics={
+ 'font-display':"'GFS Didot', Georgia, 'Times New Roman', serif",'font-reading':"'Literata', Georgia, 'Times New Roman', serif",'font-ui':"'Inter', Arial, Helvetica, sans-serif",
+ 'radius-sm':'2px','radius-md':'6px','radius-lg':'12px','line-thin':'1px','line-strong':'2px','line-focus-width':'3px','focus-offset':'4px',
+ 'shadow':'none','motion-fast':'120ms','motion-normal':'180ms','motion-reduced':'0ms','ease':'cubic-bezier(0.2, 0, 0, 1)',
+ 'zero':'0','full':'100%','half':'50%','auto':'auto','board-width':'1440px','columns':'repeat(3, minmax(0, 1fr))','two-columns':'repeat(2, minmax(0, 1fr))',
+ 'swatch-columns':'repeat(4, minmax(0, 1fr))','button-columns':'140px repeat(5, minmax(0, 1fr))','flex-one':'1','regular':'400',
+ 'tracking':'.04em','measure':'65ch','laptop-control':'40px','touch-control':'48px','control-min':'44px','bar-height':'6px','thin-bar':'4px',
+ 'progress':'48%','chapter-progress':'30%','tally-columns':'repeat(10, 24px)','tile':'24px','chip-width':'40px','toggle-width':'64px',
+ 'figure-height':'160px','modal-width':'520px','swatch-height':'48px','mini-scale':'.5','laptop-width':'1440px','laptop-height':'900px','ipad-width':'1180px','ipad-height':'820px',
+ 'laptop-mini-width':'720px','laptop-mini-height':'450px','ipad-mini-width':'590px','ipad-mini-height':'410px','mini-origin':'top left','mini-margin':'80px',
+ 'mini-card':'680px','mini-ipad-body':'20px','scheme':'dark','outline-none':'none',
+}
+for s in (4,8,12,16,20,24,32,40,48,64,80): metrics[f'space-{s}']=f'{s}px'
+types={'wordmark':(22,1.2,400),'title':(40,1.2,400),'card':(24,1.25,400),'body':(18,1.6,400),'stem':(17,1.6,400),'ui':(16,1.5,400),'small':(14,1.5,400),'number':(60,1,400)}
+for name,(size,leading,weight) in types.items():
+    metrics.update({f'type-{name}-size':f'{size}px',f'type-{name}-leading':str(leading),f'type-{name}-weight':str(weight)})
+def declarations(d): return '\n'.join(f'  --{k}: {v};' for k,v in d.items())
+tokens='''/* Herophilus / S3. Intended families: GFS Didot display, Literata reading,
+   Inter UI. No font downloads: local Georgia / Times New Roman / Arial / Helvetica.
+   Text, line and fill families are independent even when values coincide.
+   Light scope repeats the root tokens for this static two-theme board only. */
+:root {\n'''+declarations(palettes['dark']|metrics)+'\n}\n\n:root[data-theme="light"], .theme[data-theme="light"] {\n'+declarations(palettes['light']|{'scheme':'light'})+'\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root { --motion-fast: var(--motion-reduced); --motion-normal: var(--motion-reduced); }\n}\n'
+
+css='''
+*{box-sizing:border-box}html,body{margin:var(--zero);background:var(--bg);color:var(--tx-primary)}
+body{font-family:var(--font-ui);font-size:var(--type-ui-size);line-height:var(--type-ui-leading);font-weight:var(--type-ui-weight);font-variant-numeric:tabular-nums lining-nums}
+.theme{width:var(--board-width);padding:var(--space-48) var(--space-48) var(--space-80);background:var(--bg);color:var(--tx-primary);color-scheme:var(--scheme)}
+header{padding-bottom:var(--space-32);border-bottom:var(--line-strong) solid var(--line-control)}
+h1,h2,h3,p,figure{margin:var(--zero)}h1,h2,h3{font-family:var(--font-display);font-weight:var(--regular)}
+h1{font-size:var(--type-title-size);line-height:var(--type-title-leading)}h2{font-size:var(--type-card-size);line-height:var(--type-card-leading)}h3{font-size:var(--type-card-size);line-height:var(--type-card-leading)}
+section{padding-top:var(--space-40)}section>h2{margin-bottom:var(--space-24)}p+p{margin-top:var(--space-16)}
+.eyebrow,.label,small{font-size:var(--type-small-size);line-height:var(--type-small-leading);font-weight:var(--type-small-weight);color:var(--tx-muted)}
+.eyebrow{letter-spacing:var(--tracking);margin-bottom:var(--space-12)}.label{display:block;margin-bottom:var(--space-8)}
+.intro{margin-top:var(--space-16);max-width:var(--measure);color:var(--tx-muted)}
+.grid{display:grid;grid-template-columns:var(--columns);gap:var(--space-24)}.two{grid-template-columns:var(--two-columns)}
+.swatches{display:grid;grid-template-columns:var(--swatch-columns);gap:var(--space-16)}
+.swatch{padding:var(--space-12);border:var(--line-thin) solid var(--line-subtle);border-radius:var(--radius-md);background:var(--fill-surface)}
+.paint{height:var(--swatch-height);border-radius:var(--radius-sm);margin-bottom:var(--space-12)}.swatch strong{font-size:var(--type-small-size)}.swatch small{display:block;margin-top:var(--space-8)}
+.card{background:var(--fill-surface);padding:var(--space-24);border:var(--line-thin) solid var(--line-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;gap:var(--space-16)}.between{justify-content:space-between}.stack>*+*{margin-top:var(--space-16)}
+.wordmark{font-family:var(--font-display);font-size:var(--type-wordmark-size);line-height:var(--type-wordmark-leading);font-weight:var(--type-wordmark-weight);letter-spacing:var(--tracking);color:var(--tx-accent)}
+.reading{font-family:var(--font-reading);font-size:var(--type-body-size);line-height:var(--type-body-leading);font-weight:var(--type-body-weight);max-width:var(--measure);font-optical-sizing:auto}
+.number{font-family:var(--font-display);font-size:var(--type-number-size);line-height:var(--type-number-leading);font-weight:var(--type-number-weight);color:var(--tx-accent)}
+.type-row{display:grid;grid-template-columns:var(--two-columns);padding:var(--space-20) var(--zero);border-bottom:var(--line-thin) solid var(--line-subtle)}
+.rulers{display:flex;gap:var(--space-24);align-items:flex-end;flex-wrap:wrap}.ruler{height:var(--space-16);background:var(--blue);margin-top:var(--space-8)}
+.radius{width:var(--space-80);height:var(--space-80);border:var(--line-strong) solid var(--line-control);display:grid;place-items:center;background:var(--fill-surface)}
+.matrix{display:grid;grid-template-columns:var(--button-columns);gap:var(--space-16);align-items:center;margin-top:var(--space-16)}
+button,.button,input{font:inherit}button,.button{min-height:var(--laptop-control);padding:var(--space-8) var(--space-16);border:var(--line-thin) solid var(--line-control);border-radius:var(--radius-md);background:var(--fill-surface);color:var(--tx-primary);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);transition:background-color var(--motion-fast) var(--ease)}
+.touch button,.touch.button{min-height:var(--touch-control)}.primary{background:var(--gold);color:var(--tx-on-brand)}
+.hover{background:var(--fill-hover)}.pressed{background:var(--fill-pressed)}
+.primary.hover{background:var(--fill-gold-hover)}.primary.pressed{background:var(--fill-gold-pressed)}
+.quiet{border-color:var(--fill-surface)}.danger{border:var(--line-strong) solid var(--line-control)}
+.focus,:focus-visible{outline:var(--line-focus-width) solid var(--line-focus);outline-offset:var(--focus-offset)}
+button:disabled,.disabled{background:var(--fill-disabled);color:var(--tx-muted);border-color:var(--line-subtle);cursor:default}
+.gauge{height:var(--bar-height);background:var(--fill-track);border-radius:var(--radius-sm);margin:var(--space-12) var(--zero)}
+.gauge span{display:block;width:var(--progress);height:var(--full);background:var(--gold);border-radius:var(--radius-sm)}
+.chapter-bar{height:var(--thin-bar)}.chapter-bar span{width:var(--chapter-progress)}.accent{color:var(--tx-accent)}
+.chapter{padding:var(--space-20);border:var(--line-thin) solid var(--line-subtle);border-radius:var(--radius-md);background:var(--fill-surface)}
+.chapter.disabled{background:var(--fill-disabled);color:var(--tx-muted)}.tally{display:grid;grid-template-columns:var(--tally-columns);gap:var(--space-4)}
+.tile{height:var(--tile);background:var(--fill-track);border-radius:var(--radius-sm)}.tile.done{background:var(--gold)}
+.question{max-width:var(--measure)}.stem{font-family:var(--font-reading);font-size:var(--type-stem-size);line-height:var(--type-stem-leading);font-weight:var(--type-stem-weight)}
+.option{width:var(--full);justify-content:flex-start;min-height:var(--touch-control);padding:var(--space-16);text-align:left}
+.selected{background:var(--fill-selected);border-color:var(--line-control)}.correct{background:var(--fill-correct);border-color:var(--state-correct)}.wrong{background:var(--fill-wrong);border-color:var(--state-wrong)}
+.correct-mark{color:var(--state-correct)}.wrong-mark{color:var(--state-wrong)}.explanation{border-left:var(--line-focus-width) solid var(--line-control)}
+.figure{height:var(--figure-height);display:grid;place-items:center;background:var(--bg);border:var(--line-thin) solid var(--line-control);border-radius:var(--radius-md)}figcaption{margin-top:var(--space-8);color:var(--tx-muted);font-size:var(--type-small-size)}
+input{width:var(--full);min-height:var(--touch-control);padding:var(--space-12);color:var(--tx-primary);background:var(--fill-surface);border:var(--line-thin) solid var(--line-control);border-radius:var(--radius-md)}
+input::placeholder{color:var(--tx-muted);opacity:var(--flex-one)}.check{width:var(--tile);height:var(--tile);min-height:var(--zero);accent-color:var(--gold)}
+.check-demo{width:var(--tile);height:var(--tile);display:grid;place-items:center;border:var(--line-thin) solid var(--line-control);border-radius:var(--radius-sm);background:var(--gold);color:var(--tx-on-brand)}
+.toggle{width:var(--toggle-width);height:var(--space-32);border:var(--line-thin) solid var(--line-control);border-radius:var(--radius-lg);padding:var(--space-4);background:var(--gold);display:flex;justify-content:flex-end}
+.toggle span{width:var(--tile);height:var(--tile);border-radius:var(--radius-md);background:var(--tx-on-brand)}
+.segment{display:inline-flex;gap:var(--space-4);padding:var(--space-4);border:var(--line-thin) solid var(--line-control);border-radius:var(--radius-md);background:var(--fill-surface)}
+.chip{display:inline-flex;padding:var(--space-4) var(--space-12);border:var(--line-thin) solid var(--line-subtle);border-radius:var(--radius-sm);font-size:var(--type-small-size)}
+.endpoint{background:var(--fill-endpoint)}.house{background:var(--fill-house)}.grade{background:var(--fill-grade)}.self{background:var(--fill-self)}
+.overlay-stage{padding:var(--space-32);background:var(--fill-disabled);border-radius:var(--radius-lg)}.modal{max-width:var(--modal-width);margin:var(--zero) var(--auto)}
+.toast,.tooltip{background:var(--fill-surface);border:var(--line-thin) solid var(--line-control);border-radius:var(--radius-md);padding:var(--space-16)}
+.mini-wrap{box-sizing:content-box;width:var(--laptop-mini-width);height:var(--laptop-mini-height);overflow:hidden;border:var(--line-thin) solid var(--line-control);border-radius:var(--radius-lg)}
+.mini-wrap.ipad{width:var(--ipad-mini-width);height:var(--ipad-mini-height)}
+.mini{width:var(--laptop-width);height:var(--laptop-height);transform:scale(var(--mini-scale));transform-origin:var(--mini-origin);padding:var(--space-64);background:var(--bg)}
+.ipad .mini{width:var(--ipad-width);height:var(--ipad-height)}.mini .card{max-width:var(--mini-card);margin:var(--mini-margin) var(--auto)}.ipad .reading{font-size:var(--mini-ipad-body)}
+.frames{display:flex;gap:var(--space-24);align-items:flex-start}.full-button{width:var(--full)}
+'''
+
+# Every text token / fill combination allowed in these specimens is audited. This
+# deliberately includes conservative combinations beyond those currently shown.
+base_fills=['bg','fill-surface','fill-hover','fill-pressed','fill-disabled','fill-selected','fill-correct','fill-wrong','fill-endpoint','fill-house','fill-grade','fill-self']
+pairs=[]
+for tx in ['tx-primary','tx-muted']:
+    pairs += [(tx,bg,4.5,'body') for bg in base_fills]
+pairs += [('tx-accent',bg,4.5,'body') for bg in ['bg','fill-surface']]
+pairs += [('tx-on-brand',bg,4.5,'body') for bg in ['gold','fill-gold-hover','fill-gold-pressed']]
+pairs += [('state-correct','fill-correct',4.5,'body'),('state-wrong','fill-wrong',4.5,'body')]
+pairs += [('line-focus',bg,3,'focus') for bg in base_fills]
+pairs += [('line-control',bg,3,'control') for bg in ['bg','fill-surface','fill-hover','fill-pressed','fill-selected']]
+results=[]
+for theme,p in palettes.items():
+    for fg,bg,minimum,kind in pairs:
+        r=contrast(p[fg],p[bg]); results.append((theme,fg,bg,r,minimum,kind))
+        assert r>=minimum, (theme,fg,bg,r,minimum)
+
+def section(n,title,body): return f'<section><h2>{n:02d} / {title}</h2>{body}</section>'
+def bar(thin=False): return f'<div class="gauge {"chapter-bar" if thin else ""}" role="img" aria-label="{30 if thin else 48}% complete"><span></span></div>'
+def card(label,body,extra=''): return f'<article><span class="label">{label}</span><div class="card stack {extra}">{body}</div></article>'
+def button(text,cls='',disabled=False): return f'<button type="button" class="{cls}" {"disabled" if disabled else ""}>{text}</button>'
+def swatches(theme):
+    p=palettes[theme]; out=[]
+    for token,value in p.items():
+        lines=[]
+        for th,fg,bg,r,minimum,kind in results:
+            if th==theme and ((token==bg) or (token==fg and not token.startswith('fill-'))):
+                lines.append(f'--{fg} / --{bg}: <b>{r:.2f}:1</b> ({kind}, ≥{minimum:g})')
+        if not lines:
+            lines=['Decorative fill / rule; no text placed on this token.']
+        out.append(f'<div class="swatch"><div class="paint" style="background:var(--{token})"></div><strong>--{token} · {value}</strong><small>'+ '<br>'.join(lines)+'</small></div>')
+    return '<p class="intro">Ratios use sRGB relative luminance. Text ≥4.5:1; focus and control boundaries ≥3:1. Each permitted text/fill pairing is listed beside its swatch. Decorative rules and tracks are not control boundaries.</p><div class="swatches">'+''.join(out)+'</div>'
+
+def components(theme):
+    sections=[section(1,'Colour / independent roles',swatches(theme))]
+    examples=[('wordmark','HEROPHILUS','GFS Didot · display'),('title','A quieter place to study','GFS Didot · display'),('card','Chapters and question banks','GFS Didot · display'),('body','Read at your own pace. Return to the explanation when you need it.','Literata · reading'),('small','Question bank · 46 questions','Inter · UI'),('number','30%','Inter for timers; Didot for mastery')]
+    rows=''
+    for k,sample,family in examples:
+        size,lh,w=types[k]; cls={'body':'reading','small':'label','number':'number','wordmark':'wordmark'}.get(k,'')
+        style=f'font-size:var(--type-{k}-size);line-height:var(--type-{k}-leading);font-weight:var(--type-{k}-weight);font-family:var(--font-display)' if k in ('title','card') else ''
+        rows+=f'<div class="type-row"><div><strong>{k.title()}</strong><p class="label">{family} · {size}px / {lh} · {w}</p></div><div class="{cls}" style="{style}">{sample}</div></div>'
+    sections.append(section(2,'Type / Pair A', '<p class="intro">Intended: GFS Didot, Literata, Inter. Local fallbacks: Georgia / Times New Roman; Arial / Helvetica. Reading measure 65ch. All counts and timers use tabular lining figures.</p>'+rows+'<p class="intro">Quiz stem 17px / 1.6. Reading 18px / 1.6 on laptop; 20px / 1.6 on iPad. UI 16px / 1.5. Timer uses Inter at 16px; the 60px display number is mastery only.</p>'))
+    rulers=''.join(f'<div><small>{s}px</small><div class="ruler" style="width:var(--space-{s})"></div></div>' for s in (4,8,12,16,20,24,32,40,48,64,80))
+    radii=''.join(f'<div class="radius" style="border-radius:var(--radius-{name})">{v}px</div>' for name,v in [('sm',2),('md',6),('lg',12)])
+    sections.append(section(3,'Spacing / corners',f'<div class="rulers">{rulers}</div><div class="row" style="margin-top:var(--space-32)">{radii}<p class="label">2: bars, tags, tiles · 6: controls, rows · 12: cards, modal<br>Hairlines 1px · emphasis 2px · focus 3px with 4px offset · shadows none</p></div>'))
+    matrices=''
+    for size in ('Laptop · 40px','iPad touch · 48px'):
+        matrices+=f'<h3 style="margin-top:var(--space-32)">{size}</h3><div class="matrix {"touch" if "iPad" in size else ""}"><span class="label">Component</span>'+''.join(f'<small>{s}</small>' for s in ('Default','Hover','Pressed','Focus','Disabled'))
+        for label,cls,text in [('Primary','primary','Continue'),('Secondary','','Save note'),('Quiet / text','quiet','View chapter'),('Danger','danger','End session')]:
+            matrices+=f'<small>{label}</small>'+''.join(button(text,cls+' '+state,state=='disabled') for state in ('','hover','pressed','focus','disabled'))
+        matrices+='</div>'
+    sections.append(section(4,'Buttons / visible state specimens',matrices+'<p class="intro">Danger uses a strong neutral outline and explicit action wording. Red is reserved for wrong answers. Disabled controls retain readable text; these states are static examples, not an application workflow.</p>'))
+    subject='<div class="row between"><h3>ENT</h3><small>2,240 questions</small><span class="accent">48% lit</span></div>'+bar()+'<p class="label">14 ships arriving for review</p>'
+    cont='<h3>Continue where you left off</h3><p class="label">ENT · Otalgia · question 20 of 46</p>'+button('Continue','primary full-button touch')
+    chapters='<div class="chapter"><div class="row between"><strong>Otalgia</strong><small>46 questions · 30%</small></div>'+bar(True)+'</div><div class="chapter disabled"><strong>Locked chapter</strong><p>Not available in this collection · 0 questions</p></div><div class="chapter disabled"><strong>Empty chapter</strong><p>No questions added · progress unavailable</p></div>'
+    sections.append(section(5,'Cards / catalogue', '<div class="grid two">'+card('Subject card · home proportions',subject)+card('Continue card',cont)+'</div><div style="margin-top:var(--space-24)"><span class="label">Chapter rows · available / locked / empty</span><div class="stack">'+chapters+'</div></div>'))
+    tally='<div class="tally">'+''.join(f'<span class="tile {"done" if i<6 else ""}"></span>' for i in range(10))+'</div><p>6 of 10 answered</p>'
+    sections.append(section(6,'Progress / no loss states','<div class="grid">'+card('Home gauge · flat 48% fill',bar()+'<p>48% lit</p>')+card('Chapter bar · 4px',bar(True)+'<p>30% complete</p>')+card('Session tally · one tile per answer',tally)+'</div><p class="intro">Home gauge keeps the gold track treatment with a flat endpoint and corrected 2px corners. Session tiles count answered questions, regardless of outcome.</p>'))
+    opts=''
+    for name,cls,text in [('Default','','A · First answer option'),('Hover','hover','B · Second answer option'),('Selected','selected','C · Selected answer'),('Correct','correct','D · Correct answer'),('Wrong','wrong','E · Your answer — incorrect'),('Disabled after answer','disabled','F · Other answer — unavailable')]:
+        mark='<span class="correct-mark">✓</span> ' if cls=='correct' else '<span class="wrong-mark">×</span> ' if cls=='wrong' else ''
+        opts+=f'<div><span class="label">Answer option / {name}</span>'+button(mark+text,'option '+cls,cls=='disabled')+'</div>'
+    question='<div class="row between"><span>Question counter · 20 / 46</span><span>Timer · 02:46</span></div><div class="card stack"><span class="label">Question stem block</span><p class="stem">This space holds the question stem exactly as supplied by the source. Keep the reading column narrow and the answer choices directly below it.</p><p class="label">Layout specimen only · no clinical content</p></div>'+opts
+    explanation='<h3>Explanation</h3><p class="reading">Show the source explanation after answering in tutor mode. Explain each distractor separately. In timed mode, show explanations after the test.</p><p class="label">A · Rationale placeholder<br>B · Rationale placeholder<br>C · Rationale placeholder</p>'
+    figure='<figure><div class="figure"><span class="label">Source figure placeholder</span></div><figcaption>Figure frame / caption · modality and view only when supplied.</figcaption></figure>'
+    sections.append(section(7,'Question / one reading column','<div class="grid two"><div class="stack question">'+question+'</div><div class="stack">'+card('Explanation box',explanation,'explanation')+card('Figure frame and caption',figure)+'<p class="label">Selected, correct and wrong states have explicit labels. Colour is supplementary. Disabled-after-answer text remains legible.</p></div></div>'))
+    prefix=theme
+    forms=f'<div class="grid two">'+card('Text input',f'<label for="{prefix}-note">Note title</label><input id="{prefix}-note" value="Otalgia revision">')+card('Search field',f'<label for="{prefix}-search">Search chapters</label><input type="search" id="{prefix}-search" placeholder="Search by chapter title">')+card('Checkbox / checked specimen','<div class="row"><span class="check-demo" role="img" aria-label="Checked">✓</span><span>Include previously answered</span></div><p class="label">44px minimum interaction wrapper in product</p>')+card('Toggle / on specimen','<div class="row"><span class="toggle" role="img" aria-label="On"><span></span></span><span>Show explanations · On</span></div><p class="label">48px interaction wrapper; 32px visual track</p>')+'</div>'
+    forms+='<div class="stack" style="margin-top:var(--space-24)"><span class="label">Segmented control / Tutor selected</span><div class="segment touch">'+button('Tutor · selected','selected')+button('Timed')+'</div><span class="label">Bank tags / muted semantic fills</span><div class="row"><span class="chip endpoint">Endpoint</span><span class="chip house">House</span><span class="chip grade">Grade Gain</span><span class="chip self">Self assessment</span></div></div>'
+    sections.append(section(8,'Forms / restrained signals',forms))
+    modal='<span class="label">Modal / end session</span><div class="overlay-stage"><div class="card modal stack"><h3>End this session?</h3><p>Your answers will be saved. You can return from the subject page.</p><div class="row">'+button('Keep studying','primary touch')+button('End session','danger touch')+'</div></div></div>'
+    sections.append(section(9,'Overlays / in-flow specimens','<div class="grid two"><div>'+modal+'</div><div class="stack"><span class="label">Toast</span><div class="toast row between"><span>Note saved</span>'+button('Dismiss','quiet')+'</div><span class="label">Tooltip</span><div class="tooltip">Flag this question · F</div><p class="label">Opaque surfaces. No blur, translucent cards or motion loops. Production modal requires focus trapping and focus return; this is a static composition.</p></div></div>'))
+    frames=''
+    for device,dim in [('laptop','1440 × 900'),('ipad','1180 × 820')]:
+        frames+=f'<div><span class="label">{device.title()} / {dim} / 50%</span><div class="mini-wrap {device}"><div class="mini"><header class="row between"><span class="wordmark">HEROPHILUS</span><span>Subjects · Review · Settings</span></header><div class="card stack"><span class="label">ENT / Otalgia</span><h1>Review the chapter</h1><p class="reading">A plain surface, a measured reading column and a single next action. The harbour painting belongs only on Home.</p>'+bar(True)+button('Continue studying','primary touch')+'</div></div></div></div>'
+    sections.append(section(10,'Study surfaces / calm at device scale','<div class="frames">'+frames+'</div>'))
+    return f'<div class="theme" data-theme="{theme}"><header><p class="eyebrow">HEROPHILUS / S3 / DESIGN SYSTEM</p><h1>{theme.title()} · Alexandria, distilled</h1><p class="intro">A static component library for study. Gold, serif headings and flat surfaces from the approved home. No painting on study screens.</p></header>'+''.join(sections)+'</div>'
+
+document='<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Herophilus · Design system board</title>\n<link rel="stylesheet" href="tokens.css">\n<style>'+css+'</style>\n</head>\n<body><main>'+components('dark')+components('light')+'</main></body>\n</html>\n'
+notes='''# S3 — Herophilus design system
+
+Static board awaiting human review. No rendering or visual inspection was performed. Source checks and mathematical contrast calculations only; no claim of clinical or visual verification.
+
+## Decisions
+
+- Read the approved icons-c-flat/index.html and all SVG sources, research-spec.md, the supplied rendered home reference and ../../../style/*.md. No network, git, app access or scanned-page handling.
+- Preserved the dark palette exactly. Study screens are opaque, plain and flat. No painting, texture, blur, glow, people, faces or emoji. Textual check and cross symbols are state indicators, not emoji.
+- Pair A: GFS Didot display, Literata reading, Inter UI. Local fallback fonts only; no @font-face or download. Font metrics await review when intended files are available.
+- 18px/1.6 reading, 17px/1.6 stem, 20px/1.6 iPad reading; 65ch reading measure. Counts/timers have tabular-nums lining-nums. Mastery uses the 60px serif number; timers use UI type.
+- Radius is exactly 2 / 6 / 12px. Spacing uses multiples of 4. Laptop buttons 40px; iPad buttons and options 48px. Checkbox and switch are labelled static specimens; product hit wrappers must be at least 44px.
+- Text (--tx-*), borders (--line-*) and raised fills (--fill-*) are independent semantic families. Never substitute one for another just because their hex values coincide.
+- Gold remains #CDA853 in both themes. Dark ink #12171C is selected for gold fills by calculation. Light accent text uses a dark gold-derived tone; bright gold itself is not used for light-theme text.
+- Correct/wrong use the research verdigris and terracotta seeds and explicit state labels. Danger uses a strong neutral outline to reserve red for wrong answers. Grade Gain pink is a muted mixture, not a new vivid accent.
+- Native-looking flat gold gauge preserves the home's fill percentage. Removed its gradient glow and changed the 3px rounding to 2px. Tally counts answers without punishing wrong outcomes.
+- Tutor explanation follows the options; timed explanations wait until completion. No real clinical question or answer key is invented.
+- Laptop miniature is 1440×900 at transform scale(.5), with a 720×450 wrapper. iPad is 1180×820 at .5, with a 590×410 wrapper. Both fit beside each other on the 1440px board.
+- Light overrides contain custom-property declarations only. The additional .theme[data-theme="light"] selector shares exactly the root theme values so both themes appear in one static file. No component CSS is duplicated by theme.
+- No shadows. Short 120/180ms token budget; reduced motion sets both durations to 0ms. No looping effects.
+- Overlays are intentionally in normal document flow; no application behaviour, focus trap, persistence or modal dismissal logic is shipped.
+
+## Home drift and corrections
+
+| Approved source | Drift | Board |
+|---|---|---|
+| mastery, subject, continue | radius 10px | 12px |
+| continue button | radius 5px | 6px |
+| due badge, ship captions | radius 4px | 2px tags / 6px controls |
+| SVG gauge track and fill | rx 3px | 2px |
+| continue button | height 43px | 40px laptop, 48px iPad |
+| cards | near-opaque alpha fills over painting | opaque surface |
+| gauge tip | radial glow | flat endpoint |
+| score | lining-nums only | tabular-nums lining-nums |
+
+## Colour derivation
+
+All blends are rounded per sRGB channel, not optical or linear-light blends. Contrast calculation subsequently linearises sRGB. Base seeds are the six owner colours. White is used solely as a neutral lightening endpoint for the cream, never as a standalone UI colour. The two research state seeds are #6FB48E and #E0795F. Every output colour appears in tokens.css and the board swatches.
+
+- Dark bg/surface/primary/muted/gold/blue: exact owner colours.
+- Light bg = cream → white 40%; surface = cream → white 75%; primary = dark bg; muted = dark bg → owner muted 43%.
+- Light accent text = gold → dark bg 60%; dark accent text = gold.
+- Subtle line = surface → primary 22%; control line = surface → primary 55%.
+- Focus = blue → cream 28% dark, blue → dark bg 55% light.
+- Hover/pressed = surface → primary 5.5%/10%; disabled = surface → muted 9%; track = surface → primary 20%.
+- Gold hover = gold → cream 15%; pressed = gold → dark bg 12%.
+- Selected = surface → blue 13%; correct/wrong fill = surface → corresponding state seed 10%.
+- Correct/wrong foreground in light = state seed → dark bg 58%/52%; dark = original seeds.
+- Endpoint = surface → gold 18%; House = surface → blue 18%; Grade Gain = surface → (terracotta → cream 55%) 12%; Self assessment = surface → muted 16%.
+
+## Contrast ledger
+
+Reproduce with `python build_board.py` (offline; writes only beside this script). WCAG contrast = (Llighter + 0.05)/(Ldarker + 0.05). sRGB channels use the 0.04045 threshold, division by 12.92 below it, and exponent 2.4 above it; luminance weights 0.2126, 0.7152, 0.0722. Decisions use unrounded ratios; display uses two decimals. Body text threshold 4.5:1 is applied to all text, including large text (whose minimum would be 3:1). Focus/control boundaries use 3:1. Disabled text also meets 4.5:1 voluntarily. Decorative tracks, chips' nonessential borders and dividers are exempt; they never carry the sole indication of a control or outcome.
+
+The ledger includes conservative text/fill combinations beyond the actual specimens so variants do not silently create unmeasured pairs. Focus is offset by 4px, adjoining the parent background/surface rather than the gold fill.
+
+| Theme | Foreground | Background | Ratio | Required | Role |
+|---|---|---|---:|---:|---|
+'''
+notes+='\n'.join(f'| {th} | --{fg} {palettes[th][fg]} | --{bg} {palettes[th][bg]} | {r:.2f}:1 | {minimum:g}:1 | {kind} |' for th,fg,bg,r,minimum,kind in results)
+notes+='''
+
+## Remaining review
+
+No unresolved design choice prevented this board. Human review still needed for overall appearance, fallback-font wrapping, intended font metrics, exact visual fit, iPad touch ergonomics and assistive-technology interaction in later implementation. No screenshot or browser rendering is claimed. The board is deliberately 1440px fixed width; phone layout is a later screen concern.
+
+## Source check results
+
+'''
+
+# Source-only checks: no browser, no render, no external libraries.
+defined=set(re.findall(r'--([\w-]+)\s*:',tokens))
+used=set(re.findall(r'var\(--([\w-]+)\)',document))
+assert not (used-defined), used-defined
+assert re.search(r'<head>\s*<meta charset="utf-8">',document)
+assert not re.search(r'#[0-9a-fA-F]{3,8}\b',css)
+assert not re.search(r'https?://|@import|@font-face',document+tokens)
+light_block=re.search(r':root\[data-theme="light"\][^{]*\{([^}]+)\}',tokens).group(1)
+assert all(re.match(r'\s*--[\w-]+\s*:',line) for line in light_block.split(';') if line.strip())
+assert set(re.findall(r'--radius-\w+:\s*(\d+)px',tokens))=={'2','6','12'}
+assert not re.search(r'<script\b',document)
+allowed=set(v.upper() for p in palettes.values() for v in p.values())
+assert set(re.findall(r'#[0-9A-Fa-f]{6}',tokens)) <= allowed
+class StructureCheck(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack=[]; self.ids=set(); self.sections=0; self.themes=[]; self.resources=[]
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if tag not in {'meta','link','input','br','hr','img','source','wbr','area','base','col','embed','param','track'}:
+            self.stack.append(tag)
+        if 'id' in attrs:
+            assert attrs['id'] not in self.ids
+            self.ids.add(attrs['id'])
+        if tag=='section': self.sections+=1
+        if 'data-theme' in attrs: self.themes.append(attrs['data-theme'])
+        for k in ('src','href'):
+            if k in attrs: self.resources.append(attrs[k])
+    def handle_endtag(self,tag):
+        assert self.stack and self.stack.pop()==tag, tag
+structure=StructureCheck(); structure.feed(document); structure.close()
+assert not structure.stack
+assert structure.sections==20 and structure.themes==['dark','light']
+assert structure.resources==['tokens.css']
+# All scalar CSS style values must be token references; structural keywords are allowed.
+style_values=css+'\n'+'\n'.join(re.findall(r'style="([^"]*)"',document))
+assert not re.search(r'(?<![\w-])\d+(?:\.\d+)?(?:px|rem|em|ms|%|vh|vw)\b',style_values)
+for text in (tokens,document,notes): text.encode('utf-8',errors='strict').decode('utf-8',errors='strict')
+report={'variable_references':len(used),'defined_tokens':len(defined),'missing_tokens':[], 'contrast_pairs':len(results),'contrast_failures':0,'strict_utf8':True,'charset_first':True,'light_declarations_only':True,'radius_scale':[2,6,12],'balanced_html':True,'unique_ids':True,'sections_per_theme':10,'external_resources':0,'literal_style_dimensions':0,'rendered':False}
+notes+='\n'.join(f'- {k}: {v}' for k,v in report.items())+'\n'
+for name,content in [('tokens.css',tokens),('index.html',document),('NOTES.md',notes)]:
+    (ROOT/name).write_text(content,encoding='utf-8',newline='\n')
+    (ROOT/name).read_bytes().decode('utf-8',errors='strict')
+print(json.dumps(report,indent=2))
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 ../research-spec.md; Get-Content -Encoding utf8 ../../../style/*.md; Get-Content -Encoding utf8 ../icons-c-flat/index.html -TotalCount 65; Get-ChildItem ../icons-c-flat/svg -Name; Get-ChildItem -Name' in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\system
+ succeeded in 32ms:
+- Sillybos/title-tag specifics, papyrus column dimensions, the dog mosaic, Pompeian wall painting, motif definitions (meander, egg-and-dart, palmette, guilloche, wave).
+- Sophilos mosaic tessera details; red chalk as Herophilos's medium.
+- Apple HIG pages (layout, keyboards, multitasking) did not render; only the "design tips" 44pt/11pt text was read. Material 48dp second-hand.
+- OFL licence text pages themselves (only METADATA labels checked).
+- Brilliant; hands-on layouts of UWorld/AMBOSS (sources are vendor blogs).
+- Local GSAP/Lenis/anime versions; WCAG 1.4.1/1.4.11 pages beyond non-text contrast.
+- Real-material colour references; all hexes are proposals.
+# characters — DRAFT (owner has not confirmed)
+
+- No people in generated art. No real people. Do not make faces, portraits, figures, anatomical demonstrators, scholars, patients, or historical reconstructions.
+- The Clepsydra figure in `app/assets/clep/`, with nine poses, is the owner's own artwork. Never redraw her, restyle her, draw anything onto her flat art, or use her as a base image for anything new.
+- Her character/design identity, recognisable as her, is fixed. Her poses may be changed, replaced, re-posed or turned 3D only by AI image-to-3D from her existing art, with Live2D as fallback. A test render must be shown to the owner before final art; the owner chooses the licence before her art is uploaded anywhere. Old PNGs remain in git history. A water level must be a separate element, never drawn onto her flat art.
+- Existing Herophilus images and the medallion icon are never regenerated.
+- Do not use Fayum portraits as generated people; the optional UI profile-avatar frame is not a request to create a face.
+# colours — DRAFT (owner has not confirmed)
+
+- Dark, lamp-lit night: Background #12171C (night sea); Surface #1B222A (basalt); Text #ECE5D3; Muted text #A8A393; Accent (gold / bronze) #CDA853 gold leaf; Accent 2 (Egyptian blue / sea) #6C9BC4; Correct (verdigris) #6FB48E; Wrong (terracotta) #E0795F; Focus ring #8DB8DE.
+- Light, papyrus & marble: Background #F5EFE0 (papyrus); Surface #FCF9F1 (marble); Text #1F1B15; Muted text #5C5648; Accent (gold / bronze) #7E5517 bronze; Accent 2 (Egyptian blue / sea) #1F4E79; Correct (verdigris) #2B6646; Wrong (terracotta) #A23C26; Focus ring #1F4E79.
+- Roles and hexes are proposals from the spec. Real-material hue references for Egyptian blue and papyrus tone are [unverified].
+- Correct and wrong must also differ by icon/shape, not colour alone.
+# environments — DRAFT (owner has not confirmed)
+
+- Physician's Notebook draws on an anatomy workbench with red-chalk sketches and ink margins. Herophilos did systematic human dissection and named the duodenum and torcular; his own works are lost and known through Galen and others. Red chalk as his actual medium is [unverified]. Never imply the disputed vivisection story.
+- Scroll Hall draws on scroll cabinets, hanging title tags [unverified], and a calm catalogue/search map. The Pinakes had 120 volumes, six poetry and five prose classes including medicine, ordered alphabetically by author within class; entries gave biography, works list and opening line. Keep scroll unrolling to browse/navigation, not daily reading.
+- Mosaic Floor draws on muted tessera floors and a tile per correct answer. The Sophilos mosaic at Thmuis is c. 200 BC, signed, and shows Berenike II as Alexandria. Tessera count/material is [unverified]. Wrong answers leave no shaming holes.
+- Pharos at Night draws on harbour, sea and lighthouse: built c. 284-246 BC, with square base, octagonal middle, cylindrical top and fire at night; it was 100+ m. Use it as one home-screen landmark, not a reading-view backdrop.
+# lighting — DRAFT (owner has not confirmed)
+
+- Dark mode is lamp-lit night: night sea, basalt surfaces, a restrained gold-leaf warmth, Egyptian-blue/sea accents, and the Pharos fire as a distant, singular home-screen light.
+- Light mode is papyrus and marble by day: papyrus ground, marble surface, bronze accent, Egyptian-blue/sea accent, and broad calm daylight rather than theatrical sunbeams.
+- Keep all generated environments painterly, not photo-real. Use calm flat grounds and one focal emblem where a board needs emphasis; the study interface remains visually quiet.
+- Behind any area where text will sit, hold contrast and texture in reserve: no busy paper grain, no bright flare, no high-frequency mosaic, and no active light sweep. Papyrus texture on text backgrounds is skipped because it hurts legibility.
+- Pharos lighting belongs only to the home-screen hero and dark-mode mood; it stays off reading views. Theme elements are off or static on quiz, mock and theory screens.
+- No loops or parallax on reading screens. Motion details are not in spec for generated images beyond the need for quiet, static backgrounds.
+# never — DRAFT (owner has not confirmed)
+
+- No emoji in generated art. No baked-in text. No real people. No logos of other brands.
+- No generic AI-art tells: random gradients, lens flares, glowing neon, or stock marble columns repeated in every frame. Generated art is painterly, not photo-real.
+- The Clepsydra figure in `app/assets/clep/`, nine poses, is owner artwork: never redraw, restyle, draw onto her, or use her as a base image. Her recognisable character/design identity is fixed. Re-pose, replace or turn her 3D only through AI image-to-3D from existing art, with a test render shown to the owner before final art and owner-selected licence before upload. Old PNGs stay in git history. Nothing is drawn onto flat art; water level is separate.
+- Never regenerate existing Herophilus images or the medallion icon.
+- Skip egg-and-dart and palmette in UI chrome; skip papyrus texture behind text; skip dense chrome, everything on one screen, skeuomorphic scroll unrolling for reading, streak pressure, new mascots (the Clepsydra stays, in her session-timer job), loss framing, and shaming progress holes.
+- Never imply the disputed Herophilos vivisection story. No text, faces, or figures in generated art.
+# style — DRAFT (owner has not confirmed)
+
+- Overall direction: ancient Ptolemaic Alexandria, around 300 BC: the Library, Mouseion, Pharos and Herophilos's anatomy school, interpreted as a calm, premium study tool. Painterly image material supports study; it does not compete with it.
+- Draw four concept boards: Physician's Notebook; Scroll Hall; Mosaic Floor; Pharos at Night.
+- Recommendation: build the shell as Scroll Hall, because the Pinakes catalogue idea organises subjects, chapters and search. Use Mosaic Floor for progress and quiet chapter rewards. Use Pharos at Night only for the home-screen hero light and dark-mode mood. Use Notebook only for theory and explanation margin notes.
+- UI chrome may use a single-weight meander/key as a thin divider or progress end-cap, a single wave strip as a thin section rule or sea-level bar, a guilloche only for reward/certificate borders, a sillybos chapter-label shape [unverified], and a functional tessera progress grid. Fayum portrait framing is optional for profile avatars only.
+- Skip egg-and-dart and palmette in chrome; skip papyrus texture behind text.
+- Mock-up lettering only: Pair A — GFS Didot for display, Literata for reading, Inter for numbers/UI. Generated images carry no text.
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herophilus &middot; Harbour home</title>
+<style>
+:root{color-scheme:dark;--bg:#12171C;--surface:#1B222A;--text:#ECE5D3;--muted:#A8A393;--gold:#CDA853;--blue:#6C9BC4}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{font-family:Arial,Helvetica,sans-serif;font-size:14px}.screen{position:relative;width:1440px;height:900px;overflow:hidden;background:url('ref/harbour-painting.png') center center/cover no-repeat}header{height:89px;margin:0 64px;border-bottom:2px solid #CDA85380;display:flex;align-items:center;position:relative}header:after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;transform:rotate(45deg);background:var(--gold)}.wordmark{font:22px Georgia,'Times New Roman',serif;letter-spacing:1.5px;color:var(--gold);margin-right:34px}nav{display:flex;gap:36px;align-items:center}button{font:inherit;color:inherit;cursor:default}nav button{padding:0;border:0;background:none;color:var(--muted);font-size:14px}nav button[aria-current]{color:var(--text)}.due{margin-left:auto;padding:8px 14px;border:1px solid #A8A39366;border-radius:4px;background:#12171C66;font-size:13px;color:var(--muted)}.due strong{color:var(--gold);font-weight:400;margin-left:5px}main{display:grid;grid-template-columns:820px 460px;gap:32px;margin:37px 64px 0}.mastery{height:700px;position:relative;overflow:hidden;background:linear-gradient(140deg,#12171Cf5,#1B222Af5);border:1px solid #ECE5D314;border-radius:10px}.mastery-copy{position:absolute;left:31px;top:27px;z-index:3}.mastery h1{font-size:15px;color:var(--muted);font-weight:400;margin:0 0 7px}.score{font:60px/1 Georgia,'Times New Roman',serif;font-variant-numeric:lining-nums;color:var(--gold);margin:0}.mastery-copy p:last-child{font-size:14px;color:var(--muted);margin:10px 0 0}.beam{position:absolute;left:0;top:0;width:820px;height:480px}.lighthouse{position:absolute;left:374px;top:142px;width:190px;height:344px;z-index:2}.sea{position:absolute;top:466px;left:0;right:0;bottom:0;background:#6C9BC42E}.wave{position:absolute;left:0;width:820px;height:12px}.w1{top:462px}.w2{top:508px}.w3{top:560px}.w4{top:620px}.ship{position:absolute;margin:0;z-index:4;text-align:center}.ship img{display:block;width:70px;height:55px;margin:auto}.ship figcaption{display:inline-block;margin-top:3px;border-radius:4px;background:#12171C;padding:4px 9px;font-size:11px;white-space:nowrap;line-height:15px}.ship figcaption span{color:var(--gold);margin-left:5px}.ent{left:54px;top:482.75px}.ent img{transform:translateX(34.25px)}.pediatrics{left:279px;top:486.75px}.pediatrics img{transform:translateX(20.25px)}.ophthalmology{left:189px;top:554.75px}.ophthalmology img{transform:translateX(2.25px)}.neuropsychiatry{left:39px;top:596.75px}.neuropsychiatry img{transform:translateX(2.25px)}.sidebar{display:flex;flex-direction:column;gap:24px}.subject{height:115px;padding:22px 20px 16px;background:#1B222Af5;border:1px solid #ECE5D31A;border-radius:10px}.subject-head{display:flex;align-items:baseline;gap:10px;white-space:nowrap}.subject h2{font:24px/1.1 Georgia,'Times New Roman',serif;font-weight:400;margin:0}.count{font-size:14px;color:var(--muted)}.lit{margin-left:auto;color:var(--gold);font-size:16px;white-space:nowrap}.gauge{overflow:visible;display:block;width:420px;height:10px;margin:6px 0 7px}.arrival{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;margin:0}.arrival img{width:22px;height:18px}.continue{height:154px;padding:22px 20px;background:#1B222Af5;border:1px solid #CDA85380;border-radius:10px}.continue h2{font:24px/1.2 Georgia,'Times New Roman',serif;margin:0 0 8px;font-weight:400}.continue p{font-size:14px;color:var(--muted);margin:0 0 9px}.continue button{display:block;width:100%;height:43px;background:var(--gold);color:var(--bg);border:0;border-radius:5px;font-size:16px}
+</style>
+</head>
+<body><div class="screen">
+<header><div class="wordmark">HEROPHILUS</div><nav aria-label="Main navigation"><button type="button" aria-current="page">Home</button><button type="button">Subjects</button><button type="button">Mock exams</button><button type="button">Review</button></nav><button type="button" class="due">Review due <strong>38</strong></button></header>
+<main><section class="mastery" aria-labelledby="mastery-title"><div class="mastery-copy"><h1 id="mastery-title">Overall mastery</h1><p class="score">30%</p><p>The tower lights from the base up as you master questions.</p></div>
+<img class="beam" src="svg/beam.svg" alt=""><div class="sea"></div><img class="lighthouse" src="svg/lighthouse.svg" alt="Flat cream and blue Pharos lighthouse">
+<img class="wave w1" src="svg/waves.svg" alt=""><img class="wave w2" src="svg/waves.svg" alt=""><img class="wave w3" src="svg/waves.svg" alt=""><img class="wave w4" src="svg/waves.svg" alt="">
+<figure class="ship ent"><img src="svg/ship-ent.svg" alt="Sailboat with a solid ear sign"><figcaption>ENT <span>14</span></figcaption></figure>
+<figure class="ship pediatrics"><img src="svg/ship-pediatrics.svg" alt="Sailboat with a rising growth curve"><figcaption>Pediatrics <span>9</span></figcaption></figure>
+<figure class="ship ophthalmology"><img src="svg/ship-ophthalmology.svg" alt="Sailboat with an almond eye and iris sign"><figcaption>Ophthalmology <span>9</span></figcaption></figure>
+<figure class="ship neuropsychiatry"><img src="svg/ship-neuropsychiatry.svg" alt="Sailboat with a side-view brain sign"><figcaption>Neuropsychiatry <span>6</span></figcaption></figure>
+</section><aside class="sidebar" aria-label="Subject progress">
+<section class="subject" aria-label="ENT progress"><div class="subject-head"><h2>ENT</h2><span class="count">2,240 questions</span><span class="lit">48% lit</span></div><img class="gauge" src="svg/gauge.svg" alt="48% lit"><p class="arrival"><img src="svg/ship-mark.svg" alt="">14 ships arriving for review</p></section>
+<section class="subject" aria-label="Ophthalmology progress"><div class="subject-head"><h2>Ophthalmology</h2><span class="count">1,853 questions</span><span class="lit">33% lit</span></div><img class="gauge" src="svg/gauge-ophthalmology.svg" alt="33% lit"><p class="arrival"><img src="svg/ship-mark.svg" alt="">9 ships arriving for review</p></section>
+<section class="subject" aria-label="Neuropsychiatry progress"><div class="subject-head"><h2>Neuropsychiatry</h2><span class="count">1,047 questions</span><span class="lit">21% lit</span></div><img class="gauge" src="svg/gauge-neuropsychiatry.svg" alt="21% lit"><p class="arrival"><img src="svg/ship-mark.svg" alt="">6 ships arriving for review</p></section>
+<section class="subject" aria-label="Pediatrics progress"><div class="subject-head"><h2>Pediatrics</h2><span class="count">1,897 questions</span><span class="lit">12% lit</span></div><img class="gauge" src="svg/gauge-pediatrics.svg" alt="12% lit"><p class="arrival"><img src="svg/ship-mark.svg" alt="">9 ships arriving for review</p></section>
+<section class="continue"><h2>Continue where you left off</h2><p>ENT &middot; Otalgia &middot; question 20 of 46</p><button type="button">Continue</button></section>
+</aside></main></div></body></html>
+beam.svg
+gauge-neuropsychiatry.svg
+gauge-ophthalmology.svg
+gauge-pediatrics.svg
+gauge.svg
+lighthouse.svg
+ship-ent.svg
+ship-mark.svg
+ship-neuropsychiatry.svg
+ship-ophthalmology.svg
+ship-pediatrics.svg
+waves.svg
+render
+BRIEF.md
+build_board.py
+codex-run-1.log
+codex-run-2.log
+FIX-1.md
+home-r4.png
+index.html
+NOTES.md
+tokens.css
+
+codex
+The board has a local generator, so I’ll update it alongside the generated files to keep the fixes reproducible. I’m using muted rose for Grade Gain and olive for Self assessment, adding a short bar beside “Locked,” and darkening the light progress track.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+p=Path('build_board.py')
+s=p.read_text(encoding='utf-8')
+s=s.replace('import json','import json\\nimport colorsys')
+s=s.replace('# Pink is a desaturated red/cream mixture, never an additional saturated accent.\\nPINK=mix(RED,TEXT,.55)', '''# Rotate existing material hues; retain their saturation/lightness before surface blending.
+def rotate(seed, degrees):
+    rgb=[int(seed[i:i+2],16)/255 for i in (1,3,5)]
+    h,l,s=colorsys.rgb_to_hls(*rgb)
+    return '#' + ''.join(f'{round(v*255):02X}' for v in colorsys.hls_to_rgb((h+degrees/360)%1,l,s))
+PINK=rotate(RED,-35)
+OLIVE=rotate(GOLD,35)''')
+s=s.replace(\"'fill-track':mix(surface,text,.20)\",\"'fill-track':mix(surface,text,.70 if light else .20)\")
+s=s.replace(\"'fill-grade':mix(surface,PINK,.12),'fill-self':mix(surface,MUTED,.16)\",\"'fill-grade':mix(surface,PINK,.32 if light else .22),'fill-self':mix(surface,OLIVE,.32 if light else .18),\\n       'fill-lock':mix(GOLD,BG,.40) if light else mix(GOLD,SURFACE,.25)\")
+s=s.replace(\"'scheme':'dark','outline-none':'none'\", \"'scheme':'dark','outline-none':'none','fill-canvas':mix(TEXT,'#FFFFFF',.40)\")
+s=s.replace('background:var(--bg);color:var(--tx-primary)}\\nbody{','background:var(--fill-canvas);color:var(--tx-primary)}\\nmain{display:flow-root}\\nbody{',1)
+s=s.replace('.chapter.disabled{', '.lock-status{display:inline-flex;align-items:center;gap:var(--space-8);color:var(--tx-muted)}.lock-marker{display:inline-block;width:var(--space-16);height:var(--space-4);background:var(--fill-lock);border-radius:var(--radius-sm)}\\n.chapter.disabled{',1)
+s=s.replace('<div class=\"chapter disabled\"><strong>Locked chapter</strong>', '<div class=\"chapter locked\"><div class=\"row between\"><strong>Unavailable chapter</strong><small class=\"lock-status\"><span class=\"lock-marker\" aria-hidden=\"true\"></span>Locked</small></div>')
+s=s.replace('{device.title()} / {dim}', '{\"iPad\" if device==\"ipad\" else \"Laptop\"} / {dim}')
+s=s.replace(\"results=[]\", \"pairs += [('gold','fill-track',3,'progress'),('fill-lock','fill-surface',3,'marker')]\\nresults=[]\")
+s=s.replace('track = surface → primary 20%.','track = surface → primary 20% dark / 70% light.')
+s=s.replace('Grade Gain = surface → (terracotta → cream 55%) 12%; Self assessment = surface → muted 16%.', 'Grade Gain = terracotta HLS hue rotated −35° toward rose, blended into surface 22% dark / 32% light; Self assessment = gold HLS hue rotated +35° toward olive, blended into surface 18% dark / 32% light. These muted bank hues follow the Round 2 owner request.\\n- Locked marker = gold → surface 25% dark; gold → dark bg 40% light. Canvas outside the board uses the light background.')
+s=s.replace(\"Decorative tracks, chips' nonessential borders and dividers are exempt\", \"Chips' nonessential borders and dividers are exempt\")
+s=s.replace('Decorative rules and tracks are not control boundaries.', 'Progress fill/track and locked markers also meet ≥3:1; decorative rules are not control boundaries.')
+s=s.replace(\"notes+='\\\\n'.join(f'- {k}: {v}' for k,v in report.items())+'\\\\n'\", \"\"\"notes+='\\\\n'.join(f'- {k}: {v}' for k,v in report.items())+'\\\\n'
+notes+='''
+## Round 2
+
+- Separated Grade Gain (muted rose) and Self assessment (muted olive) in both themes. Updated the swatch ratios and full contrast ledger above.
+- Corrected both miniature labels to iPad.
+- Locked rows now use the surface fill with a short flat gold-muted bar and explicit muted Locked text. Empty rows retain the greyed disabled fill and no-questions wording.
+- Darkened the light progress track; gold stays #CDA853. Gauge, chapter bar and tally share this token.
+- Set the page canvas to the light background and made main a flow root so the page ends on light, including any exposed canvas below the final section.
+- Updated the generator so subsequent offline runs retain all five fixes. Source checks only; no rendering, git, network or deletes. Visual appearance awaits human review.
+
+| Theme | Grade primary / muted text | Self primary / muted text | Gold / track |
+|---|---:|---:|---:|
+'''
+for theme,p in palettes.items():
+    notes+=f\"| {theme} | {contrast(p['tx-primary'],p['fill-grade']):.2f}:1 / {contrast(p['tx-muted'],p['fill-grade']):.2f}:1 | {contrast(p['tx-primary'],p['fill-self']):.2f}:1 / {contrast(p['tx-muted'],p['fill-self']):.2f}:1 | {contrast(p['gold'],p['fill-track']):.2f}:1 |\\\\n\"
+notes+='\\\\nRound 2 source checks: '+json.dumps(report,sort_keys=True)+'\\\\n'
+\"\"\")
+s=s.replace(\"allowed=set(v.upper() for p in palettes.values() for v in p.values())\", \"allowed=set(v.upper() for p in palettes.values() for v in p.values()) | {metrics['fill-canvas']}\")
+p.write_text(s,encoding='utf-8')
+'@ | python -
+python build_board.py" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\system
+ exited 1 in 183ms:
+Traceback (most recent call last):
+  File "D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\system\build_board.py", line 152, in <module>
+    assert r>=minimum, (theme,fg,bg,r,minimum)
+           ^^^^^^^^^^
+AssertionError: ('dark', 'tx-muted', 'fill-self', 4.265275747496946, 4.5)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+p=Path('build_board.py');s=p.read_text(encoding='utf-8').replace(\"mix(surface,OLIVE,.32 if light else .18)\",\"mix(surface,OLIVE,.32 if light else .14)\")
+p.write_text(s,encoding='utf-8')
+'@ | python -
+python build_board.py" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\system
+ succeeded in 184ms:
+{
+  "variable_references": 114,
+  "defined_tokens": 120,
+  "missing_tokens": [],
+  "contrast_pairs": 100,
+  "contrast_failures": 0,
+  "strict_utf8": true,
+  "charset_first": true,
+  "light_declarations_only": true,
+  "radius_scale": [
+    2,
+    6,
+    12
+  ],
+  "balanced_html": true,
+  "unique_ids": true,
+  "sections_per_theme": 10,
+  "external_resources": 0,
+  "literal_style_dimensions": 0,
+  "rendered": false
+}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding utf8 NOTES.md -Tail 24; Select-String -Path NOTES.md -Pattern 'track =|Endpoint =|Locked marker'; Select-String -Path tokens.css -Pattern 'fill-grade|fill-self|fill-track|fill-canvas'" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\system
+ succeeded in 89ms:
+- light_declarations_only: True
+- radius_scale: [2, 6, 12]
+- balanced_html: True
+- unique_ids: True
+- sections_per_theme: 10
+- external_resources: 0
+- literal_style_dimensions: 0
+- rendered: False
+
+## Round 2
+
+- Separated Grade Gain (muted rose) and Self assessment (muted olive) in both themes. Updated the swatch ratios and full contrast ledger above.
+- Corrected both miniature labels to iPad.
+- Locked rows now use the surface fill with a short flat gold-muted bar and explicit muted Locked text. Empty rows retain the greyed disabled fill and no-questions wording.
+- Darkened the light progress track; gold stays #CDA853. Gauge, chapter bar and tally share this token.
+- Set the page canvas to the light background and made main a flow root so the page ends on light, including any exposed canvas below the final section.
+- Updated the generator so subsequent offline runs retain all five fixes. Source checks only; no rendering, git, network or deletes. Visual appearance awaits human review.
+
+| Theme | Grade primary / muted text | Self primary / muted text | Gold / track |
+|---|---:|---:|---:|
+| dark | 9.60:1 / 4.78:1 | 9.45:1 / 4.71:1 | 4.03:1 |
+| light | 11.93:1 / 5.13:1 | 14.36:1 / 6.18:1 | 3.07:1 |
+
+Round 2 source checks: {"balanced_html": true, "charset_first": true, "contrast_failures": 0, "contrast_pairs": 100, "defined_tokens": 120, "external_resources": 0, "light_declarations_only": true, "literal_style_dimensions": 0, "missing_tokens": [], "radius_scale": [2, 6, 12], "rendered": false, "sections_per_theme": 10, "strict_utf8": true, "unique_ids": true, "variable_references": 114}
+
+NOTES.md:44:- Hover/pressed = surface → primary 5.5%/10%; disabled = surface → muted 9%; track = surface → primary 20%.
+NOTES.md:48:- Endpoint = surface → gold 18%; House = surface → blue 18%; Grade Gain = surface → (terracotta → cream 
+55%) 12%; Self assessment = surface → muted 16%.
+tokens.css:20:  --fill-track: #45494C;
+tokens.css:30:  --fill-grade: #462F40;
+tokens.css:31:  --fill-self: #2F3A30;
+tokens.css:90:  --fill-canvas: #F4EFE5;
+tokens.css:143:  --fill-track: #585A5D;
+tokens.css:153:  --fill-grade: #F2C7D4;
+tokens.css:154:  --fill-self: #E1EAC0;
+
+
+
+codex
+The contrast checks pass for all 100 pairs. Gold against the light track measures 3.07:1, and tag text stays above 4.5:1 in both themes. I’m finishing the notes and checking the saved files; visual review remains for the human reviewer.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+p=Path('build_board.py');s=p.read_text(encoding='utf-8')
+lines=s.splitlines()
+for i,line in enumerate(lines):
+    if line.startswith('- Hover/pressed ='):
+        lines[i]='- Hover/pressed: surface toward primary 5.5%/10%; disabled: surface toward muted 9%; track: surface toward primary 20% dark / 70% light.'
+    if line.startswith('- Endpoint ='):
+        lines[i]='- Endpoint: surface toward gold 18%; House: surface toward blue 18%. Grade Gain: terracotta HLS hue rotated -35 degrees toward rose, then blended into surface 22% dark / 32% light. Self assessment: gold HLS hue rotated +35 degrees toward olive, then blended into surface 14% dark / 32% light. Bank hues follow the Round 2 owner request.\\n- Locked marker: gold toward surface 25% dark; gold toward dark bg 40% light. Exposed page canvas uses the light background.'
+p.write_text('\\n'.join(lines)+'\\n',encoding='utf-8')
+'@ | python -
+python build_board.py
+@'
+from pathlib import Path
+import re
+css=Path('tokens.css').read_bytes().decode('utf-8',errors='strict')
+h=Path('index.html').read_bytes().decode('utf-8',errors='strict')
+n=Path('NOTES.md').read_bytes().decode('utf-8',errors='strict')
+assert not(set(re.findall(r'var\\(--([\\w-]+)\\)',h))-set(re.findall(r'--([\\w-]+)\\s*:',css)))
+assert 'Ipad' not in h and h.count('iPad / 1180')==2
+assert h.count('class=\"chapter locked\"')==2
+assert h.count('class=\"lock-marker\" aria-hidden=\"true\"')==2
+assert h.count('class=\"chapter disabled\"')==2
+assert 'background:var(--fill-canvas)' in h
+assert n.count('## Round 2')==1
+assert '\\ufffd' not in h+css+n
+print('Saved-file checks passed: UTF-8, defined variables, iPad labels, locked/empty markup, light canvas, Round 2 notes.')
+'@ | python -" in D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\system
+ succeeded in 271ms:
+{
+  "variable_references": 114,
+  "defined_tokens": 120,
+  "missing_tokens": [],
+  "contrast_pairs": 100,
+  "contrast_failures": 0,
+  "strict_utf8": true,
+  "charset_first": true,
+  "light_declarations_only": true,
+  "radius_scale": [
+    2,
+    6,
+    12
+  ],
+  "balanced_html": true,
+  "unique_ids": true,
+  "sections_per_theme": 10,
+  "external_resources": 0,
+  "literal_style_dimensions": 0,
+  "rendered": false
+}
+Saved-file checks passed: UTF-8, defined variables, iPad labels, locked/empty markup, light canvas, Round 2 notes.
+
+codex
+AGENTS.md loaded — Herophilus
+
+Applied all five fixes and updated the generator. Appended `## Round 2` to NOTES.md.
+
+- 100 contrast pairs pass; light gold/track: **3.07:1**.
+- No undefined CSS variables; strict UTF-8 checks pass.
+- No render, git, network or deletes.
+
+Visual appearance awaits human review.
+tokens used
+54,144
+AGENTS.md loaded — Herophilus
+
+Applied all five fixes and updated the generator. Appended `## Round 2` to NOTES.md.
+
+- 100 contrast pairs pass; light gold/track: **3.07:1**.
+- No undefined CSS variables; strict UTF-8 checks pass.
+- No render, git, network or deletes.
+
+Visual appearance awaits human review.
