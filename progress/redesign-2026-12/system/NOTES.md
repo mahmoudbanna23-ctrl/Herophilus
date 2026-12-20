@@ -194,3 +194,25 @@ No unresolved design choice prevented this board. Human review still needed for 
 | light | 11.93:1 / 5.13:1 | 14.36:1 / 6.18:1 | 3.07:1 |
 
 Round 2 source checks: {"balanced_html": true, "charset_first": true, "contrast_failures": 0, "contrast_pairs": 100, "defined_tokens": 120, "external_resources": 0, "light_declarations_only": true, "literal_style_dimensions": 0, "missing_tokens": [], "radius_scale": [2, 6, 12], "rendered": false, "sections_per_theme": 10, "strict_utf8": true, "unique_ids": true, "variable_references": 114}
+
+## Round 3
+
+Self assessment now uses muted teal in both themes, separating it from Endpoint. Only the two --fill-self declarations changed. Text contrast recalculated from the actual tokens using the WCAG sRGB luminance formula documented above.
+
+| Theme | Primary text / Self | Muted text / Self |
+|---|---:|---:|
+| dark | 9.56:1 | 4.76:1 |
+| light | 14.34:1 | 6.17:1 |
+
+All four text pairs exceed 4.5:1. Earlier ledgers describe Round 2 and are superseded for Self assessment by this table. The system board?s hardcoded swatch captions and build_board.py remain outside this brief?s edit scope; regenerating that board could restore the old colours. Source checks only; appearance awaits human review.
+
+### Round 3 follow-up - subject fix round / subject NOTES Round 2
+
+Only the two --fill-self declarations changed again: dark #263A3A -> #104044; light #D8E9E5 -> #A9DDD5. This increases blue-green chroma while retaining the existing text tokens. Endpoint remains #3B3A31 dark / #F2EAD7 light.
+
+| Theme | Self fill | Primary text / Self | Muted text / Self | Self / Endpoint fill luminance ratio |
+|---|---|---:|---:|---:|
+| dark | #104044 | 9.09:1 | 4.53:1 | 1.00:1 |
+| light | #A9DDD5 | 12.01:1 | 5.16:1 | 1.25:1 |
+
+Calculated from actual tokens by ../screens/subject/check_subject.py using the WCAG sRGB formula. All four text pairs exceed 4.5:1. Dark fill separation relies on stronger chroma and the distinct bank labels, not luminance contrast; at-a-glance appearance awaits human review. These values supersede the earlier Self tables. The prior caveat about build_board.py and hardcoded board captions still applies: neither is in scope, and regenerating the board can restore old colours. Source checks only; no rendering.

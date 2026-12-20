@@ -1,0 +1,104 @@
+{
+  "laptop.html": {
+    "strict_utf8": true,
+    "charset_first": true,
+    "balanced_html": true,
+    "unique_ids": true,
+    "chapters": 60,
+    "undefined_vars": [],
+    "saved_mock_beside_dashboard": true,
+    "theory_status_count": 1,
+    "single_chapter_groups_without_heading": 7,
+    "distinct_progress_values": 37,
+    "complete_chapters": 4,
+    "self_palette": {
+      "dark": {
+        "fill_self": "#104044",
+        "text_contrast": {
+          "--tx-primary": 9.09,
+          "--tx-muted": 4.53
+        },
+        "endpoint_fill_ratio": 1.0
+      },
+      "light": {
+        "fill_self": "#A9DDD5",
+        "text_contrast": {
+          "--tx-primary": 12.01,
+          "--tx-muted": 5.16
+        },
+        "endpoint_fill_ratio": 1.25
+      }
+    },
+    "colour_literals": 0,
+    "script_tags": 0,
+    "touch_min_height_css": 40
+  },
+  "ipad-landscape.html": {
+    "strict_utf8": true,
+    "charset_first": true,
+    "balanced_html": true,
+    "unique_ids": true,
+    "chapters": 60,
+    "undefined_vars": [],
+    "saved_mock_beside_dashboard": true,
+    "theory_status_count": 1,
+    "single_chapter_groups_without_heading": 7,
+    "distinct_progress_values": 37,
+    "complete_chapters": 4,
+    "self_palette": {
+      "dark": {
+        "fill_self": "#104044",
+        "text_contrast": {
+          "--tx-primary": 9.09,
+          "--tx-muted": 4.53
+        },
+        "endpoint_fill_ratio": 1.0
+      },
+      "light": {
+        "fill_self": "#A9DDD5",
+        "text_contrast": {
+          "--tx-primary": 12.01,
+          "--tx-muted": 5.16
+        },
+        "endpoint_fill_ratio": 1.25
+      }
+    },
+    "colour_literals": 0,
+    "script_tags": 0,
+    "touch_min_height_css": 48
+  },
+  "ipad-portrait.html": {
+    "strict_utf8": true,
+    "charset_first": true,
+    "balanced_html": true,
+    "unique_ids": true,
+    "chapters": 60,
+    "undefined_vars": [],
+    "saved_mock_beside_dashboard": true,
+    "theory_status_count": 1,
+    "single_chapter_groups_without_heading": 7,
+    "distinct_progress_values": 37,
+    "complete_chapters": 4,
+    "self_palette": {
+      "dark": {
+        "fill_self": "#104044",
+        "text_contrast": {
+          "--tx-primary": 9.09,
+          "--tx-muted": 4.53
+        },
+        "endpoint_fill_ratio": 1.0
+      },
+      "light": {
+        "fill_self": "#A9DDD5",
+        "text_contrast": {
+          "--tx-primary": 12.01,
+          "--tx-muted": 5.16
+        },
+        "endpoint_fill_ratio": 1.25
+      }
+    },
+    "colour_literals": 0,
+    "script_tags": 0,
+    "touch_min_height_css": 48
+  }
+}

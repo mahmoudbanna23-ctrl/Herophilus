@@ -28,7 +28,7 @@
   --fill-endpoint: #3B3A31;
   --fill-house: #2A3846;
   --fill-grade: #462F40;
-  --fill-self: #2F3A30;
+  --fill-self: #104044;
   --fill-lock: #A08649;
   --font-display: 'GFS Didot', Georgia, 'Times New Roman', serif;
   --font-reading: 'Literata', Georgia, 'Times New Roman', serif;
@@ -151,7 +151,7 @@
   --fill-endpoint: #F2EAD7;
   --fill-house: #E0E7EB;
   --fill-grade: #F2C7D4;
-  --fill-self: #E1EAC0;
+  --fill-self: #A9DDD5;
   --fill-lock: #826E3D;
   --scheme: light;
 }

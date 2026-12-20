@@ -1,0 +1,785 @@
+OpenAI Codex v0.153.2
+--------
+workdir: D:\claude os\Medical school\Herophilus
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2935b-07d5-7bd3-8484-9c571b29743c
+--------
+user
+# Fix round 1 — subject page
+
+Read `BRIEF.md`, `NOTES.md`, `render/check-1.md` (independent review: PASS WITH FIXES). Same rules
+as BRIEF.md (write only here + `../../system/tokens.css`/`NOTES.md`; never open `app/data/`; no
+render, git, network or deletes). Rebuild the three HTML files through `build_subject.py`.
+
+1. "Open saved mock exam" (render.js 77-82, beside Dashboard) is missing from all three pages.
+   Place it where the live app shows it (it only appears when a saved mock exists — show that
+   state, and say so in NOTES.md).
+2. `tokens.css`: `--fill-self` vs `--fill-endpoint` luminance ratio is 1.05 in dark — they differ
+   only slightly in hue. Give Self assessment clearly more blue-green chroma (both themes) so it is
+   distinguishable from the Endpoint olive at a glance; keep text >= 4.5:1; record values.
+3. Chapter list: "Theory · Locked" repeats on all 60 rows and sample progress repeats (29%, 72%).
+   State theory availability once at the section/group level when it is the same for all rows,
+   and vary the sample numbers realistically (some 0, some partial, a few complete).
+4. Single-chapter groups repeat the name as heading and row. Collapse to one row (no separate
+   heading) when a group has exactly one chapter.
+
+Re-run your source checks. Append `## Round 2` to NOTES.md.
+
+codex
+I’ll locate the brief and review, make the four fixes, then rebuild the HTML through `build_subject.py` and run source checks.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Location; rg --files -g BRIEF.md -g NOTES.md -g check-1.md -g build_subject.py -g AGENTS.md' in D:\claude os\Medical school\Herophilus
+ succeeded in 27ms:
+AGENTS.md
+progress\redesign-2026-12\system\render\check-1.md
+progress\redesign-2026-12\system\NOTES.md
+progress\redesign-2026-12\system\BRIEF.md
+progress\redesign-2026-12\screens\subject\BRIEF.md
+progress\redesign-2026-12\screens\subject\render\check-1.md
+progress\redesign-2026-12\screens\subject\NOTES.md
+progress\redesign-2026-12\screens\subject\build_subject.py
+progress\redesign-2026-12\icons-c-flat\BRIEF.md
+progress\redesign-2026-12\icons-c-flat\NOTES.md
+progress\app-replan\mocks\NOTES.md
+progress\app-replan\p5\scroll-spike\NOTES.md
+progress\app-replan\p5\story\world\NOTES.md
+progress\app-replan\p5\desk3d\NOTES.md
+progress\app-replan\p5\story\her\NOTES.md
+progress\redesign-2026-12\icons-c\NOTES.md
+progress\redesign-2026-12\icons-c\BRIEF.md
+Path                                  
+----                                  
+D:\claude os\Medical school\Herophilus
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 'progress/redesign-2026-12/screens/subject/BRIEF.md'; Get-Content 'progress/redesign-2026-12/screens/subject/NOTES.md'; Get-Content 'progress/redesign-2026-12/screens/subject/render/check-1.md'; Get-Content 'progress/redesign-2026-12/screens/subject/build_subject.py'" in D:\claude os\Medical school\Herophilus
+ succeeded in 0ms:
+# S4 batch 1 â€” the subject page (Herophilus redesign)
+
+Draw the redesigned SUBJECT page (what a student sees after picking a subject on home). Static
+design mock, not app code. Write ONLY inside `progress/redesign-2026-12/screens/subject/`, plus the
+one token fix in step 0 inside `progress/redesign-2026-12/system/tokens.css` (and its NOTES.md).
+No git, no network, no deletes, no stopping processes. Your sandbox cannot render: source checks only.
+
+## Read first
+- `../../system/tokens.css`, `../../system/index.html`, `../../system/NOTES.md` â€” the approved design
+  system (owner approved 2026-12-20). Use ONLY its tokens and components. Link tokens.css by
+  relative path; do not copy values.
+- `../../icons-c-flat/index.html` + `render/home-r4.png` there â€” the approved home screen.
+- What the live app's subject page actually holds: `app/js/render.js` (find the subject/module
+  view; grep "Practise all", "Unanswered", "Paper 1", mock exam, review, theory, source/bank
+  filter) and `ref/modules.js` in this folder, a copy of the live chapter list -- do NOT open anything under `app/data/` (MODULES[].groups[].chapters[], chapters are
+  ["id","name"] tuples). Every feature the live page has must appear in the design; invent no new
+  features. List the features you found in NOTES.md with the render.js line numbers.
+
+## Owner rulings
+- Plain calm page: same palette and gold, NO harbour painting (that is home only). Flat style, no
+  emoji, no people/faces, no neon, no glassy blur, radius 2/6/12 only, calm adult copy.
+- Laptop and iPad first.
+
+## Step 0 â€” token fix
+In dark theme the Self assessment bank tag is too close to the Endpoint olive. Shift Self
+assessment toward a muted teal in both themes; re-measure its text contrast (>= 4.5:1) and record
+it in `../../system/NOTES.md` under `## Round 3`.
+
+## Deliverables (in this folder)
+Sample subject: **Pediatrics** (it has the most features: Paper 1 / Paper 2 split, four banks).
+Use its real chapter groups and names from modules.js; plausible progress numbers are fine but
+mark them as sample data in NOTES.md.
+1. `laptop.html` â€” 1440 wide, full page height (scrolls): header like home (wordmark, nav, due
+   count) without painting; subject title block with overall progress; the action row (Practise
+   all, Unanswered â€” Paper 1 / Paper 2, Mock exam, Review deck, theory/reading where the live app
+   has it); source/bank filter; chapter list grouped as in MODULES with per-chapter question count,
+   progress, theory availability, and greyed empty / locked rows as in the system board.
+2. `ipad-landscape.html` â€” 1180 x 820 viewport, same content reflowed.
+3. `ipad-portrait.html` â€” 820 x 1180 viewport (portrait is a different picture: reflow, do not
+   just shrink).
+4. `NOTES.md` â€” feature list with sources, layout decisions, anything you could not place.
+Checks: UTF-8 + `<meta charset="utf-8">` first, every var() defined in tokens.css (script it), no
+colour literals outside tokens.css, touch targets >= 44 px on the iPad files.
+# S4 batch 1 â€” Pediatrics subject page
+
+Static design mock awaiting human review. Source checks only; no browser rendering or visual-fit claim. No app data was opened. No app files, Semester 8 files, git, network, or processes were changed.
+
+## Deliverables and layout
+
+- `laptop.html`: 1440px-wide full document, 64px side margins. Home wordmark/navigation/due-count arrangement on a flat background. Title and overall progress sit side by side, followed by paired paper action cards, shared actions, source controls, and the complete chapter catalogue.
+- `ipad-landscape.html`: intended viewport 1180 Ã— 820, with vertical document scrolling. 40px side margins; paired action cards wrap their buttons as needed. Chapter rows retain title, progress, and theory columns.
+- `ipad-portrait.html`: intended viewport 820 Ã— 1180, with vertical document scrolling. 32px side margins. Navigation moves to its own line, progress sits below the title, paper action cards stack, shared actions and bank controls form two-column grids, and theory status moves below chapter title/progress. No scaling transform.
+- `subject.css`: shared component styling, referring directly to `../../system/tokens.css`. No local token copies or custom-property definitions. Existing card, chapter, primary/secondary/quiet button, gauge, bank chip, disabled, focus, and locked-marker treatments are composed into these layouts. Only layout structure is new.
+- Local font fallbacks only. No images, painting, emoji, translucent layers, shadows, or downloaded resources. Radius tokens resolve to 2/6/12px.
+- `build_subject.py` regenerates the three static HTML files from this folder's `ref/modules.js`. It does not load application code or data. `check_subject.py` writes `source-checks.json`.
+
+## Feature inventory and sources
+
+Line numbers below refer to `app/js/render.js` read for this brief.
+
+| Feature | Source | Placement |
+|---|---|---|
+| Dashboard return, subject title, question/answered totals and accuracy | 294â€“301 | Above catalogue, in the title/progress area |
+| Saved mock resume entry, conditional on a saved mock | 77â€“82 | Open saved mock exam beside Dashboard; this mock depicts the saved state |
+| Available source-bank buttons and per-bank counts | 303â€“321 | Source row with all four approved bank tags |
+| Multi-bank selection and Show all reset | 308â€“323 | All four explicitly selected, `aria-pressed="true"`, plus Show all. An explicit nonempty selection containing all four IDs is a valid live state and displays the reset |
+| Shared questions counted in every applicable bank | 313â€“316 | Source explanatory line; counts may exceed unique question total |
+| Practise all split by Paper 1 / Paper 2 | 327â€“343 | Two paper cards with independent gold actions and counts |
+| Unanswered split by paper, omitting answered questions | 344â€“350 | Secondary action in each paper card |
+| Topic selection; practice excludes deselected chapters | 328, 351â€“357 | All topics control alongside shared actions |
+| Paper headings and real group ordering | 360â€“364 | Full catalogue: Paper 1, Paper 2, then the untagged Model Final Exams group |
+| Chapter start action, question count and answered count | 365â€“375 | Full-width chapter buttons with answered fractions and flat progress bars |
+| Chapter accuracy, including untouched state | 366â€“374 | Explicit accuracy text or Not started; progress and accuracy are separate |
+| Per-chapter Continue / Restart labels | 369â€“372 | Normal Development shows Continue; first model final exam shows Restart |
+| Empty chapter disabled state | 370â€“375 | Mental Health sample row, greyed with zero questions and progress unavailable |
+| Theory availability and lock | 3, 141â€“146; `ref/modules.js:33` | Disabled Theory Â· soon action and muted Theory Â· Locked status on every chapter |
+| Review deck entry and due count | 165â€“166 | Shared action and matching header due count |
+| Mock exam entry | 171 | Shared action; no new subject-specific mock-generation flow implied |
+
+The live `vModule` itself has no per-chapter theory buttons. The brief requests theory availability on each row, so it is a noninteractive status reflecting the existing global lock, not a new reading action. The supplied reference has `LOCKED_MODULES = []` and `THEORY_LOCKED = true`: no chapter is falsely presented as independently locked. The approved locked-marker treatment is used for theory; the actual question rows remain available unless empty. No invented unavailable chapter was appended.
+
+The live source-filter empty state and topic-picker overlay are conditional states, not additional screens in this batch. The shown state has all topics and all four banks selected. No new search, sorting, downloading, chapter locking, or study-mode controls were added. Static buttons intentionally have no handlers.
+
+## Chapter source and sample data
+
+`ref/modules.js:353â€“442` supplies Pediatrics, its 22 groups, paper tags, and 60 chapter ID/name tuples. All names, group names and order are preserved, including spelling and capitalization. Model Final Exams has no paper tag and is excluded from both paper practice pools.
+
+All question counts, bank counts, answered counts, accuracy, progress, due counts, resume markers, saved-mock presence, and the Mental Health empty state are SAMPLE DATA, not live availability or student records. Subject count is 2,879; answered count is 668; displayed overall progress is rounded to 23%. Per-paper action counts are calculated from the displayed chapter counts and exclude Model Final Exams. Chapter progress bars use answered/total, rounded to whole percentages. Restart depicts a finished prior session; it does not imply every bank question was answered. The sample bank totals overlap intentionally.
+
+## Token fix
+
+Only `--fill-self` changed in the shared token file, once per theme. Round 3 in `../../system/NOTES.md` records muted-teal text contrast: dark primary/muted 9.56:1 / 4.76:1; light 14.34:1 / 6.17:1. All exceed 4.5:1 by calculation. Earlier system swatch captions and its generator remain outside this brief's write scope; see the Round 3 caveat before regenerating that board.
+
+## Source checks and limits
+
+Run offline from the workspace root:
+
+```
+python progress/redesign-2026-12/screens/subject/build_subject.py
+python progress/redesign-2026-12/screens/subject/check_subject.py
+```
+
+All three HTML files passed strict UTF-8 decoding, charset-first head checks, balanced element checks, unique IDs, and 60 unique chapter IDs. Every CSS `var()` reference is defined in the linked tokens. HTML/CSS contain no colour literals, external resources or script tags. All interactive elements are buttons; the iPad `.touch button` rule specifies a 48px minimum height and the base rule a 44px minimum width. These are source-level declarations, not measured rendered targets. Long rows grow rather than clip. Full-page scrolling is intentional at both iPad viewport sizes.
+
+Human review remains for wrapping, total page density, intended font metrics, viewport fit, touch ergonomics, and overall appearance. Nothing was rendered. No requested entry point was left unplaced; conditional overlays and navigation destinations are outside this static subject-page batch.
+# check-1: subject page (refuter)
+Verdict: PASS WITH FIXES.
+Measured: all var() defined, no colour literals in html/css, radius only tokens (2/6/12), no emoji/gradient/shadow. Self text contrast dark 9.56 / 4.76, light 14.34 / 6.17 (re-computed, match). Touch: 48px css rule (not rendered-measured).
+Fixes (ranked):
+1. laptop/ipad-*.html + build_subject.py: NOTES claims "Open saved mock exam" beside Dashboard (render.js:77-82); it is absent from all three HTML files. Add it or correct NOTES.
+2. --fill-self (#263A3A) vs --fill-endpoint (#3B3A31) luminance ratio 1.05; separation is hue only, subtle. Push self further toward blue-green (more chroma) or add a text-distinct cue.
+3. 60 identical "Theory Â· Locked" rows plus identical 29%/72% sample numbers = noise, not scannable. Show locked state once in the header/section; per-row only when different. Vary sample data.
+4. Group heading repeats the single chapter name ("Normal Development" / "Normal Development Â· Continue"). Compress single-chapter groups to one row.
+5. Chapter list is ~9 laptop screens with no jump/collapse per group; consider paper anchors.
+Other: first screen useful on all three (subject, progress, actions, sources visible; chapter list begins below fold on laptop, fine). Portrait genuinely reflowed. Not checked rendered: touch-target pixel sizes, Mental Health row visually, later parts.
+from pathlib import Path
+import re, html, json
+base=Path(__file__).parent
+s=(base/'ref/modules.js').read_text(encoding='utf-8').split("{id:'pediatrics'",1)[1]
+s=re.sub(r'/\*.*?\*/','',s,flags=re.S)
+groups=[]
+for m in re.finditer(r"\{name:'([^']+)',\s*(?:paper:(\d),\s*)?chapters:\[(.*?)\]\s*\}",s,re.S):
+ groups.append((m[1],int(m[2] or 0),re.findall(r"\['([^']+)','([^']+)'\]",m[3])))
+assert len(groups)==22, len(groups)
+rows={}; i=0
+for name,paper,chapters in groups:
+ for cid,title in chapters:
+  count=0 if cid=='mental' else (40 if not paper else 24+(i*7)%55)
+  done=int(count*.3) if i%4 else 0
+  rows[cid]=(count,done,72 if done else None)
+  i+=1
+total=sum(r[0] for r in rows.values()); done=sum(r[1] for r in rows.values()); pct=round(done/total*100)
+def button(text,cls='',extra=''):return f'<button type="button" class="{cls}" {extra}>{text}</button>'
+def gauge(pct):return f'<div class="gauge" role="img" aria-label="{pct}% answered"><span style="width:{pct}%"></span></div>'
+header='<header><span class="wordmark">HEROPHILUS</span><nav aria-label="Main navigation">'+''.join(button(x,'', 'aria-current="page"' if x=='Subjects' else '') for x in ['Home','Subjects','Mock exams','Review'])+'</nav>'+button('Review due <span class="accent">38</span>','due')+'</header>'
+hero=button('← Dashboard','quiet back')+f'<section class="hero" aria-labelledby="subject-title"><div><p class="muted label">4th year · 2nd semester</p><h1 id="subject-title">Pediatrics</h1><p class="muted">{len(rows)} chapters · {total:,} questions · 2 papers</p></div><div class="summary"><span class="number">{pct}%</span><div class="summary-detail"><p>Overall progress</p>{gauge(pct)}<small>{done:,} / {total:,} answered · 72% accuracy</small></div></div></section>'
+actions='<section aria-label="Study actions"><div class="actions">'
+for p in [1,2]:
+ ids=[cid for _,paper,chs in groups if paper==p for cid,_ in chs]
+ count=sum(rows[c][0] for c in ids); d=sum(rows[c][1] for c in ids)
+ actions+=f'<div class="card"><h2>Paper {p}</h2><div class="action-buttons">'+button(f'Practise all Paper {p} · {count:,}','primary')+button(f'Unanswered Paper {p} · {count-d:,}')+'</div></div>'
+actions+='</div><div class="utility">'+button('Mock exam')+button('Review deck · 38 due')+button('Theory · soon','','disabled')+button('All topics ›','quiet topics')+'</div></section>'
+# Explicit four-bank selection: live filter retains its Show all reset.
+banks='<section class="sources" aria-label="Question bank filter"><div class="banks"><span class="label muted">Source</span>'
+for name,cl,n in [('Endpoint','endpoint',1480),('House','house',640),('Grade Gain','grade',520),('Self assessment','self',780)]:
+ banks+=button(f'{name} · {n:,}',f'chip {cl}','aria-pressed="true"')
+banks+=button('Show all','quiet')
+banks+='</div><p class="muted label">All sources selected. Shared questions count in each bank.</p></section>'
+body='<section class="catalogue" aria-label="Chapters"><h2>Chapters</h2>'; last=None
+for gi,(name,paper,chs) in enumerate(groups):
+ if paper!=last:
+  if last is not None:body+='</section>'
+  label=f'Paper {paper}' if paper else 'Model Final Exams'
+  amount=sum(len(c) for _,p,c in groups if p==paper)
+  body+=f'<section class="paper" aria-label="{label}"><div class="paper-title"><h2>{label}</h2><small>{amount} chapters'+(' · Separate from paper practice' if not paper else '')+'</small></div>'
+  last=paper
+ body+=f'<section class="group" aria-label="{html.escape(name)}"><div class="group-heading"><span class="group-index">{gi+1:02d}</span><h3>{html.escape(name)}</h3></div><div class="rows">'
+ for cid,title in chs:
+  count,d,acc=rows[cid]; pc=round(d/count*100) if count else 0
+  resume=' · Continue' if cid=='normal-dev' else (' · Restart' if cid=='pedep-mf1' else '')
+  if cid=='pedep-mf1':
+   # Restart denotes a completed session, not completion of every question in the bank.
+   pass
+  content=f'<span><span class="chapter-name">{html.escape(title)}{resume}</span><small>{count} questions'+(' · No questions added' if not count else f' · {acc}% accuracy' if acc else ' · Not started')+'</small></span>'
+  content+=f'<span><small>{d} / {count} answered · {pc}%</small>{gauge(pc)}</span>' if count else '<span><small>Progress unavailable</small></span>'
+  content+='<span class="theory"><span class="lock-marker" aria-hidden="true"></span>Theory · Locked</span>'
+  body+=button(content,'chapter'+(' disabled' if not count else ''),f'data-chapter="{cid}"'+(' disabled' if not count else ''))
+ body+='</div></section>'
+body+='</section></section>'
+footer='<footer><p class="muted label">Theory is not yet available.</p></footer>'
+for file,cls in [('laptop.html','laptop'),('ipad-landscape.html','landscape touch'),('ipad-portrait.html','portrait touch')]:
+ out='<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Pediatrics · Herophilus</title>\n<link rel="stylesheet" href="../../system/tokens.css">\n<link rel="stylesheet" href="subject.css">\n</head>\n'+f'<body class="{cls}"><div class="screen">{header}<main>{hero}{actions}{banks}{body}{footer}</main></div></body></html>\n'
+ (base/file).write_text(out,encoding='utf-8')
+print(json.dumps({'groups':len(groups),'chapters':len(rows),'questions':total,'answered':done,'progress':pct}))
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 'progress/redesign-2026-12/screens/subject/subject.css'; Get-Content 'progress/redesign-2026-12/screens/subject/check_subject.py'; Get-Content 'progress/redesign-2026-12/system/tokens.css'; Get-Content 'progress/redesign-2026-12/system/NOTES.md'; Get-Content 'app/js/render.js' | Select-Object -Skip 65 -First 22" in D:\claude os\Medical school\Herophilus
+ succeeded in 50ms:
+
+Reproduce with `python build_board.py` (offline; writes only beside this script). WCAG contrast = (Llighter + 0.05)/(Ldarker + 0.05). sRGB channels use the 0.04045 threshold, division by 12.92 below it, and exponent 2.4 above it; luminance weights 0.2126, 0.7152, 0.0722. Decisions use unrounded ratios; display uses two decimals. Body text threshold 4.5:1 is applied to all text, including large text (whose minimum would be 3:1). Focus/control boundaries use 3:1. Disabled text also meets 4.5:1 voluntarily. Chips' nonessential borders and dividers are exempt; they never carry the sole indication of a control or outcome.
+
+The ledger includes conservative text/fill combinations beyond the actual specimens so variants do not silently create unmeasured pairs. Focus is offset by 4px, adjoining the parent background/surface rather than the gold fill.
+
+| Theme | Foreground | Background | Ratio | Required | Role |
+|---|---|---|---:|---:|---|
+| dark | --tx-primary #ECE5D3 | --bg #12171C | 14.35:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-surface #1B222A | 12.77:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-hover #262D33 | 11.10:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-pressed #30363B | 9.74:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-disabled #282E33 | 10.93:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-selected #26323E | 10.39:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-correct #233134 | 10.71:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-wrong #2F2B2F | 11.09:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-endpoint #3B3A31 | 9.11:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-house #2A3846 | 9.54:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-grade #462F40 | 9.60:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-self #2F3A30 | 9.45:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --bg #12171C | 7.15:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-surface #1B222A | 6.36:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-hover #262D33 | 5.53:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-pressed #30363B | 4.85:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-disabled #282E33 | 5.45:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-selected #26323E | 5.18:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-correct #233134 | 5.34:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-wrong #2F2B2F | 5.52:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-endpoint #3B3A31 | 4.54:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-house #2A3846 | 4.75:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-grade #462F40 | 4.78:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-self #2F3A30 | 4.71:1 | 4.5:1 | body |
+| dark | --tx-accent #CDA853 | --bg #12171C | 8.00:1 | 4.5:1 | body |
+| dark | --tx-accent #CDA853 | --fill-surface #1B222A | 7.12:1 | 4.5:1 | body |
+| dark | --tx-on-brand #12171C | --gold #CDA853 | 8.00:1 | 4.5:1 | body |
+| dark | --tx-on-brand #12171C | --fill-gold-hover #D2B166 | 8.77:1 | 4.5:1 | body |
+| dark | --tx-on-brand #12171C | --fill-gold-pressed #B7974C | 6.48:1 | 4.5:1 | body |
+| dark | --state-correct #6FB48E | --fill-correct #233134 | 5.51:1 | 4.5:1 | body |
+| dark | --state-wrong #E0795F | --fill-wrong #2F2B2F | 4.69:1 | 4.5:1 | body |
+| dark | --line-focus #90B0C8 | --bg #12171C | 7.92:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-surface #1B222A | 7.05:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-hover #262D33 | 6.13:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-pressed #30363B | 5.38:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-disabled #282E33 | 6.04:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-selected #26323E | 5.74:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-correct #233134 | 5.92:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-wrong #2F2B2F | 6.12:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-endpoint #3B3A31 | 5.03:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-house #2A3846 | 5.27:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-grade #462F40 | 5.30:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-self #2F3A30 | 5.22:1 | 3:1 | focus |
+| dark | --line-control #8E8D87 | --bg #12171C | 5.42:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-surface #1B222A | 4.82:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-hover #262D33 | 4.19:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-pressed #30363B | 3.68:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-selected #26323E | 3.92:1 | 3:1 | control |
+| dark | --gold #CDA853 | --fill-track #45494C | 4.03:1 | 3:1 | progress |
+| dark | --fill-lock #A08649 | --fill-surface #1B222A | 4.58:1 | 3:1 | marker |
+| light | --tx-primary #12171C | --bg #F4EFE5 | 15.73:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-surface #FAF8F4 | 16.99:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-hover #EDECE8 | 15.25:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-pressed #E3E2DE | 13.90:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-disabled #EBE9E5 | 14.87:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-selected #E8ECEE | 15.16:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-correct #ECF1EA | 15.74:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-wrong #F7EBE5 | 15.42:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-endpoint #F2EAD7 | 15.04:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-house #E0E7EB | 14.42:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-grade #F2C7D4 | 11.93:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-self #E1EAC0 | 14.36:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --bg #F4EFE5 | 6.76:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-surface #FAF8F4 | 7.31:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-hover #EDECE8 | 6.56:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-pressed #E3E2DE | 5.98:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-disabled #EBE9E5 | 6.39:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-selected #E8ECEE | 6.52:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-correct #ECF1EA | 6.77:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-wrong #F7EBE5 | 6.63:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-endpoint #F2EAD7 | 6.47:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-house #E0E7EB | 6.20:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-grade #F2C7D4 | 5.13:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-self #E1EAC0 | 6.18:1 | 4.5:1 | body |
+| light | --tx-accent #5D5132 | --bg #F4EFE5 | 6.82:1 | 4.5:1 | body |
+| light | --tx-accent #5D5132 | --fill-surface #FAF8F4 | 7.36:1 | 4.5:1 | body |
+| light | --tx-on-brand #12171C | --gold #CDA853 | 8.00:1 | 4.5:1 | body |
+| light | --tx-on-brand #12171C | --fill-gold-hover #D2B166 | 8.77:1 | 4.5:1 | body |
+| light | --tx-on-brand #12171C | --fill-gold-pressed #B7974C | 6.48:1 | 4.5:1 | body |
+| light | --state-correct #39594C | --fill-correct #ECF1EA | 6.77:1 | 4.5:1 | body |
+| light | --state-wrong #75463C | --fill-wrong #F7EBE5 | 6.66:1 | 4.5:1 | body |
+| light | --line-focus #3A5268 | --bg #F4EFE5 | 7.08:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-surface #FAF8F4 | 7.65:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-hover #EDECE8 | 6.87:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-pressed #E3E2DE | 6.26:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-disabled #EBE9E5 | 6.70:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-selected #E8ECEE | 6.83:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-correct #ECF1EA | 7.09:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-wrong #F7EBE5 | 6.95:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-endpoint #F2EAD7 | 6.78:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-house #E0E7EB | 6.49:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-grade #F2C7D4 | 5.37:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-self #E1EAC0 | 6.47:1 | 3:1 | focus |
+| light | --line-control #7A7C7D | --bg #F4EFE5 | 3.66:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-surface #FAF8F4 | 3.95:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-hover #EDECE8 | 3.55:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-pressed #E3E2DE | 3.24:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-selected #E8ECEE | 3.53:1 | 3:1 | control |
+| light | --gold #CDA853 | --fill-track #585A5D | 3.07:1 | 3:1 | progress |
+| light | --fill-lock #826E3D | --fill-surface #FAF8F4 | 4.66:1 | 3:1 | marker |
+
+## Remaining review
+
+No unresolved design choice prevented this board. Human review still needed for overall appearance, fallback-font wrapping, intended font metrics, exact visual fit, iPad touch ergonomics and assistive-technology interaction in later implementation. No screenshot or browser rendering is claimed. The board is deliberately 1440px fixed width; phone layout is a later screen concern.
+
+## Source check results
+
+- variable_references: 114
+- defined_tokens: 120
+- missing_tokens: []
+- contrast_pairs: 100
+- contrast_failures: 0
+- strict_utf8: True
+- charset_first: True
+- light_declarations_only: True
+- radius_scale: [2, 6, 12]
+- balanced_html: True
+- unique_ids: True
+- sections_per_theme: 10
+- external_resources: 0
+- literal_style_dimensions: 0
+- rendered: False
+
+## Round 2
+
+- Separated Grade Gain (muted rose) and Self assessment (muted olive) in both themes. Updated the swatch ratios and full contrast ledger above.
+- Corrected both miniature labels to iPad.
+- Locked rows now use the surface fill with a short flat gold-muted bar and explicit muted Locked text. Empty rows retain the greyed disabled fill and no-questions wording.
+- Darkened the light progress track; gold stays #CDA853. Gauge, chapter bar and tally share this token.
+- Set the page canvas to the light background and made main a flow root so the page ends on light, including any exposed canvas below the final section.
+- Updated the generator so subsequent offline runs retain all five fixes. Source checks only; no rendering, git, network or deletes. Visual appearance awaits human review.
+
+| Theme | Grade primary / muted text | Self primary / muted text | Gold / track |
+|---|---:|---:|---:|
+| dark | 9.60:1 / 4.78:1 | 9.45:1 / 4.71:1 | 4.03:1 |
+| light | 11.93:1 / 5.13:1 | 14.36:1 / 6.18:1 | 3.07:1 |
+
+Round 2 source checks: {"balanced_html": true, "charset_first": true, "contrast_failures": 0, "contrast_pairs": 100, "defined_tokens": 120, "external_resources": 0, "light_declarations_only": true, "literal_style_dimensions": 0, "missing_tokens": [], "radius_scale": [2, 6, 12], "rendered": false, "sections_per_theme": 10, "strict_utf8": true, "unique_ids": true, "variable_references": 114}
+
+## Round 3
+
+Self assessment now uses muted teal in both themes, separating it from Endpoint. Only the two --fill-self declarations changed. Text contrast recalculated from the actual tokens using the WCAG sRGB luminance formula documented above.
+
+| Theme | Primary text / Self | Muted text / Self |
+|---|---:|---:|
+| dark | 9.56:1 | 4.76:1 |
+| light | 14.34:1 | 6.17:1 |
+
+All four text pairs exceed 4.5:1. Earlier ledgers describe Round 2 and are superseded for Self assessment by this table. The system board?s hardcoded swatch captions and build_board.py remain outside this brief?s edit scope; regenerating that board could restore the old colours. Source checks only; appearance awaits human review.
+  renderNav();
+  const p=$('page');
+  // Drives body[data-view] in CSS â€” the alive-to-browse / calm-to-read gate.
+  document.body.dataset.view=view.name||'home';
+  /* âš ï¸ Drop the reader before EVERY render. bk-on is set by bkInit() on the way
+     into a chapter; left on, its overflow:hidden and fixed column height apply
+     to whatever view comes next and clip it. Clearing here means only the
+     chapter view can ever turn it back on. */
+  document.body.classList.remove('bk-on');
+  syncFilm();
+  const emptyCourse=activeModules().length===0&&
+    ['home','module','quiz','review','theory','flagged','mock','weak'].indexOf(view.name)>=0;
+  if(emptyCourse)vEmptyTerm(p);
+  else ({home:vHome,module:vModule,quiz:vQuiz,results:vResults,review:vReview,schedule:vSchedule,theory:vTheory,
+    moved:vMoved,flagged:vFlagged,mock:vMock,session:vSession,weak:vWeak}[view.name]||vHome)(p);
+  if((view.name==='home'||view.name==='mock')&&hasSavedMock()){
+    p.insertAdjacentHTML('afterbegin','<p><button class="btn sec" onclick="offerMockResume()">Open saved mock exam</button></p>');
+  }
+  inkMarkChips(p);
+  revealOnScroll(p);
+  /* The companion travels with the view: she repaints her readout and, the
+     first time she meets a screen, explains it. */
+
+codex
+The generator omits the saved-mock button and repeats theory status on every row. I’ll add the button beside Dashboard as requested, move theory status to the chapter section, and vary progress and accuracy. The current live condition only shows the saved-mock entry on home/mock views; I’ll note that distinction in NOTES.md.
+
+I’m using the surgical-patch skill to keep this fix scoped.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 'C:/Users/Alfa388/.agents/skills/surgical-patch/SKILL.md'; Get-Content 'progress/redesign-2026-12/system/index.html' -TotalCount 24; Get-Content 'progress/redesign-2026-12/icons-c-flat/index.html' -TotalCount 18; Get-Content 'progress/redesign-2026-12/screens/subject/ref/modules.js' | Select-Object -Skip 352 -First 94" in D:\claude os\Medical school\Herophilus
+ succeeded in 36ms:
+  {id:'pediatrics', term:'y4s2', name:'Pediatrics', icon:'teddy', color:'var(--peds)', hex:'#2e5f8a', groups:[
+    /* Remapped 2026-09-20 to the paediatrics book's chapter order (Part 1 then
+       Part 2), one group per book chapter. Chapter ids and titles are UNCHANGED;
+       only grouping and order changed. Progress/schedule is keyed by date and
+       title, never chapter id or group name, so reordering does not affect it.
+       The old groups were study-status (Non-systems / Completed earlier /
+       Systems) and are replaced. Reordered 2026-10-11 into the owner's Paper 1 /
+       Paper 2 order; each group carries paper:1 or paper:2 (the exam group has
+       none). The book chapter "Perinatal medicine" (p.106 â€” antenatal/fetal
+       medicine, resuscitation, NIPE) now has its own group and the single new
+       chapter perinatal-med (owner ruling 2026-10-11); 59 questions were moved in
+       2026-10-11 by owner ruling (only their chapter field changed; a 60th,
+       pedsa-b11-6, went back to "perinatal" after the second look; list:
+       content\peds\qb-pages\dupes\perinatal\move-60.json). The six existing "perinatal-" and
+       "neonatal-" chapters stay in Neonatal medicine (book p.140) per
+       content\peds\perinatal-neonatal-boundary.md. Chapter ids are unchanged.
+       Source: content\peds book map + that boundary file. */
+    {name:'Normal Development', paper:1, chapters:[
+      ['normal-dev','Normal Development']]},
+    {name:'Developmental problems', paper:1, chapters:[
+      ['dev-problems','Developmental delay and disability'],
+      ['dev-nd','Autism and ADHD']]},
+    {name:'Pediatric emergencies', paper:1, chapters:[
+      ['emergencies','Pediatric emergencies']]},
+    {name:'Accidents and poisoning', paper:1, chapters:[
+      ['accidents','Accidents and poisoning']]},
+    {name:'Genetics', paper:1, chapters:[
+      ['genetics','Genetics']]},
+    {name:'Neonatal medicine', paper:1, chapters:[
+      ['perinatal','The newborn and prematurity'],
+      ['perinatal-rd','Neonatal respiratory distress'],
+      ['perinatal-hie','Birth asphyxia and HIE'],
+      ['neonatal','Neonatal jaundice'],
+      ['neonatal-seiz','Neonatal seizures and birth injury'],
+      ['neonatal-sepsis','Neonatal sepsis']]},
+    {name:'Perinatal medicine', paper:1, chapters:[
+      ['perinatal-med','Perinatal medicine']]},
+    {name:'Growth and puberty', paper:1, chapters:[
+      ['growth-puberty','Growth and short stature'],['puberty','Puberty']]},
+    {name:'Nutrition', paper:1, chapters:[
+      ['nutrition','Faltering growth and obesity'],['nutrition-feed','Infant feeding'],
+      ['nutrition-pem','Protein energy malnutrition'],
+      ['nutrition-vit','Rickets and vitamin deficiencies']]},
+    {name:'Gastroenterology', paper:1, chapters:[
+      ['gastroenterology','Vomiting and reflux'],['gi-diarrhoea','Diarrhoea and constipation'],
+      ['gi-abdopain','Abdominal pain']]},
+    {name:'Infection and immunity', paper:1, chapters:[
+      ['infection','The febrile child and meningitis'],
+      ['infection-bact','Bacterial infections and Kawasaki'],
+      ['infection-rash','Maculopapular exanthems'],
+      ['infection-vesic','Vesicular exanthems'],
+      ['infection-immunity','Immunity and immunodeficiency'],
+      ['infection-vaccine','Vaccination and stewardship']]},
+    {name:'Allergy', paper:1, chapters:[
+      ['allergy','Allergy']]},
+    {name:'Respiratory Disorders', paper:1, chapters:[
+      ['resp-pneumonia','Pneumonia'],['respiratory','Asthma'],['resp-bronch','Bronchiolitis']]},
+    {name:'Cardiac Disorders', paper:2, chapters:[
+      ['cardiac','Congenital heart disease'],['cardiac-cyan','Cyanotic heart disease'],
+      ['cardiac-acq','Acquired heart disease']]},
+    {name:'Kidney & Urinary tract', paper:2, chapters:[
+      ['renal-uti','Urinary tract infection'],['renal','Glomerular disease'],
+      ['renal-cakut','CAKUT, stones and enuresis']]},
+    {name:'Liver Disorders', paper:2, chapters:[
+      ['liver','Infantile cholestasis'],['liver-hep','Viral hepatitis and chronic liver disease']]},
+    {name:'Hematological Disorders', paper:2, chapters:[
+      ['haematology','Anaemia and marrow failure'],
+      ['haem-bleeding','Bleeding and clotting disorders']]},
+    {name:'Malignant Disease', paper:2, chapters:[
+      ['malignant','Leukaemia'],['malignant-solid','Brain and solid tumours']]},
+    {name:'Diabetes & Endocrine', paper:2, chapters:[
+      ['endocrine','Diabetes mellitus'],['endo-dka','Diabetic ketoacidosis'],
+      ['endo-thyroid','Thyroid and adrenal disorders']]},
+    {name:'Neurological Disorders', paper:2, chapters:[
+      ['neuro-stroke','Stroke and intracranial haemorrhage'],['neurological','Seizures and epilepsy'],
+      ['neuro-nm','Motor and neuromuscular disorders'],['neuro-cp','Cerebral palsy']]},
+    {name:'Mental Health', paper:2, chapters:[
+      ['mental','Mental Health']]},
+    {name:'Model Final Exams', chapters:[
+      ['pedep-mf1','Model Final Exam 1 (Endpoint part 1)'],
+      ['pedep-mf2','Model Final Exam 2 (Endpoint part 1)'],
+      ['pedep-mf3','Model Final Exam 3 (Endpoint part 1)'],
+      ['pedep-mf4','Model Final Exam 4 (Endpoint part 1)'],
+      ['pedep2-mf1','Model Final Exam 1 (Endpoint part 2)'],
+      ['pedep2-mf2','Model Final Exam 2 (Endpoint part 2)'],
+      ['pedep2-mf3','Model Final Exam 3 (Endpoint part 2)'],
+      ['pedep2-mf4','Model Final Exam 4 (Endpoint part 2)']
+    ]}
+    ]}
+];
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+b=Path('progress/redesign-2026-12/screens/subject')
+p=b/'build_subject.py'; s=p.read_text(encoding='utf-8')
+s=s.replace('done=int(count*.3) if i%4 else 0\\n  rows[cid]=(count,done,72 if done else None)', \"done=count if i in (4,17,36,52) else (0 if i%5==2 else int(count*(12+(i*17)%77)/100))\\n  rows[cid]=(count,done,58+(i*11)%38 if done else None)\")
+s=s.replace(\"def button(text\", \"accuracy=round(sum(d*a for _,d,a in rows.values() if a is not None)/done)\\ndef button(text\")
+s=s.replace(\"hero=button('← Dashboard','quiet back')+\", \"hero='<div class=\\\"back-actions\\\">'+button('← Dashboard','quiet')+button('Open saved mock exam')+'</div>'+ \")
+s=s.replace('answered · 72% accuracy','answered · {accuracy}% accuracy')
+s=s.replace('<h2>Chapters</h2>\\'; last=None','<h2>Chapters</h2><p class=\"theory\"><span class=\"lock-marker\" aria-hidden=\"true\"></span>Theory · Locked for all chapters</p>\\'; last=None')
+old=' body+=f\\'<section class=\"group\" aria-label=\"{html.escape(name)}\"><div class=\"group-heading\"><span class=\"group-index\">{gi+1:02d}</span><h3>{html.escape(name)}</h3></div><div class=\"rows\">\\''
+new=' body+=f\\'<section class=\"group\" aria-label=\"{html.escape(name)}\">\\'\\n if len(chs)>1:\\n  body+=f\\'<div class=\"group-heading\"><span class=\"group-index\">{gi+1:02d}</span><h3>{html.escape(name)}</h3></div>\\'\\n body+=\\'<div class=\"rows\">\\''
+assert old in s;s=s.replace(old,new)
+s=s.replace('  content+=\\'<span class=\"theory\"><span class=\"lock-marker\" aria-hidden=\"true\"></span>Theory · Locked</span>\\'\\n','')
+s=s.replace(\"footer='<footer><p class=\\\"muted label\\\">Theory is not yet available.</p></footer>'\", \"footer=''\")
+p.write_text(s,encoding='utf-8')
+p=b/'subject.css';s=p.read_text(encoding='utf-8-sig').replace('.back{margin-top:var(--space-24)}','.back-actions{display:flex;flex-wrap:wrap;gap:var(--space-12);margin-top:var(--space-24)}').replace('minmax(0,1fr) var(--figure-height) var(--figure-height)','minmax(0,1fr) var(--figure-height)').replace('.portrait .chapter .theory{grid-column:1 / -1}','')
+p.write_text(s,encoding='utf-8')
+p=b/'../../system/tokens.css';s=p.read_text(encoding='utf-8').replace('--fill-self: #263A3A','--fill-self: #104044').replace('--fill-self: #D8E9E5','--fill-self: #A9DDD5');p.write_text(s,encoding='utf-8')
+'@ | python -
+python progress/redesign-2026-12/screens/subject/build_subject.py" in D:\claude os\Medical school\Herophilus
+ succeeded in 142ms:
+{"groups": 22, "chapters": 60, "questions": 2879, "answered": 1206, "progress": 42}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+p=Path('progress/redesign-2026-12/screens/subject/check_subject.py')
+s=p.read_text(encoding='utf-8')
+s=s.replace(\"results={} \",\"results={} \")
+s=s.replace('results={}\\n', '''def luminance(value):
+ channels=[int(value[i:i+2],16)/255 for i in (1,3,5)]
+ return sum(w*(c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4) for w,c in zip((.2126,.7152,.0722),channels))
+def contrast(a,b):
+ x,y=sorted((luminance(a),luminance(b)))
+ return (y+.05)/(x+.05)
+palette={}
+for theme,block in zip(('dark','light'),tokens.split('--fill-self:')[:2]):
+ pass
+for theme,block in zip(('dark','light'),re.findall(r'(?:"'^|'"\\\\n)(?::root \\\\{|:root\\\\[data-theme=\"light\"\\\\], \\\\.theme\\\\[data-theme=\"light\"\\\\] \\\\{)(.*?)\\\\n}',tokens,re.S)):
+ values=dict(re.findall(r'(--[\\\\w-]+):\\\\s*(#[0-9A-Fa-f]{6})',block))
+ ratios={key:contrast(values[key],values['--fill-self']) for key in ('--tx-primary','--tx-muted')}
+ assert all(r>=4.5 for r in ratios.values()),ratios
+ palette[theme]={'fill_self':values['--fill-self'],'text_contrast':{k:round(v,2) for k,v in ratios.items()},'endpoint_fill_ratio':round(contrast(values['--fill-self'],values['--fill-endpoint']),2)}
+assert len(palette)==2
+results={}
+''')
+s=s.replace(\"for theme,block in zip(('dark','light'),tokens.split('--fill-self:')[:2]):\\n pass\\n\",'')
+s=s.replace(\" assert len(p.chapters)==60 and len(set(p.chapters))==60\",''' assert len(p.chapters)==60 and len(set(p.chapters))==60
+ assert re.search(r'<div class=\"back-actions\"><button["'^>]*>← Dashboard</button><button[''^>]*>Open saved mock exam</button></div>'"',s)
+ assert s.count('Theory · Locked')==1
+ group_blocks=re.findall(r'<section class=\"group\".*?</section>',s)
+ assert len(group_blocks)==22
+ singles=0
+ for group in group_blocks:
+  n=group.count('data-chapter=')
+  assert ('class=\"group-heading\"' in group)==(n>1)
+  singles+=n==1
+ progress=[int(x) for x in re.findall(r'answered · (\\\\d+)%',s)]
+ assert 0 in progress and progress.count(100)==4 and len(set(progress))>20
+ accuracy=set(re.findall(r'(\\\\d+)% accuracy',s))
+ assert len(accuracy)>15''')
+s=s.replace(\"'colour_literals':0\", \"'saved_mock_beside_dashboard':True,'theory_status_count':1,'single_chapter_groups_without_heading':singles,'distinct_progress_values':len(set(progress)),'complete_chapters':progress.count(100),'self_palette':palette,'colour_literals':0\")
+p.write_text(s,encoding='utf-8')
+'@ | python -
+python progress/redesign-2026-12/screens/subject/check_subject.py" in D:\claude os\Medical school\Herophilus
+ exited 1 in 163ms:
+Traceback (most recent call last):
+  File "D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\screens\subject\check_subject.py", line 40, in <module>
+    assert re.search(r'<div class="back-actions"><button[^>]*>? Dashboard</button><button[^>]*>Open saved mock exam</button></div>',s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'hero=|accuracy|Locked|back-actions|footer|done=' progress/redesign-2026-12/screens/subject/build_subject.py progress/redesign-2026-12/screens/subject/check_subject.py" in D:\claude os\Medical school\Herophilus
+ succeeded in 0ms:
+progress/redesign-2026-12/screens/subject/check_subject.py:40: assert re.search(r'<div class="back-actions"><button[^>]*>? Dashboard</button><button[^>]*>Open saved mock exam</button></div>',s)
+progress/redesign-2026-12/screens/subject/check_subject.py:41: assert s.count('Theory ? Locked')==1
+progress/redesign-2026-12/screens/subject/check_subject.py:51: accuracy=set(re.findall(r'(\d+)% accuracy',s))
+progress/redesign-2026-12/screens/subject/check_subject.py:52: assert len(accuracy)>15
+progress/redesign-2026-12/screens/subject/build_subject.py:14:  done=count if i in (4,17,36,52) else (0 if i%5==2 else int(count*(12+(i*17)%77)/100))
+progress/redesign-2026-12/screens/subject/build_subject.py:17:total=sum(r[0] for r in rows.values()); done=sum(r[1] for r in rows.values()); pct=round(done/total*100)
+progress/redesign-2026-12/screens/subject/build_subject.py:18:accuracy=round(sum(d*a for _,d,a in rows.values() if a is not None)/done)
+progress/redesign-2026-12/screens/subject/build_subject.py:22:hero=button('← Dashboard','quiet back')+f'<section class="hero" aria-labelledby="subject-title"><div><p class="muted label">4th year · 2nd semester</p><h1 id="subject-title">Pediatrics</h1><p class="muted">{len(rows)} chapters · {total:,} questions · 2 papers</p></div><div class="summary"><span class="number">{pct}%</span><div class="summary-detail"><p>Overall progress</p>{gauge(pct)}<small>{done:,} / {total:,} answered · 72% accuracy</small></div></div></section>'
+progress/redesign-2026-12/screens/subject/build_subject.py:35:body='<section class="catalogue" aria-label="Chapters"><h2>Chapters</h2><p class="theory"><span class="lock-marker" aria-hidden="true"></span>Theory ? Locked for all chapters</p>'; last=None
+progress/redesign-2026-12/screens/subject/build_subject.py:53:  content=f'<span><span class="chapter-name">{html.escape(title)}{resume}</span><small>{count} questions'+(' · No questions added' if not count else f' · {acc}% accuracy' if acc else ' · Not started')+'</small></span>'
+progress/redesign-2026-12/screens/subject/build_subject.py:55:  content+='<span class="theory"><span class="lock-marker" aria-hidden="true"></span>Theory · Locked</span>'
+progress/redesign-2026-12/screens/subject/build_subject.py:59:footer=''
+progress/redesign-2026-12/screens/subject/build_subject.py:61: out='<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Pediatrics · Herophilus</title>\n<link rel="stylesheet" href="../../system/tokens.css">\n<link rel="stylesheet" href="subject.css">\n</head>\n'+f'<body class="{cls}"><div class="screen">{header}<main>{hero}{actions}{banks}{body}{footer}</main></div></body></html>\n'
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+b=Path('progress/redesign-2026-12/screens/subject');p=b/'build_subject.py';s=p.read_text(encoding='utf-8')
+s=s.replace(\"hero=button('\\u2190 Dashboard','quiet back')+\", \"hero='<div class=\\\"back-actions\\\">'+button('\\u2190 Dashboard','quiet')+button('Open saved mock exam')+'</div>'+\")
+s=s.replace('72% accuracy','{accuracy}% accuracy').replace('Theory ? Locked','Theory \\u00b7 Locked')
+s='\\n'.join(line for line in s.split('\\n') if not line.startswith(\"  content+='<span class=\\\"theory\\\"\"))
+p.write_text(s,encoding='utf-8')
+p=b/'check_subject.py';s=p.read_text(encoding='utf-8').replace('>? Dashboard','>\\u2190 Dashboard').replace('Theory ? Locked','Theory \\u00b7 Locked').replace('answered ? ', 'answered \\u00b7 ');p.write_text(s,encoding='utf-8')
+'@ | python -
+python progress/redesign-2026-12/screens/subject/build_subject.py
+python progress/redesign-2026-12/screens/subject/check_subject.py" in D:\claude os\Medical school\Herophilus
+ succeeded in 243ms:
+{"groups": 22, "chapters": 60, "questions": 2879, "answered": 1206, "progress": 42}
+{
+  "laptop.html": {
+    "strict_utf8": true,
+    "charset_first": true,
+    "balanced_html": true,
+    "unique_ids": true,
+    "chapters": 60,
+    "undefined_vars": [],
+    "saved_mock_beside_dashboard": true,
+    "theory_status_count": 1,
+    "single_chapter_groups_without_heading": 7,
+    "distinct_progress_values": 37,
+    "complete_chapters": 4,
+    "self_palette": {
+      "dark": {
+        "fill_self": "#104044",
+        "text_contrast": {
+          "--tx-primary": 9.09,
+          "--tx-muted": 4.53
+        },
+        "endpoint_fill_ratio": 1.0
+      },
+      "light": {
+        "fill_self": "#A9DDD5",
+        "text_contrast": {
+          "--tx-primary": 12.01,
+          "--tx-muted": 5.16
+        },
+        "endpoint_fill_ratio": 1.25
+      }
+    },
+    "colour_literals": 0,
+    "script_tags": 0,
+    "touch_min_height_css": 40
+  },
+  "ipad-landscape.html": {
+    "strict_utf8": true,
+    "charset_first": true,
+    "balanced_html": true,
+    "unique_ids": true,
+    "chapters": 60,
+    "undefined_vars": [],
+    "saved_mock_beside_dashboard": true,
+    "theory_status_count": 1,
+    "single_chapter_groups_without_heading": 7,
+    "distinct_progress_values": 37,
+    "complete_chapters": 4,
+    "self_palette": {
+      "dark": {
+        "fill_self": "#104044",
+        "text_contrast": {
+          "--tx-primary": 9.09,
+          "--tx-muted": 4.53
+        },
+        "endpoint_fill_ratio": 1.0
+      },
+      "light": {
+        "fill_self": "#A9DDD5",
+        "text_contrast": {
+          "--tx-primary": 12.01,
+          "--tx-muted": 5.16
+        },
+        "endpoint_fill_ratio": 1.25
+      }
+    },
+    "colour_literals": 0,
+    "script_tags": 0,
+    "touch_min_height_css": 48
+  },
+  "ipad-portrait.html": {
+    "strict_utf8": true,
+    "charset_first": true,
+    "balanced_html": true,
+    "unique_ids": true,
+    "chapters": 60,
+    "undefined_vars": [],
+    "saved_mock_beside_dashboard": true,
+    "theory_status_count": 1,
+    "single_chapter_groups_without_heading": 7,
+    "distinct_progress_values": 37,
+    "complete_chapters": 4,
+    "self_palette": {
+      "dark": {
+        "fill_self": "#104044",
+        "text_contrast": {
+          "--tx-primary": 9.09,
+          "--tx-muted": 4.53
+        },
+        "endpoint_fill_ratio": 1.0
+      },
+      "light": {
+        "fill_self": "#A9DDD5",
+        "text_contrast": {
+          "--tx-primary": 12.01,
+          "--tx-muted": 5.16
+        },
+        "endpoint_fill_ratio": 1.25
+      }
+    },
+    "colour_literals": 0,
+    "script_tags": 0,
+    "touch_min_height_css": 48
+  }
+}
+
+codex
+All three rebuilt pages pass the source checks: one shared theory status, seven single-chapter groups without headings, and 37 distinct progress values including four complete chapters. The stronger teal passes text contrast calculations in both themes; its visual separation still awaits human review. I’ll record the values and sample totals in NOTES.md.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+import json
+b=Path('progress/redesign-2026-12/screens/subject')
+r=json.loads((b/'source-checks.json').read_text())['laptop.html']
+s='''
+## Round 2
+
+Rebuilt laptop.html, ipad-landscape.html and ipad-portrait.html through build_subject.py. This section supersedes the earlier layout, theory, sample-total and colour descriptions where they differ.
+
+- Added Open saved mock exam immediately beside Dashboard, before the subject title, on all three pages. The mock explicitly depicts a saved mock existing. Source caveat: current render.js lines 80-82 gate this entry on home/mock views and hasSavedMock(); its placement on this subject mock follows the owner's explicit fix-round instruction.
+- Theory availability is stated once under Chapters: locked for all chapters. Removed the 60 identical row statuses and redundant footer; the disabled Theory action remains. Chapter rows now use title and progress columns on every layout.
+- Kept all 22 groups and 60 chapter IDs/names in their original order. The seven single-chapter groups have one chapter row without a separate heading; multi-chapter groups retain headings.
+- Sample progress now has 37 distinct rounded percentages: untouched chapters, varied partial progress and four complete chapters. Accuracy varies independently. Overall accuracy is weighted by answered counts. Sample totals are 1,206 / 2,879 answered (42%); paper unanswered counts are calculated from the same rows. All counts, accuracy, completion, saved-mock presence and availability states remain illustrative data awaiting human review.
+- Self assessment now uses dark #104044 and light #A9DDD5, with stronger blue-green chroma than the preceding muted grey-teal. Endpoint remains dark #3B3A31 / light #F2EAD7. Calculated primary/muted text contrast: dark 9.09:1 / 4.53:1; light 12.01:1 / 5.16:1. Fill-to-Endpoint luminance ratios are 1.00:1 dark and 1.25:1 light: the dark separation is deliberately chromatic, not a claim of luminance separation. Distinct bank text labels remain present. Visual distinction awaits human review.
+- Extended check_subject.py with checks for saved-mock placement, one theory status, heading omission for single-chapter groups, varied progress/accuracy, four completed chapters and actual-token text contrast in both themes. All three pages passed these source checks plus UTF-8, charset-first, balanced HTML, unique chapter IDs, defined variables, absence of colour literals/scripts/external HTTPS resources, and iPad 48px minimum-height declarations. Results are in source-checks.json; target dimensions are CSS declarations, not rendered measurements.
+
+No render, git, network, deletes or app/data access. No app files were changed. Output awaits human review.
+'''
+p=b/'NOTES.md';p.write_text(p.read_text(encoding='utf-8')+s,encoding='utf-8')
+s='''
+### Round 3 follow-up - subject fix round / subject NOTES Round 2
+
+Only the two --fill-self declarations changed again: dark #263A3A -> #104044; light #D8E9E5 -> #A9DDD5. This increases blue-green chroma while retaining the existing text tokens. Endpoint remains #3B3A31 dark / #F2EAD7 light.
+
+| Theme | Self fill | Primary text / Self | Muted text / Self | Self / Endpoint fill luminance ratio |
+|---|---|---:|---:|---:|
+| dark | #104044 | 9.09:1 | 4.53:1 | 1.00:1 |
+| light | #A9DDD5 | 12.01:1 | 5.16:1 | 1.25:1 |
+
+Calculated from actual tokens by ../screens/subject/check_subject.py using the WCAG sRGB formula. All four text pairs exceed 4.5:1. Dark fill separation relies on stronger chroma and the distinct bank labels, not luminance contrast; at-a-glance appearance awaits human review. These values supersede the earlier Self tables. The prior caveat about build_board.py and hardcoded board captions still applies: neither is in scope, and regenerating the board can restore old colours. Source checks only; no rendering.
+'''
+p=b/'../../system/NOTES.md';p.write_text(p.read_text(encoding='utf-8')+s,encoding='utf-8')
+print('Appended subject Round 2 and system contrast follow-up.')
+'@ | python -" in D:\claude os\Medical school\Herophilus
+ succeeded in 72ms:
+Appended subject Round 2 and system contrast follow-up.
+
+codex
+AGENTS.md loaded — Herophilus
+
+Implemented all four fixes and rebuilt all three HTML files through `build_subject.py`.
+
+Source checks passed. Appended `## Round 2` to NOTES.md and recorded both themes’ colour values and text contrast (minimum 4.53:1).
+
+No rendering performed; appearance awaits human review.
+tokens used
+42,997
+AGENTS.md loaded — Herophilus
+
+Implemented all four fixes and rebuilt all three HTML files through `build_subject.py`.
+
+Source checks passed. Appended `## Round 2` to NOTES.md and recorded both themes’ colour values and text contrast (minimum 4.53:1).
+
+No rendering performed; appearance awaits human review.
