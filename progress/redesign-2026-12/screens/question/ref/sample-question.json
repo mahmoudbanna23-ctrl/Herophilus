@@ -1,0 +1,24 @@
+{
+ "id": "pedhd-inf-8",
+ "alsoIn": [
+  "selfassess"
+ ],
+ "bank": "house",
+ "module": "pediatrics",
+ "chapter": "infection-rash",
+ "stem": "Harry, aged 21 months, presents with a 3 day history of cough and fever and is very miserable and feeding poorly. Examination reveals conjunctivitis and the widespread rash shown. Which of the following is the organism that is most likely to be the causative agent in this clinical scenario?",
+ "options": [
+  "Influenza virus",
+  "Rhinovirus",
+  "Measles virus",
+  "Roseola infantum (sixth disease)",
+  "Cytomegalovirus infection"
+ ],
+ "answer": 2,
+ "image": "q-pd-hd-6",
+ "imgAlt": "Photograph of an infant with a widespread rash",
+ "imgEssential": false,
+ "explanation": "**Cough, fever and conjunctivitis for three days, then a widespread rash in a miserable toddler, is measles — the rash follows the prodrome rather than opening the illness.**\n\n`infectious diseases causing maculopapular rash.pdf` gives the prodrome as *“2–4 days”* with *“a stepwise increase in fever”* and the **“three Cs”: Cough, Coryza (runny nose), and Conjunctivitis**. Harry has the cough, the fever and the conjunctivitis, and the rash has arrived on day three. The lecture adds the pathognomonic sign to look for in the mouth: **Koplik spots**, *“tiny white-to-bluish specks on a red base… on the buccal mucosa (opposite the molars) 1–2 days before the rash”*.\n\n**The rash itself** is described as maculopapular (morbilliform), beginning *“at the hairline and face”* and spreading **cephalocaudally** — downward to neck, trunk and extremities, including palms and soles in severe cases. Lesions start discrete and **become confluent**, especially on the face and upper body, and as they fade after 5–6 days leave *“a coppery-brown discoloration and fine skin peeling”*. The misery and poor feeding are typical; a child with measles is genuinely unwell, which distinguishes it from most other exanthems.\n\n**Why the others are wrong**\n\n| Option | Why it does not fit |\n|---|---|\n| Influenza virus | Fever, cough and myalgia, but **no exanthem** |\n| Rhinovirus | The common cold — coryza without a rash and without a child this unwell. It *is* the answer to `pedhd-inf-9`, where the child has a trivial illness and a fine macular rash |\n| Roseola infantum (sixth disease) | **The rash and the fever do not overlap.** The lecture is explicit: 3–5 days of very high fever in a child who *“often appears surprisingly well”*, then the fever ends abruptly — *“the crisis”* — and the rash appears **within 12–24 hours of the fever’s resolution**. Harry is still febrile *and* rashy, and he is miserable. That question is `pedhd-inf-18` |\n| Cytomegalovirus infection | Causes a mononucleosis-like syndrome — the lecture calls CMV *“the most common non-EBV cause”* of that picture — not a three-day febrile exanthem with conjunctivitis |\n\n**The complication list is why this matters.** The same file reports complications in **30–40%** of cases: otitis media (7–9%), diarrhoea (8%) and pneumonia, with **pneumonia the leading cause of measles death in children**. Acute encephalitis occurs in **1 in 1,000**, and **subacute sclerosing panencephalitis (SSPE)** — rare at 1 in 10,000–100,000 — is a fatal progressive degeneration appearing years later.\n\n**The clinical bottom line:** there is no antiviral. Management is supportive with hydration and antipyretics — **avoiding aspirin in children** — and **vitamin A is recommended for all paediatric cases** to reduce mortality and eye damage. Measles is contagious *“from 4 days before to 4 days after”* the rash appears. Prevention is MMR at 12–15 months and 4–6 years; after exposure, an unvaccinated contact can be given the **vaccine within 72 hours** or **immunoglobulin within 6 days**.\n\nWritten for this bank — pediatric .pdf prints no explanation here.",
+ "objective": "Measles is a prodrome-first illness — 3–4 days of cough, coryza and conjunctivitis before a confluent rash spreading downward from the hairline.",
+ "source": "pediatric .pdf p.6 (Part I, ch.1 Q8); Self Assessment Book.pdf p.93 15.10.1"
+}

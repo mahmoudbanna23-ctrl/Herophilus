@@ -1,0 +1,1093 @@
+Reading prompt from stdin...
+OpenAI Codex v0.153.2
+--------
+workdir: D:\claude os\Medical school\Herophilus
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a29930-5ae2-79c3-8f7c-54f9f7caddfb
+--------
+user
+# Question page — FIX-1 (round 2)
+
+Owner 2026-12-21 picked a NEW PALETTE for the question page: "Marble and Egyptian blue" — cool dark
+stone with strong Egyptian blue and a little gold; more striking, less warm. The warm subject page
+keeps its brown; only the question page changes.
+
+Write grant (explicit, narrow): ONLY inside `progress/redesign-2026-12/screens/question/`. Never open
+`app/` or `app/data/`. Do NOT touch `../subject/` (lamps are handled by someone else this round) or
+`../../system/`. No git, network, deletes, or process kills. You cannot render; source checks only.
+
+## 1. Palette — new file `tokens-marble.css`
+Loaded after `../../system/tokens.css` INSTEAD of `../subject/warm/tokens-warm.css`. Token VALUES only,
+same token names, dark and light.
+- Dark starting points (tune by measurement, not habit): background `#15181E` dark marble, cards
+  `#1E232B`, text `#ECEAE4` marble white, accent Egyptian blue `#3A6EA5`, small gold `#CDA853`.
+  Background must read as cool grey stone, not navy and not black. A barely-there cool veining is
+  NOT wanted; flat colour only.
+- Egyptian blue carries the primary actions (button fill, selected option edge, focus ring, progress).
+  Gold shrinks to small accents only: the header hairline + diamond, the question number. Pick the
+  text colour on the blue fill by measurement (>= 4.5:1, measured on the actual fill).
+- Light theme: polished pale marble (cool off-white, not pure white, not cream), dark slate text,
+  deeper Egyptian blue for actions; same logic.
+- Right/wrong states and the four bank tags (Endpoint, House, Grade Gain, Self assessment) must stay
+  distinct from each other AND from Egyptian blue, in both themes. House tag in particular must not
+  collapse into the accent blue: move it if needed and record the move.
+- All text pairs >= 4.5:1, controls >= 3:1, dark and light; table in NOTES.md.
+
+## 2. Fixes from the round-1 review (`render/check-1.md`)
+1. Laptop action card: "Skip →" wraps to two lines. No button label may wrap on any page; widen the
+   card or reflow, do not shrink text below the system scale.
+2. "Your answer · Wrong" / "Correct answer" markers wrap inside the options on laptop. Keep them on
+   one line (move them to a line of their own under the option text, or give them room).
+3. Raw chapter id "infection-rash" shows twice (reading head + foot tag). Use the display name
+   "Rashes and fever" — ponytail: hard-coded for the specimen; the build reads it from MODULES.
+   Note that in NOTES.md.
+4. Verdict line and the Explain control lack icons. Add small flat icons (stroke style matching the
+   system board), never colour alone.
+5. Figure is small at 216 px. Show it at a size a student can read the rash from: about 360-420 px
+   wide on laptop and iPad landscape, full text-column width capped at 480 on iPad portrait; never
+   wider than the text column. Keep `imgAlt`.
+
+Keep every control, wording and the eight page files from round 1. Update `build_question.py`,
+`question.css`, `check_question.py` (must check: no wrapped button labels by rule — `white-space:
+nowrap` or measured width — and that tokens-marble.css defines every var used), `NOTES.md`.
+
+## Never
+Emoji, people drawn by you, neon, purple, lens flare, glass blur, letter-like art, radii other than
+2/6/12, colour literals outside `tokens-marble.css` and `svg/`, painting, motion, decoration behind
+reading text.
+
+## Done when
+`check_question.py` passes with the marble tokens; NOTES.md has the new contrast table, the tag hue
+decisions, and the five fixes each marked done with where.
+
+2026-12-21T15:20:13.378806Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+codex
+I’ll inspect the question-page sources, apply the marble palette and five fixes, then run source checks only.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Force progress/redesign-2026-12/screens/question; Get-Content progress/redesign-2026-12/screens/question/build_question.py; Get-Content progress/redesign-2026-12/screens/question/question.css; Get-Content progress/redesign-2026-12/screens/question/check_question.py; Get-Content progress/redesign-2026-12/screens/question/NOTES.md; Get-Content progress/redesign-2026-12/screens/question/render/check-1.md' in D:\claude os\Medical school\Herophilus
+ succeeded in 125ms:
+
+
+    Directory: D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\screens\question
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        12/21/2026  12:16 AM                ref                                                                  
+d-----        12/21/2026  12:23 AM                render                                                               
+-a----        12/21/2026  12:16 AM           5193 BRIEF.md                                                             
+-a----        12/21/2026  12:21 AM           7630 build_question.py                                                    
+-a----        12/21/2026  12:21 AM          11361 check_question.py                                                    
+-a----        12/21/2026  12:21 AM         333303 codex-run-1.log                                                      
+-a----        12/21/2026   5:20 PM              0 codex-run-2.log                                                      
+-a----        12/21/2026   5:20 PM           3685 FIX-1.md                                                             
+-a----        12/21/2026  12:21 AM           8969 ipad-land-answered.html                                              
+-a----        12/21/2026  12:21 AM           5095 ipad-land-unanswered.html                                            
+-a----        12/21/2026  12:21 AM           8968 ipad-port-answered.html                                              
+-a----        12/21/2026  12:21 AM           5094 ipad-port-unanswered.html                                            
+-a----        12/21/2026  12:21 AM           8960 laptop-answered.html                                                 
+-a----        12/21/2026  12:21 AM           5158 laptop-exam.html                                                     
+-a----        12/21/2026  12:21 AM           5087 laptop-light.html                                                    
+-a----        12/21/2026  12:21 AM           5086 laptop-unanswered.html                                               
+-a----        12/21/2026  12:22 AM          15752 NOTES.md                                                             
+-a----        12/21/2026  12:19 AM           6092 question.css                                                         
+-a----        12/21/2026  12:22 AM          15715 source-checks.json                                                   
+-a----        12/21/2026  12:17 AM           7016 warm-CONTRAST.md                                                     
+-a----        12/21/2026  12:17 AM          13424 warm-source-checks.json                                              
+"""Offline static review specimens; all question copy comes from the JSON."""
+from pathlib import Path
+import html
+import json
+import re
+
+BASE = Path(__file__).resolve().parent
+PAGES = {
+    'laptop-unanswered': ('laptop', 'unanswered', 'dark'),
+    'laptop-answered': ('laptop', 'answered', 'dark'),
+    'laptop-exam': ('laptop', 'exam', 'dark'),
+    'laptop-light': ('laptop', 'unanswered', 'light'),
+    'ipad-land-unanswered': ('landscape touch', 'unanswered', 'dark'),
+    'ipad-land-answered': ('landscape touch', 'answered', 'dark'),
+    'ipad-port-unanswered': ('portrait touch', 'unanswered', 'dark'),
+    'ipad-port-answered': ('portrait touch', 'answered', 'dark'),
+}
+esc = html.escape
+
+def inline(text):
+    text = esc(text)
+    text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
+    text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
+    return re.sub(r'\*([^*]+)\*', r'<em>\1</em>', text)
+
+def markdown(text):
+    blocks = []
+    for block in text.split('\n\n'):
+        if block.startswith('|'):
+            rows = block.splitlines()
+            cells = lambda row: [inline(c.strip()) for c in row.strip('|').split('|')]
+            head = ''.join('<th scope="col">'+c+'</th>' for c in cells(rows[0]))
+            body = ''.join('<tr>'+''.join('<td>'+c+'</td>' for c in cells(row))+'</tr>' for row in rows[2:])
+            blocks.append('<table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table>')
+        else:
+            blocks.append('<p>'+inline(block)+'</p>')
+    return ''.join(blocks)
+
+def button(label, control, cls='', attrs=''):
+    return f'<button type="button" class="{cls}" data-control="{control}" {attrs}>{label}</button>'
+
+def build(name, layout, state, theme, q):
+    answered = state == 'answered'
+    exam = state == 'exam'
+    # Deterministic wrong specimen; never alter the supplied answer index.
+    wrong = next(i for i in range(len(q['options'])) if i != q['answer'])
+    nav = ''.join(button(label, 'nav-'+key, attrs='aria-current="page"' if key=='subjects' else '') for key,label in [('home','Home'),('subjects','Subjects'),('mock','Mock exams'),('review','Review')])
+    header = f'<header><span class="wordmark">HEROPHILUS</span><nav aria-label="Main">{nav}</nav>{button("Review due&nbsp; 38", "review-due", "due")}</header>'
+    head = f'<div class="reading-head"><span>{esc(q["chapter"])}</span>{button("8 / 20", "jump", attrs="title=\"Jump to a question (J)\"")}'
+    if exam:
+        head += '<span class="exam-clock" title="Time left in this paper">12:40</span>'
+    head += '</div>'
+    stem = esc(q['stem'])
+    if answered:
+        phrase = '3 day history of cough and fever'
+        assert phrase in q['stem']
+        stem = stem.replace(phrase, '<mark>'+phrase+'</mark>', 1)
+    pens = ''.join(button('', 'pen-'+key, 'pen '+key, f'title="{label} highlighter" aria-label="{label} highlighter"') for key,label in [('yellow','Yellow'),('green','Green'),('pink','Pink'),('blue','Blue')])
+    marker = '<div class="marker"><span>Marker</span>'+pens+button('âŒ«','eraser',attrs='title="Eraser" aria-label="Eraser"')
+    if answered:
+        marker += button('Clear all', 'clear')
+    marker += '<span class="hint">Pick a colour to start</span></div>'
+    notice = '<div class="two-right">Two sources mark different answers here. Both count as right â€” read the explanation.</div>' if q.get('alsoRight') else ''
+    figure = f'<figure><img src="ref/{esc(q["image"])}.jpg" alt="{esc(q["imgAlt"])}" width="270" height="345"></figure>'
+    options = '<div class="options" aria-label="Answer options">'
+    for i, option in enumerate(q['options']):
+        cls = 'option'
+        status = ''
+        if answered and i == q['answer']:
+            cls += ' correct'; status = '<span class="result">âœ“ Correct answer</span>'
+        elif answered and i == wrong:
+            cls += ' wrong'; status = '<span class="result">Ã— Your answer Â· Wrong</span>'
+        elif not answered and i == 4:
+            cls += ' struck'
+        options += f'<div class="{cls}">'+button(f'<span class="letter">{chr(65+i)}</span><span class="option-text">{esc(option)}</span>{status}',f'option-{i}','option-answer','disabled' if answered else 'aria-pressed="false"')
+        if not answered:
+            label = 'Restore option' if i==4 else 'Strike out option'
+            options += button('<span aria-hidden="true">â€”</span>', f'strike-{i}', 'strike', f'aria-label="{label}" title="{label}" aria-pressed="{str(i==4).lower()}"')
+        options += '</div>'
+    options += '</div>'
+    explanation = ''
+    if answered:
+        explanation = f'<p class="verdict">Not quite â€” the answer is {chr(65+q["answer"])}</p><section class="confidence"><p>How sure were you? This sets when it comes back.</p><div class="row">'+''.join(button(label,'confidence-'+str(i)) for i,label in enumerate(('Guessed','Unsure','Confident')))+'</div></section>'
+        explanation += '<details class="explanation" open><summary data-control="explanation">Explain this answer<span aria-hidden="true"> â–¾</span></summary><div id="explanation-copy">'+markdown(q['explanation'])+'</div><section class="objective"><h2>Educational objective</h2>'+markdown(q['objective'])+'</section></details>'
+        explanation += '<div class="foot">'+button('Write a note on this','note')+button('Something wrong here?','report')+'</div>'
+    if exam:
+        primary = button('Next â†’','next','primary')
+        secondary = button('â†','previous',attrs='aria-label="Previous question"')+button('Flag','flag')+'<span>13 unanswered</span>'+button('Hand in','hand-in')
+    elif answered:
+        primary = button('Next â†’','next','primary')
+        secondary = button('Flag','flag')+button('â†','previous',attrs='aria-label="Previous question"')
+    else:
+        primary = button('Check answer','check','primary','disabled')
+        secondary = button('Flag','flag')+button('â†','previous',attrs='aria-label="Previous question"')+button('Skip â†’','skip')
+    actions = f'<aside class="actions" aria-label="Question actions"><div>{primary}</div><div class="secondary">{secondary}</div></aside>'
+    bank_labels = {'house': ('House','house'), 'selfassess': ('Self assessment','self')}
+    tags = ''.join(f'<span class="tag {bank_labels[key][1]}">{bank_labels[key][0]}</span>' for key in [q['bank']]+q.get('alsoIn',[]))
+    tools = '<div class="tools">'+button('â†','back',attrs='aria-label="Back to Pediatrics"')+f'<span class="tag">{esc(q["chapter"])}</span>{tags}<span class="source">{esc(q["source"])}</span></div>'
+    return f'<!doctype html>\n<html lang="en" data-theme="{theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Herophilus Â· Question 8 Â· {state}</title><link rel="stylesheet" href="../../system/tokens.css"><link rel="stylesheet" href="../subject/warm/tokens-warm.css"><link rel="stylesheet" href="question.css"></head><body class="{layout}" data-state="{state}"><div class="screen">{header}<main>{head}<div class="question-layout"><article><div class="stem" id="stem">{stem}</div>{marker}{notice}{figure}{options}{explanation}</article>{actions}{tools}</div></main></div></body></html>\n'
+
+def main():
+    q = json.loads((BASE/'ref/sample-question.json').read_text(encoding='utf-8-sig'))
+    assert type(q['answer']) is int and 0 <= q['answer'] < len(q['options'])
+    for name, (layout,state,theme) in PAGES.items():
+        (BASE/(name+'.html')).write_text(build(name,layout,state,theme,q),encoding='utf-8')
+    print('Built eight static question specimens from sample-question.json.')
+
+if __name__ == '__main__':
+    main()
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx-primary);color-scheme:var(--scheme)}
+body{font:var(--type-ui-size)/var(--type-ui-leading) var(--font-ui);font-variant-numeric:tabular-nums lining-nums}
+.screen{width:1440px;max-width:100%;margin:auto;padding:0 64px 64px}
+header{position:relative;display:flex;gap:32px;align-items:center;min-height:88px;border-bottom:1px solid var(--tx-accent)}
+header::after{content:"";position:absolute;width:8px;height:8px;left:calc(50% - 4px);bottom:-4px;transform:rotate(45deg);background:var(--tx-accent)}
+.wordmark{font:22px/1.2 var(--font-display);letter-spacing:.04em;color:var(--tx-accent)}
+nav{display:flex;gap:8px}.due{margin-left:auto}
+button,summary{font:inherit;min-height:48px;min-width:44px;padding:8px 16px;border:1px solid var(--line-control);border-radius:var(--radius-md);background:var(--fill-surface);color:var(--tx-primary);cursor:pointer}
+button:hover,summary:hover{background:var(--fill-hover)}button:active,summary:active{background:var(--fill-pressed)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--line-focus);outline-offset:4px}
+button:disabled{cursor:default}button:disabled:hover{background:var(--fill-surface)}
+nav button{background:var(--bg);border-color:var(--bg);color:var(--tx-muted)}nav [aria-current]{border-bottom-color:var(--line-control);color:var(--tx-primary)}
+main{max-width:1120px;margin:32px auto 0}.reading-head{display:flex;align-items:center;gap:16px;padding:0 0 20px;border-bottom:1px solid var(--line-subtle);margin-bottom:28px;color:var(--tx-muted)}
+.reading-head button{margin-left:auto}.exam-clock{color:var(--tx-primary);font-size:20px}
+.question-layout{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:32px 48px;align-items:start}
+article{min-width:0}.stem,.explanation{font:18px/1.7 var(--font-reading);max-width:65ch}.stem{margin-bottom:16px}
+.marker,.row,.foot,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.marker{font-size:14px;color:var(--tx-muted);margin-bottom:24px}.hint{flex-basis:100%;margin-top:4px}
+.pen{padding:0;width:44px}.pen::after{content:"";display:block;width:20px;height:6px;margin:auto;background:var(--tx-accent)}
+.pen.green::after{background:var(--state-correct)}.pen.pink::after{background:var(--state-wrong)}.pen.blue::after{background:var(--line-focus)}
+mark{background:var(--gold);color:var(--tx-on-brand)}
+figure{margin:0 0 28px}figure img{display:block;width:216px;height:auto;max-width:100%;border-radius:var(--radius-sm)}
+.options{display:grid;gap:12px}.option{display:flex;align-items:stretch;border:1px solid var(--line-control);border-radius:var(--radius-md);background:var(--fill-surface);overflow:hidden}
+.option-answer{display:flex;align-items:center;gap:16px;text-align:left;border:0;flex:1;min-width:0;min-height:64px;border-radius:var(--radius-md);padding:16px}.letter{font-weight:bold;min-width:20px;color:var(--tx-muted)}.option-text{flex:1}.strike{border:0;border-left:1px solid var(--line-control);border-radius:var(--radius-sm);min-width:48px;padding:8px}.struck .option-text{text-decoration:line-through;color:var(--tx-muted)}
+.result{font-size:14px;max-width:104px}.correct .result{color:var(--state-correct)}.wrong .result{color:var(--state-wrong)}
+.verdict{font-size:20px;margin:28px 0 16px}.confidence{padding:20px 0;border-top:1px solid var(--line-subtle);border-bottom:1px solid var(--line-subtle)}.confidence p{margin:0 0 12px}
+.explanation{margin-top:28px}.explanation summary{font:16px/1.5 var(--font-ui);display:flex;justify-content:space-between;list-style:none}.explanation summary::-webkit-details-marker{display:none}
+.explanation p{margin:24px 0}.explanation table{border-collapse:collapse;table-layout:fixed;width:100%;margin:24px 0;font-size:17px;line-height:1.65}.explanation th,.explanation td{padding:16px 12px;border-bottom:1px solid var(--line-subtle);text-align:left;vertical-align:top;overflow-wrap:anywhere}.explanation th:first-child{width:29%}code{font:inherit;overflow-wrap:anywhere}.objective{border-top:1px solid var(--line-subtle);margin-top:28px}.objective h2{font:20px/1.5 var(--font-display);margin-bottom:0}.foot{margin-top:24px}
+.actions{position:sticky;top:24px;grid-column:2;grid-row:1;padding:20px;background:var(--fill-surface);border:1px solid var(--line-control);border-radius:var(--radius-lg)}.actions>div>button{width:100%}.secondary{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.secondary button{flex:1}.secondary span{width:100%;font-size:14px;color:var(--tx-muted)}
+.primary{background:var(--gold);color:var(--tx-on-brand);border-color:var(--tx-on-brand)}.primary:hover{background:var(--fill-gold-hover)}.primary:active{background:var(--fill-gold-pressed)}.primary:disabled,.primary:disabled:hover{background:var(--fill-disabled);color:var(--tx-muted);border-color:var(--line-control)}
+.tools{grid-column:1 / -1;padding-top:24px;border-top:1px solid var(--line-subtle);font-size:14px;color:var(--tx-muted)}.tag{padding:6px 10px;border:1px solid var(--line-control);border-radius:var(--radius-sm);color:var(--tx-primary);background:var(--fill-surface)}.house{background:var(--fill-house)}.self{background:var(--fill-self)}.source{flex-basis:100%;overflow-wrap:anywhere}
+.landscape .screen{width:1180px;min-height:820px;padding:0 40px 48px}.touch .stem,.touch .explanation{font-size:20px}.touch button,.touch summary{min-height:48px;min-width:44px}.landscape .question-layout{grid-template-columns:minmax(0,1fr) 200px;gap:32px}.landscape header{gap:16px}
+.portrait .screen{width:820px;min-height:1180px;padding:0 32px 48px}.portrait header{flex-wrap:wrap;gap:8px;padding:16px 0}.portrait nav{order:3;width:100%;justify-content:space-between}.portrait .question-layout{display:flex;flex-direction:column;gap:28px}.portrait article{width:100%}.portrait .actions{position:static;width:100%;display:flex;gap:24px;align-items:center}.portrait .actions>div{flex:1}.portrait .secondary{margin:0}.portrait .tools{width:100%}.portrait .option-answer{flex-wrap:wrap}.portrait .result{max-width:none;flex-basis:100%;padding-left:36px}
+"""Source assertions only. No browser, network, or rendered claims."""
+from pathlib import Path
+from html.parser import HTMLParser
+import json
+import re
+
+BASE = Path(__file__).resolve().parent
+NAMES = ['laptop-unanswered','laptop-answered','laptop-exam','laptop-light',
+         'ipad-land-unanswered','ipad-land-answered','ipad-port-unanswered','ipad-port-answered']
+
+class Node:
+    def __init__(self, tag='', attrs=()):
+        self.tag=tag; self.attrs=dict(attrs); self.children=[]
+    def text(self):
+        return ''.join(c if isinstance(c,str) else c.text() for c in self.children)
+    def all(self):
+        yield self
+        for c in self.children:
+            if isinstance(c,Node): yield from c.all()
+
+class Page(HTMLParser):
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.root=Node(); self.stack=[self.root]; self.feed(source)
+        assert len(self.stack)==1, 'Unclosed HTML'
+        self.nodes=list(self.root.all())
+    def handle_starttag(self,tag,attrs):
+        n=Node(tag,attrs); self.stack[-1].children.append(n)
+        if tag not in ('meta','link','img','br','input','hr'): self.stack.append(n)
+    def handle_endtag(self,tag):
+        assert self.stack[-1].tag==tag, tag
+        self.stack.pop()
+    def handle_data(self,data): self.stack[-1].children.append(data)
+    def by_id(self,id): return next(n for n in self.nodes if n.attrs.get('id')==id)
+    def classes(self,cls): return [n for n in self.nodes if cls in n.attrs.get('class','').split()]
+
+def declarations(s): return dict(re.findall(r'(--[\w-]+)\s*:\s*([^;{}]+);',s))
+def themes(s):
+    dark={}; light={}
+    for selector,body in re.findall(r'([^{}]+)\{([^{}]*)\}',s):
+        if 'data-theme' in selector: light.update(declarations(body))
+        elif ':root' in selector and '--bg:' in body: dark.update(declarations(body))
+    return dark, {**dark,**light}
+def lum(v):
+    assert re.fullmatch(r'#[0-9A-Fa-f]{6}',v),v
+    c=[int(v[i:i+2],16)/255 for i in (1,3,5)]
+    c=[x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in c]
+    return sum(x*w for x,w in zip(c,(.2126,.7152,.0722)))
+def ratio(a,b):
+    x,y=sorted((lum(a),lum(b)))
+    return (y+.05)/(x+.05)
+def plain(s): return re.sub(r'\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`',lambda m:next(g for g in m.groups() if g is not None),s)
+
+def main():
+    q=json.loads((BASE/'ref/sample-question.json').read_text(encoding='utf-8-sig'))
+    css=(BASE/'question.css').read_text(encoding='utf-8')
+    system=(BASE/'../../system/tokens.css').read_text(encoding='utf-8-sig')
+    warm=(BASE/'../subject/warm/tokens-warm.css').read_text(encoding='utf-8-sig')
+    for f in ['build_question.py','check_question.py','NOTES.md','question.css']:
+        assert (BASE/f).is_file(),f
+    defined=set(declarations(system+warm))
+    assert not set(re.findall(r'var\((--[\w-]+)',css))-defined
+    assert not declarations(css)
+    assert not re.search(r'#[\da-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(',css)
+    assert not re.search(r'\b(?:animation|transition|filter|backdrop-filter)\s*:',css)
+    assert not re.search(r'border-radius:\s*(?!var\()[^;}]+',css)
+    assert 'max-width:65ch' in css
+    assert '.touch button,.touch summary{min-height:48px;min-width:44px}' in css
+    assert 'width:216px;height:auto;max-width:100%' in css
+    report={'kind':'Source checks only; awaiting human review','pages':{},'contrast':{}}
+    for name in NAMES:
+        source=(BASE/(name+'.html')).read_text(encoding='utf-8')
+        page=Page(source); answered=name.endswith('answered') and not name.endswith('unanswered'); exam=name=='laptop-exam'
+        assert source.startswith('<!doctype html>\n<html') and '<head><meta charset="utf-8">' in source
+        assert not re.search(r'#[\da-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(',source)
+        assert not re.search(r'[\U0001F300-\U0001FAFF]',source)
+        assert not any(n.tag=='script' or 'style' in n.attrs for n in page.nodes)
+        ids=[n.attrs['id'] for n in page.nodes if 'id' in n.attrs]; assert len(ids)==len(set(ids))
+        links=[n.attrs['href'] for n in page.nodes if n.tag=='link']
+        assert links==['../../system/tokens.css','../subject/warm/tokens-warm.css','question.css']
+        for n in page.nodes:
+            for attr in ('src','href'):
+                if attr in n.attrs:
+                    assert '://' not in n.attrs[attr] and (BASE/n.attrs[attr]).is_file()
+        assert page.by_id('stem').text()==q['stem']
+        assert [n.text() for n in page.classes('option-text')]==q['options']
+        images=[n for n in page.nodes if n.tag=='img']; assert len(images)==1
+        assert images[0].attrs['alt']==q['imgAlt'] and images[0].attrs['src']=='ref/'+q['image']+'.jpg'
+        assert page.classes('source')[0].text()==q['source']
+        assert [n.text() for n in page.classes('tag')][-2:]==['House','Self assessment']
+        expected={'nav-home','nav-subjects','nav-mock','nav-review','review-due','jump','back','flag','previous','eraser',*[f'option-{i}' for i in range(5)],*[f'pen-{p}' for p in ('yellow','green','pink','blue')]}
+        expected |= {'next','hand-in'} if exam else {'next','clear','explanation','note','report','confidence-0','confidence-1','confidence-2'} if answered else {'check','skip'}
+        if not answered: expected|={f'strike-{i}' for i in range(5)}
+        actual=[n.attrs['data-control'] for n in page.nodes if 'data-control' in n.attrs]
+        assert set(actual)==expected and len(actual)==len(expected),(name,set(actual)^expected)
+        controls={n.attrs['data-control']:n for n in page.nodes if 'data-control' in n.attrs}
+        labels={'jump':'8 / 20','flag':'Flag','previous':'â†','back':'â†','eraser':'âŒ«',
+                'check':'Check answer','skip':'Skip â†’','next':'Next â†’','hand-in':'Hand in',
+                'clear':'Clear all','note':'Write a note on this','report':'Something wrong here?',
+                'confidence-0':'Guessed','confidence-1':'Unsure','confidence-2':'Confident'}
+        for key,label in labels.items():
+            if key in controls: assert controls[key].text()==label,(name,key)
+        for i in range(5):
+            assert ('disabled' in controls[f'option-{i}'].attrs)==answered
+            if not answered:
+                assert controls[f'strike-{i}'].attrs['aria-label']==('Restore option' if i==4 else 'Strike out option')
+        assert page.classes('reading-head')[0].children[1].text()=='8 / 20'
+        assert bool(page.classes('exam-clock'))==exam
+        if exam:
+            assert page.classes('exam-clock')[0].text()=='12:40'
+            assert 'Check answer' not in source and 'explanation-copy' not in source
+        if answered:
+            blocks=[n for n in page.by_id('explanation-copy').children if isinstance(n,Node)]
+            expected_blocks=q['explanation'].split('\n\n'); assert len(blocks)==len(expected_blocks)
+            for node,text in zip(blocks,expected_blocks):
+                if text.startswith('|'):
+                    rows=text.splitlines()
+                    wanted=[plain(c.strip()) for row in [rows[0]]+rows[2:] for c in row.strip('|').split('|')]
+                    actual_cells=[n.text() for n in node.all() if n.tag in ('th','td')]
+                    assert actual_cells==wanted
+                else: assert node.tag=='p' and node.text()==plain(text)
+            assert page.classes('objective')[0].children[1].text()==plain(q['objective'])
+            assert 'open' in page.classes('explanation')[0].attrs
+            assert len(page.classes('correct'))==len(page.classes('wrong'))==1
+            assert page.classes('correct')[0].text().startswith(chr(65+q['answer'])+q['options'][q['answer']])
+            assert 'âœ“ Correct answer' in source and 'Ã— Your answer Â· Wrong' in source
+            assert len([n for n in page.nodes if n.tag=='mark'])==1
+        else:
+            assert len(page.classes('struck'))==1 and not page.classes('result')
+            if not exam: assert 'disabled' in next(n for n in page.nodes if n.attrs.get('data-control')=='check').attrs
+        assert bool(page.classes('two-right'))==bool(q.get('alsoRight'))
+        report['pages'][name]={'controls':sorted(expected),'question_copy_matches_sample':True,'declared_target_min_px':[44,48]}
+    # Check all actual text/fill families and all control/focus boundaries,
+    # including hover, pressed, disabled, options, tags and pen indicators.
+    neutral=['--bg','--fill-surface','--fill-hover','--fill-pressed','--fill-disabled','--fill-house','--fill-self']
+    pairs=[(ink,fill,4.5) for ink in ('--tx-primary','--tx-muted') for fill in neutral]
+    pairs += [('--tx-accent','--bg',4.5)]
+    pairs += [('--tx-on-brand',fill,4.5) for fill in ('--gold','--fill-gold-hover','--fill-gold-pressed')]
+    pairs += [(ink,'--fill-surface',4.5) for ink in ('--state-correct','--state-wrong')]
+    pairs += [(ink,fill,3) for ink in ('--line-control','--line-focus') for fill in neutral]
+    pairs += [('--tx-on-brand',fill,3) for fill in ('--fill-surface','--gold','--fill-gold-hover','--fill-gold-pressed') if fill!='--fill-surface']
+    pairs += [(ink,fill,3) for ink in ('--tx-accent','--state-correct','--state-wrong','--line-focus') for fill in ('--fill-surface','--fill-hover','--fill-pressed')]
+    st=themes(system); wt=themes(warm)
+    for i,theme in enumerate(('dark','light')):
+        tokens={**st[i],**wt[i]}; rows=[]
+        for ink,fill,minimum in pairs:
+            value=ratio(tokens[ink],tokens[fill]); assert value>=minimum,(theme,ink,fill,value,minimum)
+            rows.append([ink,fill,round(value,3),minimum])
+        # Primary border can be dark ink on gold; the gold fill supplies the
+        # outer boundary in dark mode, dark ink supplies it in light mode.
+        ink='--gold' if theme=='dark' else '--tx-on-brand'
+        value=ratio(tokens[ink],tokens['--fill-surface']); assert value>=3
+        rows.append([ink,'--fill-surface',round(value,3),3])
+        report['contrast'][theme]=rows
+    (BASE/'source-checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    notes=(BASE/'NOTES.md').read_text(encoding='utf-8').split('<!-- calculated -->')[0]
+    notes+='<!-- calculated -->\n\n## Calculated contrast ledger\n\n| Theme | Foreground | Background | Ratio | Required |\n|---|---|---|---:|---:|\n'
+    for theme,rows in report['contrast'].items():
+        notes+=''.join(f'| {theme} | {ink} | {fill} | {v:.3f}:1 | {minimum}:1 |\n' for ink,fill,v,minimum in rows)
+    notes+='\n## Control inventory by page\n\n'
+    for name,data in report['pages'].items(): notes+=f'- **{name}.html:** '+', '.join(data['controls'])+'.\n'
+    notes+=f'\nSample explanation: {len(q["explanation"]):,} Unicode characters in the JSON, {len(q["explanation"].split(chr(10)+chr(10)))} Markdown blocks, including one table.\n'
+    notes+='\nSource assertions passed for eight pages. These are calculated and declared values, not rendered measurements. Human review remains required.\n'
+    (BASE/'NOTES.md').write_text(notes,encoding='utf-8')
+    print('PASS: eight pages; source text, state control inventories, tokens, contrast and declared targets. No rendering.')
+    print(json.dumps({theme:{'minimum_text':min(r[2] for r in rows if r[3]==4.5),'minimum_control':min(r[2] for r in rows if r[3]==3)} for theme,rows in report['contrast'].items()}))
+
+if __name__=='__main__': main()
+# Question page â€” round 1
+
+Static design specimens awaiting human review. Source checks only; no rendering, clinical checking, network, git or app access. Buttons represent the existing controls; they do not implement quiz persistence or navigation. Native explanation disclosure works. These pages are not a replacement quiz implementation.
+
+## Decisions and dimensions
+
+- Load system tokens, then warm tokens, then question.css. Reuse warm header wording, display/UI/reading families, flat buttons and bank fills. One thin gold header line and one 8px diamond; no other ornament, painting, strip, meander, lamps, blur or motion.
+- Laptop canvas 1440px, landscape 1180px with minimum height 820px, portrait 820px with minimum height 1180px. Pages scroll naturally; the long explanation is not clipped to a device height.
+- Laptop: 1120px maximum main width, 224px action rail, 48px column gap, giving a reading column up to 848px. Reading text is separately limited to 65ch, 18px/1.7 (30.6px line height). The stationary sticky rail remains 24px below the viewport top during scrolling, keeping Check answer / Next reachable even beside the long explanation. It never overlays the reading column. DOM keeps the answer reading order before actions.
+- Landscape: 200px rail, 32px gap, up to 868px reading column. iPad reading 20px/1.7 (34px line height), still capped at 65ch. Portrait uses a single 756px inner column; actions follow the article, header navigation wraps onto its own row, and result labels wrap below option text. Actual glyph counts and wraps depend on local fallback fonts and await rendering.
+- Figure uses the supplied image and exact imgAlt, between marker tools and options: 216px wide, proportional height 276px, maximum width 100% of the column. No caption or added interpretation.
+- Options have 64px minimum answer targets. All buttons and summary targets have 48px minimum height and 44px minimum width; strike targets are at least 48px wide. No target depends on a tiny glyph alone. Radii use only the supplied 2/6/12 tokens.
+- Answered sample selects the first option whose index differs from the supplied zero-based answer (A); the supplied right answer remains C. Both have a symbol and explicit word. Result colours are inherited system semantic tokens on warm surfaces; source contrast is calculated below.
+- Every question string is loaded from sample-question.json. Markdown formatting becomes semantic strong/emphasis/code and a table; paragraph breaks are preserved. The checker compares each paragraph and table cell to the original text after removing only Markdown syntax. The source line and objective are included verbatim.
+- Pens keep the reference names Yellow, Green, Pink, Blue and Eraser. They use existing semantic palette markers, without new colour literals. The warm terracotta semantic marker stands in for Pink; the accessible label retains the live wording. Answered stem highlights one exact phrase in gold; Clear all is present only when a highlight exists.
+- The supplied files do not contain chapterName's lookup. Display the provided chapter identifier `infection-rash` in both places, without inventing a title. This label needs owner review with the lookup available.
+- Header Review due 38 is inherited from the approved subject specimen. The exam fixture assumes the first seven questions are answered, leaving 13 unanswered including question 8; clock is frozen at 12:40 for review.
+
+## Control parity and conditional visibility
+
+The generated per-page inventory below lists every displayed control. Reading head includes the 8 / 20 jump button (title preserved), plus the exam clock only in exam mode. Stem pens and eraser remain in all modes. Aâ€“E option buttons and strike/restore controls are present before reveal; strike controls disappear after reveal. The fifth option is struck in unanswered/exam specimens. No option is selected before reveal.
+
+Unanswered: disabled Check answer, Flag, previous arrow, Skip arrow. Answered: verdict, all three confidence buttons with exact prompt, open Explain this answer disclosure, educational objective, Write a note on this, Something wrong here?, Next arrow, Flag and previous arrow. Exam: Next arrow, previous arrow, Flag, unanswered count and Hand in; no Check answer, verdict, confidence, explanation, objective, note or report controls.
+
+The trailing tools row follows the live vQuiz DOM: back arrow, chapter pill, House and Self assessment pills, source line. Both back and previous are retained despite similar arrows: back returns to the subject, previous changes question. Both the reading head and tools row repeat the chapter identifier as in vQuiz.
+
+Conditional controls intentionally absent from these fixtures: Previous choice (no prior attempt supplied); note editor / saved timestamp (note closed and no stored note); Your note / You reported this / Flagged variants (no saved state supplied); theory button (no theory record supplied, theory locked in the approved subject); two-right notice (no alsoRight array); Finish / Last one â€” hand in (question 8 is not last). The builder retains the exact conditional two-right notice for records that supply alsoRight. The jump button represents openJump; its modal is not part of these closed-overlay page states. No new modal or feature is added.
+
+Reference behaviour considered: pick selects an option; exam picks commit immediately; reveal commits a practice answer; confidence changes scheduling; pens arm text selection; jump opens the number/grid picker. Static specimens do not simulate these storage operations. Click behaviour, focus restoration and modal interaction need later implementation work, outside this visual round.
+
+## Motion and remaining review
+
+No animation, transition, timer ticking or smooth scrolling. In the live app, reveal calls a mascot reaction and settle, jump schedules focus/scroll, and exam time updates; none runs here. Any future option, disclosure or focus changes should remain immediate on this calm reading page. No decorative motion is proposed.
+
+Run `python build_question.py` then `python check_question.py` from this directory. The checker writes only source-checks.json and the calculated sections of this file. It checks balanced HTML, exact question copy, distinct state labels, conditional inventories, asset paths, stylesheet order, defined variables, absent literal colours/motion, declared touch sizes and WCAG sRGB contrast.
+
+Part A: all three lamp bodies share the same fuller bowl and curved upturned lip; original viewBox, size attributes and colour sets retained. Finished halo has two flat concentric rings with radii 6px and 4px, moved clear of the flame. Started flame height changed from 7 to 8.75 source units (+25%). The unchanged warm checker passed; its two report writes were redirected here as warm-source-checks.json and warm-CONTRAST.md so no other subject files changed.
+
+Remaining human checks: 36px lamp recognition, exact font wrapping, device fit, touch ergonomics, keyboard and screen-reader experience, chapter display name, and whether the quiet hierarchy feels right. No visual or medical fact is asserted as verified.
+<!-- calculated -->
+
+## Calculated contrast ledger
+
+| Theme | Foreground | Background | Ratio | Required |
+|---|---|---|---:|---:|
+| dark | --tx-primary | --bg | 15.042:1 | 4.5:1 |
+| dark | --tx-primary | --fill-surface | 13.640:1 | 4.5:1 |
+| dark | --tx-primary | --fill-hover | 11.373:1 | 4.5:1 |
+| dark | --tx-primary | --fill-pressed | 10.289:1 | 4.5:1 |
+| dark | --tx-primary | --fill-disabled | 11.684:1 | 4.5:1 |
+| dark | --tx-primary | --fill-house | 9.701:1 | 4.5:1 |
+| dark | --tx-primary | --fill-self | 9.461:1 | 4.5:1 |
+| dark | --tx-muted | --bg | 10.577:1 | 4.5:1 |
+| dark | --tx-muted | --fill-surface | 9.591:1 | 4.5:1 |
+| dark | --tx-muted | --fill-hover | 7.997:1 | 4.5:1 |
+| dark | --tx-muted | --fill-pressed | 7.235:1 | 4.5:1 |
+| dark | --tx-muted | --fill-disabled | 8.216:1 | 4.5:1 |
+| dark | --tx-muted | --fill-house | 6.821:1 | 4.5:1 |
+| dark | --tx-muted | --fill-self | 6.653:1 | 4.5:1 |
+| dark | --tx-accent | --bg | 10.059:1 | 4.5:1 |
+| dark | --tx-on-brand | --gold | 8.424:1 | 4.5:1 |
+| dark | --tx-on-brand | --fill-gold-hover | 10.114:1 | 4.5:1 |
+| dark | --tx-on-brand | --fill-gold-pressed | 7.307:1 | 4.5:1 |
+| dark | --state-correct | --fill-surface | 6.769:1 | 4.5:1 |
+| dark | --state-wrong | --fill-surface | 5.568:1 | 4.5:1 |
+| dark | --line-control | --bg | 6.791:1 | 3:1 |
+| dark | --line-control | --fill-surface | 6.159:1 | 3:1 |
+| dark | --line-control | --fill-hover | 5.135:1 | 3:1 |
+| dark | --line-control | --fill-pressed | 4.645:1 | 3:1 |
+| dark | --line-control | --fill-disabled | 5.275:1 | 3:1 |
+| dark | --line-control | --fill-house | 4.380:1 | 3:1 |
+| dark | --line-control | --fill-self | 4.272:1 | 3:1 |
+| dark | --line-focus | --bg | 7.572:1 | 3:1 |
+| dark | --line-focus | --fill-surface | 6.867:1 | 3:1 |
+| dark | --line-focus | --fill-hover | 5.725:1 | 3:1 |
+| dark | --line-focus | --fill-pressed | 5.179:1 | 3:1 |
+| dark | --line-focus | --fill-disabled | 5.882:1 | 3:1 |
+| dark | --line-focus | --fill-house | 4.883:1 | 3:1 |
+| dark | --line-focus | --fill-self | 4.763:1 | 3:1 |
+| dark | --tx-on-brand | --gold | 8.424:1 | 3:1 |
+| dark | --tx-on-brand | --fill-gold-hover | 10.114:1 | 3:1 |
+| dark | --tx-on-brand | --fill-gold-pressed | 7.307:1 | 3:1 |
+| dark | --tx-accent | --fill-surface | 9.122:1 | 3:1 |
+| dark | --tx-accent | --fill-hover | 7.606:1 | 3:1 |
+| dark | --tx-accent | --fill-pressed | 6.881:1 | 3:1 |
+| dark | --state-correct | --fill-surface | 6.769:1 | 3:1 |
+| dark | --state-correct | --fill-hover | 5.644:1 | 3:1 |
+| dark | --state-correct | --fill-pressed | 5.106:1 | 3:1 |
+| dark | --state-wrong | --fill-surface | 5.568:1 | 3:1 |
+| dark | --state-wrong | --fill-hover | 4.642:1 | 3:1 |
+| dark | --state-wrong | --fill-pressed | 4.200:1 | 3:1 |
+| dark | --line-focus | --fill-surface | 6.867:1 | 3:1 |
+| dark | --line-focus | --fill-hover | 5.725:1 | 3:1 |
+| dark | --line-focus | --fill-pressed | 5.179:1 | 3:1 |
+| dark | --gold | --fill-surface | 7.923:1 | 3:1 |
+| light | --tx-primary | --bg | 12.448:1 | 4.5:1 |
+| light | --tx-primary | --fill-surface | 13.606:1 | 4.5:1 |
+| light | --tx-primary | --fill-hover | 11.482:1 | 4.5:1 |
+| light | --tx-primary | --fill-pressed | 10.280:1 | 4.5:1 |
+| light | --tx-primary | --fill-disabled | 11.099:1 | 4.5:1 |
+| light | --tx-primary | --fill-house | 11.972:1 | 4.5:1 |
+| light | --tx-primary | --fill-self | 10.749:1 | 4.5:1 |
+| light | --tx-muted | --bg | 7.441:1 | 4.5:1 |
+| light | --tx-muted | --fill-surface | 8.133:1 | 4.5:1 |
+| light | --tx-muted | --fill-hover | 6.863:1 | 4.5:1 |
+| light | --tx-muted | --fill-pressed | 6.145:1 | 4.5:1 |
+| light | --tx-muted | --fill-disabled | 6.635:1 | 4.5:1 |
+| light | --tx-muted | --fill-house | 7.156:1 | 4.5:1 |
+| light | --tx-muted | --fill-self | 6.425:1 | 4.5:1 |
+| light | --tx-accent | --bg | 5.913:1 | 4.5:1 |
+| light | --tx-on-brand | --gold | 8.424:1 | 4.5:1 |
+| light | --tx-on-brand | --fill-gold-hover | 10.114:1 | 4.5:1 |
+| light | --tx-on-brand | --fill-gold-pressed | 7.307:1 | 4.5:1 |
+| light | --state-correct | --fill-surface | 6.801:1 | 4.5:1 |
+| light | --state-wrong | --fill-surface | 6.826:1 | 4.5:1 |
+| light | --line-control | --bg | 4.626:1 | 3:1 |
+| light | --line-control | --fill-surface | 5.057:1 | 3:1 |
+| light | --line-control | --fill-hover | 4.268:1 | 3:1 |
+| light | --line-control | --fill-pressed | 3.821:1 | 3:1 |
+| light | --line-control | --fill-disabled | 4.125:1 | 3:1 |
+| light | --line-control | --fill-house | 4.450:1 | 3:1 |
+| light | --line-control | --fill-self | 3.995:1 | 3:1 |
+| light | --line-focus | --bg | 5.562:1 | 3:1 |
+| light | --line-focus | --fill-surface | 6.080:1 | 3:1 |
+| light | --line-focus | --fill-hover | 5.131:1 | 3:1 |
+| light | --line-focus | --fill-pressed | 4.594:1 | 3:1 |
+| light | --line-focus | --fill-disabled | 4.960:1 | 3:1 |
+| light | --line-focus | --fill-house | 5.350:1 | 3:1 |
+| light | --line-focus | --fill-self | 4.803:1 | 3:1 |
+| light | --tx-on-brand | --gold | 8.424:1 | 3:1 |
+| light | --tx-on-brand | --fill-gold-hover | 10.114:1 | 3:1 |
+| light | --tx-on-brand | --fill-gold-pressed | 7.307:1 | 3:1 |
+| light | --tx-accent | --fill-surface | 6.464:1 | 3:1 |
+| light | --tx-accent | --fill-hover | 5.455:1 | 3:1 |
+| light | --tx-accent | --fill-pressed | 4.883:1 | 3:1 |
+| light | --state-correct | --fill-surface | 6.801:1 | 3:1 |
+| light | --state-correct | --fill-hover | 5.740:1 | 3:1 |
+| light | --state-correct | --fill-pressed | 5.139:1 | 3:1 |
+| light | --state-wrong | --fill-surface | 6.826:1 | 3:1 |
+| light | --state-wrong | --fill-hover | 5.760:1 | 3:1 |
+| light | --state-wrong | --fill-pressed | 5.157:1 | 3:1 |
+| light | --line-focus | --fill-surface | 6.080:1 | 3:1 |
+| light | --line-focus | --fill-hover | 5.131:1 | 3:1 |
+| light | --line-focus | --fill-pressed | 4.594:1 | 3:1 |
+| light | --tx-on-brand | --fill-surface | 15.420:1 | 3:1 |
+
+## Control inventory by page
+
+- **laptop-unanswered.html:** back, check, eraser, flag, jump, nav-home, nav-mock, nav-review, nav-subjects, option-0, option-1, option-2, option-3, option-4, pen-blue, pen-green, pen-pink, pen-yellow, previous, review-due, skip, strike-0, strike-1, strike-2, strike-3, strike-4.
+- **laptop-answered.html:** back, clear, confidence-0, confidence-1, confidence-2, eraser, explanation, flag, jump, nav-home, nav-mock, nav-review, nav-subjects, next, note, option-0, option-1, option-2, option-3, option-4, pen-blue, pen-green, pen-pink, pen-yellow, previous, report, review-due.
+- **laptop-exam.html:** back, eraser, flag, hand-in, jump, nav-home, nav-mock, nav-review, nav-subjects, next, option-0, option-1, option-2, option-3, option-4, pen-blue, pen-green, pen-pink, pen-yellow, previous, review-due, strike-0, strike-1, strike-2, strike-3, strike-4.
+- **laptop-light.html:** back, check, eraser, flag, jump, nav-home, nav-mock, nav-review, nav-subjects, option-0, option-1, option-2, option-3, option-4, pen-blue, pen-green, pen-pink, pen-yellow, previous, review-due, skip, strike-0, strike-1, strike-2, strike-3, strike-4.
+- **ipad-land-unanswered.html:** back, check, eraser, flag, jump, nav-home, nav-mock, nav-review, nav-subjects, option-0, option-1, option-2, option-3, option-4, pen-blue, pen-green, pen-pink, pen-yellow, previous, review-due, skip, strike-0, strike-1, strike-2, strike-3, strike-4.
+- **ipad-land-answered.html:** back, clear, confidence-0, confidence-1, confidence-2, eraser, explanation, flag, jump, nav-home, nav-mock, nav-review, nav-subjects, next, note, option-0, option-1, option-2, option-3, option-4, pen-blue, pen-green, pen-pink, pen-yellow, previous, report, review-due.
+- **ipad-port-unanswered.html:** back, check, eraser, flag, jump, nav-home, nav-mock, nav-review, nav-subjects, option-0, option-1, option-2, option-3, option-4, pen-blue, pen-green, pen-pink, pen-yellow, previous, review-due, skip, strike-0, strike-1, strike-2, strike-3, strike-4.
+- **ipad-port-answered.html:** back, clear, confidence-0, confidence-1, confidence-2, eraser, explanation, flag, jump, nav-home, nav-mock, nav-review, nav-subjects, next, note, option-0, option-1, option-2, option-3, option-4, pen-blue, pen-green, pen-pink, pen-yellow, previous, report, review-due.
+
+Sample explanation: 3,106 Unicode characters in the JSON, 8 Markdown blocks, including one table.
+
+Source assertions passed for eight pages. These are calculated and declared values, not rendered measurements. Human review remains required.
+Verdict: PASS WITH FIXES
+
+Scripts: check_question.py PASS (min text 5.57 dark / 5.91 light; controls 4.2 / 3.82). check_warm.py runs, prints min text 6.33 dark / 4.88 light, no failure shown.
+
+Part A (lamps, r3 vs r2, zoomed)
+- Halo: two clean concentric rings, no hatching. LANDED. But the rings now float above-left of the flame, detached, like a coin or bubble; flame sits beside them. Reads as "ring + flame", not a halo round the flame.
+- New lamp: lip is a little more upturned, body a touch fuller. Barely different from r2 at 36 px; still reads slightly teapot-like. PARTIAL.
+- Started flame: clearly bigger and fuller. LANDED.
+- Regression: none seen in rows (row lamps unchanged).
+
+Part B
+1. Calm/readable: serif stem and explanation at ~720 px, about 70 chars a line, generous leading. Explanation split into paragraphs, bold lead, table, objective. No decoration behind text. PASS. Explanation is still long but scannable.
+2. Controls: marker pens, Clear all, strike buttons, Check answer / Skip / Flag / back, confidence trio, Explain, objective, note, report, bank tags, source all present with vQuiz wording. Wrong pick "x Your answer - Wrong", right "check Correct answer": icon+word, OK. Gaps: verdict line "Not quite - the answer is C" has no icon (vQuiz draws one); "Explain this answer" lacks the lamp icon; "Read the notes" row absent (theory locked, acceptable).
+3. Figure: between stem and options, 216 px wide, inside column. Readable but small for a clinical photo. Fine, could grow.
+4. Exam: no Check answer, no verdict/confidence/explanation, Next / Flag / back / "13 unanswered" / Hand in, clock 12:40 shown. PASS. Marker "Clear all" hidden in exam; confirm that matches vQuiz.
+5. iPad portrait stacks cleanly, targets large, not squeezed. Landscape OK. Light theme OK, contrast fine.
+6. Family match: same header, buttons, tags, gold diamond hairline. No emoji. PASS.
+
+Raw ids: only "infection-rash", shown in the reading head AND again as a tag at the foot (twice).
+
+Fixes, most noticeable first
+1. Laptop unanswered/light: "Skip ->" wraps onto two lines in the action card, and the three buttons look cramped. Widen card or stack.
+2. Option marker text "Your answer - Wrong" / "Correct answer" wraps to two lines inside the option on laptop. Give it room or nowrap.
+3. Chapter display name for "infection-rash" (known).
+4. Add the missing icons: verdict, Explain lamp.
+5. Figure a little bigger.
+6. Lamps: put halo rings round the flame; deepen new-lamp wick lip and body.
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 progress/redesign-2026-12/screens/question/check_question.py' in D:\claude os\Medical school\Herophilus
+ succeeded in 16ms:
+            blocks=[n for n in page.by_id('explanation-copy').children if isinstance(n,Node)]
+            expected_blocks=q['explanation'].split('\n\n'); assert len(blocks)==len(expected_blocks)
+            for node,text in zip(blocks,expected_blocks):
+                if text.startswith('|'):
+                    rows=text.splitlines()
+                    wanted=[plain(c.strip()) for row in [rows[0]]+rows[2:] for c in row.strip('|').split('|')]
+                    actual_cells=[n.text() for n in node.all() if n.tag in ('th','td')]
+                    assert actual_cells==wanted
+                else: assert node.tag=='p' and node.text()==plain(text)
+            assert page.classes('objective')[0].children[1].text()==plain(q['objective'])
+            assert 'open' in page.classes('explanation')[0].attrs
+            assert len(page.classes('correct'))==len(page.classes('wrong'))==1
+            assert page.classes('correct')[0].text().startswith(chr(65+q['answer'])+q['options'][q['answer']])
+            assert '✓ Correct answer' in source and '× Your answer · Wrong' in source
+            assert len([n for n in page.nodes if n.tag=='mark'])==1
+        else:
+            assert len(page.classes('struck'))==1 and not page.classes('result')
+            if not exam: assert 'disabled' in next(n for n in page.nodes if n.attrs.get('data-control')=='check').attrs
+        assert bool(page.classes('two-right'))==bool(q.get('alsoRight'))
+        report['pages'][name]={'controls':sorted(expected),'question_copy_matches_sample':True,'declared_target_min_px':[44,48]}
+    # Check all actual text/fill families and all control/focus boundaries,
+    # including hover, pressed, disabled, options, tags and pen indicators.
+    neutral=['--bg','--fill-surface','--fill-hover','--fill-pressed','--fill-disabled','--fill-house','--fill-self']
+    pairs=[(ink,fill,4.5) for ink in ('--tx-primary','--tx-muted') for fill in neutral]
+    pairs += [('--tx-accent','--bg',4.5)]
+    pairs += [('--tx-on-brand',fill,4.5) for fill in ('--gold','--fill-gold-hover','--fill-gold-pressed')]
+    pairs += [(ink,'--fill-surface',4.5) for ink in ('--state-correct','--state-wrong')]
+    pairs += [(ink,fill,3) for ink in ('--line-control','--line-focus') for fill in neutral]
+    pairs += [('--tx-on-brand',fill,3) for fill in ('--fill-surface','--gold','--fill-gold-hover','--fill-gold-pressed') if fill!='--fill-surface']
+    pairs += [(ink,fill,3) for ink in ('--tx-accent','--state-correct','--state-wrong','--line-focus') for fill in ('--fill-surface','--fill-hover','--fill-pressed')]
+    st=themes(system); wt=themes(warm)
+    for i,theme in enumerate(('dark','light')):
+        tokens={**st[i],**wt[i]}; rows=[]
+        for ink,fill,minimum in pairs:
+            value=ratio(tokens[ink],tokens[fill]); assert value>=minimum,(theme,ink,fill,value,minimum)
+            rows.append([ink,fill,round(value,3),minimum])
+        # Primary border can be dark ink on gold; the gold fill supplies the
+        # outer boundary in dark mode, dark ink supplies it in light mode.
+        ink='--gold' if theme=='dark' else '--tx-on-brand'
+        value=ratio(tokens[ink],tokens['--fill-surface']); assert value>=3
+        rows.append([ink,'--fill-surface',round(value,3),3])
+        report['contrast'][theme]=rows
+    (BASE/'source-checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    notes=(BASE/'NOTES.md').read_text(encoding='utf-8').split('<!-- calculated -->')[0]
+    notes+='<!-- calculated -->\n\n## Calculated contrast ledger\n\n| Theme | Foreground | Background | Ratio | Required |\n|---|---|---|---:|---:|\n'
+    for theme,rows in report['contrast'].items():
+        notes+=''.join(f'| {theme} | {ink} | {fill} | {v:.3f}:1 | {minimum}:1 |\n' for ink,fill,v,minimum in rows)
+    notes+='\n## Control inventory by page\n\n'
+    for name,data in report['pages'].items(): notes+=f'- **{name}.html:** '+', '.join(data['controls'])+'.\n'
+    notes+=f'\nSample explanation: {len(q["explanation"]):,} Unicode characters in the JSON, {len(q["explanation"].split(chr(10)+chr(10)))} Markdown blocks, including one table.\n'
+    notes+='\nSource assertions passed for eight pages. These are calculated and declared values, not rendered measurements. Human review remains required.\n'
+    (BASE/'NOTES.md').write_text(notes,encoding='utf-8')
+    print('PASS: eight pages; source text, state control inventories, tokens, contrast and declared targets. No rendering.')
+    print(json.dumps({theme:{'minimum_text':min(r[2] for r in rows if r[3]==4.5),'minimum_control':min(r[2] for r in rows if r[3]==3)} for theme,rows in report['contrast'].items()}))
+
+if __name__=='__main__': main()
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 progress/redesign-2026-12/system/tokens.css; Get-Content -Encoding utf8 progress/redesign-2026-12/screens/question/BRIEF.md' in D:\claude os\Medical school\Herophilus
+ succeeded in 28ms:
+/* Herophilus / S3. Intended families: GFS Didot display, Literata reading,
+   Inter UI. No font downloads: local Georgia / Times New Roman / Arial / Helvetica.
+   Text, line and fill families are independent even when values coincide.
+   Light scope repeats the root tokens for this static two-theme board only. */
+:root {
+  --bg: #12171C;
+  --fill-surface: #1B222A;
+  --tx-primary: #ECE5D3;
+  --tx-muted: #A8A393;
+  --tx-on-brand: #12171C;
+  --gold: #CDA853;
+  --blue: #6C9BC4;
+  --tx-accent: #CDA853;
+  --line-subtle: #494D4F;
+  --line-control: #8E8D87;
+  --line-focus: #90B0C8;
+  --fill-hover: #262D33;
+  --fill-pressed: #30363B;
+  --fill-disabled: #282E33;
+  --fill-track: #45494C;
+  --fill-gold-hover: #D2B166;
+  --fill-gold-pressed: #B7974C;
+  --fill-selected: #26323E;
+  --state-correct: #6FB48E;
+  --state-wrong: #E0795F;
+  --fill-correct: #233134;
+  --fill-wrong: #2F2B2F;
+  --fill-endpoint: #3B3A31;
+  --fill-house: #2A3846;
+  --fill-grade: #462F40;
+  --fill-self: #104044;
+  --fill-lock: #A08649;
+  --font-display: 'GFS Didot', Georgia, 'Times New Roman', serif;
+  --font-reading: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', Arial, Helvetica, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --line-thin: 1px;
+  --line-strong: 2px;
+  --line-focus-width: 3px;
+  --focus-offset: 4px;
+  --shadow: none;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-reduced: 0ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --zero: 0;
+  --full: 100%;
+  --half: 50%;
+  --auto: auto;
+  --board-width: 1440px;
+  --columns: repeat(3, minmax(0, 1fr));
+  --two-columns: repeat(2, minmax(0, 1fr));
+  --swatch-columns: repeat(4, minmax(0, 1fr));
+  --button-columns: 140px repeat(5, minmax(0, 1fr));
+  --flex-one: 1;
+  --regular: 400;
+  --tracking: .04em;
+  --measure: 65ch;
+  --laptop-control: 40px;
+  --touch-control: 48px;
+  --control-min: 44px;
+  --bar-height: 6px;
+  --thin-bar: 4px;
+  --progress: 48%;
+  --chapter-progress: 30%;
+  --tally-columns: repeat(10, 24px);
+  --tile: 24px;
+  --chip-width: 40px;
+  --toggle-width: 64px;
+  --figure-height: 160px;
+  --modal-width: 520px;
+  --swatch-height: 48px;
+  --mini-scale: .5;
+  --laptop-width: 1440px;
+  --laptop-height: 900px;
+  --ipad-width: 1180px;
+  --ipad-height: 820px;
+  --laptop-mini-width: 720px;
+  --laptop-mini-height: 450px;
+  --ipad-mini-width: 590px;
+  --ipad-mini-height: 410px;
+  --mini-origin: top left;
+  --mini-margin: 80px;
+  --mini-card: 680px;
+  --mini-ipad-body: 20px;
+  --scheme: dark;
+  --outline-none: none;
+  --fill-canvas: #F4EFE5;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --type-wordmark-size: 22px;
+  --type-wordmark-leading: 1.2;
+  --type-wordmark-weight: 400;
+  --type-title-size: 40px;
+  --type-title-leading: 1.2;
+  --type-title-weight: 400;
+  --type-card-size: 24px;
+  --type-card-leading: 1.25;
+  --type-card-weight: 400;
+  --type-body-size: 18px;
+  --type-body-leading: 1.6;
+  --type-body-weight: 400;
+  --type-stem-size: 17px;
+  --type-stem-leading: 1.6;
+  --type-stem-weight: 400;
+  --type-ui-size: 16px;
+  --type-ui-leading: 1.5;
+  --type-ui-weight: 400;
+  --type-small-size: 14px;
+  --type-small-leading: 1.5;
+  --type-small-weight: 400;
+  --type-number-size: 60px;
+  --type-number-leading: 1;
+  --type-number-weight: 400;
+}
+
+:root[data-theme="light"], .theme[data-theme="light"] {
+  --bg: #F4EFE5;
+  --fill-surface: #FAF8F4;
+  --tx-primary: #12171C;
+  --tx-muted: #52534F;
+  --tx-on-brand: #12171C;
+  --gold: #CDA853;
+  --blue: #6C9BC4;
+  --tx-accent: #5D5132;
+  --line-subtle: #C7C6C4;
+  --line-control: #7A7C7D;
+  --line-focus: #3A5268;
+  --fill-hover: #EDECE8;
+  --fill-pressed: #E3E2DE;
+  --fill-disabled: #EBE9E5;
+  --fill-track: #585A5D;
+  --fill-gold-hover: #D2B166;
+  --fill-gold-pressed: #B7974C;
+  --fill-selected: #E8ECEE;
+  --state-correct: #39594C;
+  --state-wrong: #75463C;
+  --fill-correct: #ECF1EA;
+  --fill-wrong: #F7EBE5;
+  --fill-endpoint: #F2EAD7;
+  --fill-house: #E0E7EB;
+  --fill-grade: #F2C7D4;
+  --fill-self: #A9DDD5;
+  --fill-lock: #826E3D;
+  --scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: var(--motion-reduced); --motion-normal: var(--motion-reduced); }
+}
+# Run: lamp polish + question page round 1
+
+Owner 2026-12-21: approved the warm subject page ("fine"), asked to fix the lamps and start the
+question page. Two parts, in order. You cannot render; do source checks only.
+
+Write grant (explicit, narrow): ONLY inside
+`progress/redesign-2026-12/screens/subject/warm/svg/` (Part A) and
+`progress/redesign-2026-12/screens/question/` (Part B). Never open `app/data/` or anything in
+`app/`; everything you need is copied into `screens/question/ref/`. No git, network, deletes, or
+process kills.
+
+## Part A — lamp polish (warm subject page)
+Files: `../subject/warm/svg/lamp-new.svg`, `lamp-started.svg`, `lamp-finished.svg`. The reviewer
+of round 2 (`../subject/warm/render/check-2.md`, look at `../subject/warm/render/r2-laptop-part2.png`):
+1. Finished lamp halo reads as a hatched, scribbled circle at 36 px. Draw two plain concentric
+   rings, flat, no hatching, no blur.
+2. New lamp nozzle is long, straight and sharp-angled, slightly teapot-like. Give the nozzle a
+   small upturned wick lip and/or a fuller, lower body so it reads as a Greek clay oil lamp.
+3. Started lamp flame is about 6 px tall. Enlarge it about 25%.
+Keep the three files' sizes, viewBox and colours; same lamp body across all three states.
+Re-run `../subject/warm/check_warm.py` after; it must still pass.
+
+## Part B — question page, round 1
+The screen where a student answers one question. Project rule: "alive to browse, calm to read":
+this page is CALM. No painting, no strip, no meander, no lamps, nothing that moves. Use the warm
+palette so the student does not jump from a warm subject page into a cold one: load
+`../../system/tokens.css` then `../subject/warm/tokens-warm.css`. Ornament allowed: at most the
+home's thin gold hairline with a small middle diamond under the header, once.
+
+### Read first
+- `ref/quiz.js` lines 338-466 (`vQuiz`): every control the live question screen draws, and in what
+  order (reading head, tools row, stem with highlight pens, figure, options with strike buttons,
+  actions, confidence buttons, explanation, notes, flag, jump, report, exam clock, two-right
+  notice). Also `pick`, `reveal`, `setConf`, `markbar`, `openJump` for what each control does.
+- `ref/sample-question.json` (real Pediatrics question, House bank, also printed in Self
+  assessment; `answer` follows the app's convention in quiz.js) and its figure `ref/q-pd-hd-6.jpg`.
+- `../../system/tokens.css`, `../../system/NOTES.md`, `../subject/warm/tokens-warm.css`,
+  `../subject/warm/warm.css`, `../subject/warm/render/r2-laptop-view.png` (the approved warm
+  subject page: reuse its header, buttons, tags, type).
+
+### Make
+`question.css`, `build_question.py` (writes all pages from the sample JSON; no hand-copied text),
+`check_question.py`, `NOTES.md`, `svg/` if any icon is needed, and these pages:
+- `laptop-unanswered.html`, `laptop-answered.html`, `laptop-exam.html`, `laptop-light.html`
+  (light theme, unanswered) — width 1440
+- `ipad-land-unanswered.html`, `ipad-land-answered.html` — 1180x820
+- `ipad-port-unanswered.html`, `ipad-port-answered.html` — 820x1180
+
+States:
+1. Unanswered: question 8 of 20 in the chapter, nothing picked, one option struck out to show the
+   strike control.
+2. Answered: the student picked a WRONG option. Wrong pick and right answer are told apart by an
+   icon and a word, never colour alone. Confidence buttons shown, explanation open, source line,
+   bank tags (House + Self assessment, hues from the warm tokens), one phrase in the stem
+   highlighted with a pen to show that tool.
+3. Exam (laptop only): mock-paper mode, exam clock in the reading head showing 12:40 left, no
+   answer revealed, whatever vQuiz hides in exam mode stays hidden.
+
+Reading comfort decides everything: stem and explanation at a comfortable measure (about 60-72
+characters per line), generous line height, explanation split into its paragraphs as the text
+gives them. The explanation is long (~3,100 characters); it must read well, not as a wall. The
+figure sits between stem and options at a sensible size, never wider than the text column, and
+keeps its `imgAlt`. Options are large, easy targets with letter keys A-E visible; iPad targets
+>= 44 px. On laptop the primary actions stay reachable without hunting (decide where; say why in
+NOTES.md). iPad portrait must not squeeze: stack what needs stacking.
+
+Keep every control vQuiz draws and its wording. Add no features. If a control looks redundant, keep
+it and say so in NOTES.md.
+
+### Never
+Emoji, people drawn by you, neon, purple, lens flare, glass blur, letter-like art, radii other than
+2/6/12, colour literals outside the token files and `svg/`, any edit to `../../system/` or
+`../subject/` (except Part A's three SVGs), anything that moves (list where motion would go in
+NOTES.md), decoration behind reading text.
+
+### Done when
+All files exist; `check_question.py` passes: every var() defined, no stray colours, text pairs
+>= 4.5:1 and controls >= 3:1 in dark and light (table in NOTES.md), every vQuiz control present
+on each page (list them), stem/options/explanation text identical to the sample JSON, iPad targets
+>= 44 px. NOTES.md lists decisions and measured numbers.
+
+codex
+The action rail is too narrow for its three secondary buttons, and option markers are capped at 104px. I’ll reflow the actions, put result markers beneath option text, enlarge the figure to 400px, and give House an olive hue distinct from the action blue.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+import re
+b=Path('progress/redesign-2026-12/screens/question')
+system=(b/'../../system/tokens.css').read_text(encoding='utf-8-sig')
+base=dict(re.findall(r'(--[\\w-]+)\\s*:\\s*(["'^;{}]+);'"',system.split(':root[data-theme')[0]))
+dark=dict(zip('bg fill-surface tx-primary tx-muted tx-on-brand gold blue tx-accent line-subtle line-control line-focus fill-hover fill-pressed fill-disabled fill-track fill-gold-hover fill-gold-pressed fill-selected state-correct state-wrong fill-correct fill-wrong fill-endpoint fill-house fill-grade fill-self fill-lock fill-canvas'.split(), '#15181E #1E232B #ECEAE4 #BDC3CC #F6F7F8 #CDA853 #4074AB #CDA853 #4D5561 #939DAA #729FCF #29313B #303945 #29313B #8A95A3 #4377AE #3B6FA6 #263C50 #7BC6A0 #F29A88 #253C32 #482D2D #493A22 #384026 #493039 #174249 #CDA853 #E9EDF0'.split()))
+light=dict(zip(dark, '#E9EDF0 #F3F5F6 #222C36 #46525E #F6F7F8 #80621C #285B90 #80621C #ADB6C0 #677583 #285B90 #E0E6EB #D4DDE4 #E0E6EB #677583 #306399 #234F7D #D7E4F1 #226B47 #A03E31 #D8EBDD #F2DCD7 #E9D9B8 #D7E0BD #EBCDD6 #BFE1E4 #80621C #E9EDF0'.split()))
+for values,scheme in [(dark,'dark'),(light,'light')]:
+    values['scheme']=scheme
+    values.update({k[2:]:v for k,v in base.items() if k[2:] not in values})
+(b/'tokens-marble.css').write_text('/* Question-only marble palette. Legacy gold hover names carry action blue. */\\n'+ '\\n\\n'.join(sel+' {\\n'+''.join('  --'+k+': '+v+';\\n' for k,v in vals.items())+'}' for sel,vals in [(':root',dark),(':root[data-theme=\"light\"], .theme[data-theme=\"light\"]',light)])+'\\n',encoding='utf-8')
+p=b/'build_question.py';s=p.read_text(encoding='utf-8')
+s=s.replace('esc(q[\"chapter\"])','esc(\"Rashes and fever\")').replace('../subject/warm/tokens-warm.css','tokens-marble.css')
+s=s.replace(\"def build(name\",'''def icon(kind):
+    paths = {'verdict': '<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v6m0 3v1\"></path>',
+             'explain': '<path d=\"M4 14h16l-3 5H7zM16 14l4-3M11 11c-3-3 2-4 1-8 4 4 4 6 1 8\"></path>'}
+    return '<svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">'+paths[kind]+'</svg>'
+
+def build(name''')
+s=s.replace('<p class=\"verdict\">Not quite','<p class=\"verdict\">{icon(\"verdict\")}Not quite')
+s=s.replace('>Explain this answer<span',\">'+icon('explain')+'Explain this answer<span\")
+p.write_text(s,encoding='utf-8')
+p=b/'question.css';s=p.read_text(encoding='utf-8')
+s=s.replace('button,summary{font:inherit;','button,summary{white-space:nowrap;font:inherit;')
+s=s.replace('letter-spacing:.04em;color:var(--tx-accent)','letter-spacing:.04em;color:var(--tx-primary)')
+s=s.replace('.reading-head button{margin-left:auto}', '.reading-head button{margin-left:auto;color:var(--tx-accent)}')
+s=s.replace('background:var(--gold);color:var(--tx-on-brand)', 'background:var(--fill-selected);color:var(--tx-primary)',1)
+s=s.replace('width:216px;height:auto','width:400px;height:auto')
+s=s.replace('.option-answer{display:flex;', '.option-answer{display:flex;flex-wrap:wrap;')
+s=s.replace('.option-text{flex:1}', '.option-text{flex:1;white-space:normal}')
+s=s.replace('.result{font-size:14px;max-width:104px}', '.result{font-size:14px;white-space:nowrap;flex-basis:100%;padding-left:36px}')
+s=s.replace('.secondary button{flex:1}', '.secondary button{flex:1 0 auto}.secondary [data-control=\"skip\"]{flex-basis:100%}')
+s=s.replace('.primary{background:var(--gold);color:var(--tx-on-brand);border-color:var(--tx-on-brand)}','.primary{background:var(--blue);color:var(--tx-on-brand);border-color:var(--line-focus)}')
+s=s.replace('.house{background:', '.endpoint{background:var(--fill-endpoint)}.grade{background:var(--fill-grade)}.house{background:')
+s+='\\n.portrait figure img{width:100%;max-width:480px}\\n.icon{width:20px;height:20px;flex:none;vertical-align:middle;margin-right:8px}\\n.verdict{display:flex;align-items:center}\\n.explanation summary{justify-content:flex-start;align-items:center}.explanation summary>span{margin-left:auto}\\n.option:has(.option-answer[aria-pressed=\"true\"]){border-color:var(--line-focus);background:var(--fill-selected)}\\nprogress{accent-color:var(--blue)}\\n'
+p.write_text(s,encoding='utf-8')
+'@ | python -" in D:\claude os\Medical school\Herophilus
+ succeeded in 160ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+b=Path('progress/redesign-2026-12/screens/question');p=b/'check_question.py';s=p.read_text(encoding='utf-8')
+s=s.replace(\"    system=(BASE/'../../system/tokens.css').read_text(encoding='utf-8-sig')\\n    warm=(BASE/'../subject/warm/tokens-warm.css').read_text(encoding='utf-8-sig')\", \"    marble=(BASE/'tokens-marble.css').read_text(encoding='utf-8-sig')\")
+s=s.replace('declarations(system+warm)','declarations(marble)').replace(\"'width:216px;height:auto;max-width:100%'\", \"'width:400px;height:auto;max-width:100%'\")
+s=s.replace(\"'../subject/warm/tokens-warm.css'\", \"'tokens-marble.css'\")
+s=s.replace(\"    report={'kind'\", '''    assert 'button,summary{white-space:nowrap;' in css
+    assert '.result{font-size:14px;white-space:nowrap;flex-basis:100%;' in css
+    assert '.secondary button{flex:1 0 auto}' in css
+    assert '.secondary [data-control=\"skip\"]{flex-basis:100%}' in css
+    assert '.portrait figure img{width:100%;max-width:480px}' in css
+    for selector,body in re.findall(r'(["'^{}]+)'"\\\\{(["'^{}]*)'"\\\\}',marble):
+        assert all(part.strip().startswith('--') for part in body.split(';') if part.strip()), selector
+    for tokens in themes(marble):
+        assert not set(re.findall(r'var\\\\((--[\\\\w-]+)',css+marble))-tokens.keys()
+        assert [tokens[k] for k in ('--radius-sm','--radius-md','--radius-lg')]==['2px','6px','12px']
+        hues=[tokens[k] for k in ('--fill-endpoint','--fill-house','--fill-grade','--fill-self','--blue','--state-correct','--state-wrong')]
+        assert len(set(hues))==len(hues)
+    report={'kind' '''.replace(\"{'kind' \",\"{'kind'\"))
+s=s.replace(\"        assert page.by_id('stem').text()==q['stem']\", \"        assert source.count('Rashes and fever')==2 and q['chapter'] not in source\\n        assert page.by_id('stem').text()==q['stem']\")
+s=s.replace(\"        if answered:\\n            blocks=\", \"        if answered:\\n            assert any(n.tag=='svg' for n in page.classes('verdict')[0].all())\\n            assert any(n.tag=='svg' for n in controls['explanation'].all())\\n            blocks=\")
+a=s.index('    neutral=');z=s.index(\"    (BASE/'source-checks.json')\",a)
+s=s[:a]+'''    neutral=['--bg','--fill-surface','--fill-hover','--fill-pressed','--fill-disabled',
+             '--fill-selected','--fill-endpoint','--fill-house','--fill-grade','--fill-self']
+    pairs=[(ink,fill,4.5) for ink in ('--tx-primary','--tx-muted') for fill in neutral]
+    pairs += [('--tx-accent',fill,4.5) for fill in ('--bg','--fill-surface','--fill-hover','--fill-pressed')]
+    pairs += [('--tx-on-brand',fill,4.5) for fill in ('--blue','--fill-gold-hover','--fill-gold-pressed')]
+    pairs += [(ink,fill,4.5) for ink in ('--state-correct','--state-wrong') for fill in ('--fill-surface','--fill-hover')]
+    pairs += [(ink,fill,3) for ink in ('--line-control','--line-focus') for fill in neutral]
+    pairs += [(ink,fill,3) for ink in ('--tx-accent','--state-correct','--state-wrong','--line-focus') for fill in ('--fill-surface','--fill-hover','--fill-pressed')]
+    # Primary borders use the focus token; blue progress has neutral background.
+    pairs += [('--blue','--bg',3)]
+    for theme,tokens in zip(('dark','light'),themes(marble)):
+        rows=[]
+        for ink,fill,minimum in pairs:
+            value=ratio(tokens[ink],tokens[fill]); assert value>=minimum,(theme,ink,fill,value,minimum)
+            rows.append([ink,fill,round(value,3),minimum])
+        report['contrast'][theme]=rows
+''' +s[z:]
+p.write_text(s,encoding='utf-8')
+(b/'NOTES.md').write_text('''# Question page — FIX-1 round 2
+
+Static specimens awaiting human review. Source checks only; no rendering, network, git or app access. All eight page files and their conditional controls remain. Question copy, options, explanation, objective, source and imgAlt remain supplied text. These controls do not implement persistence or quiz navigation.
+
+## Marble palette and hue decisions
+
+Load ../../system/tokens.css, then local tokens-marble.css, then question.css. Only the local palette overrides the question page. Flat cool stone surfaces, marble text, Egyptian blue actions; no veining or decoration behind reading text. Existing token names retained, including legacy fill-gold-hover / fill-gold-pressed names, whose values now carry action blue. The token file defines every variable used by question.css in both themes, including unchanged font and scale values.
+
+Blue fill uses pale on-brand text; the calculated ledger below tests the actual normal, hover and pressed fills. Focus rings, selected option edges and the progress rule use Egyptian blue. No progress control was added to the specimens. Gold is restricted to header hairline/diamond, question number and the required Yellow pen indicator. The existing highlighted phrase uses a restrained selected fill with primary text. Wordmark is marble text.
+
+Bank hue decisions: Endpoint is ochre, House moves from blue to olive, Grade Gain is dusty rose (not purple), Self assessment is teal. Correct is green and Wrong is coral/red, with symbols and words retained. Bank fills have separate hues from action blue; labels remain necessary identifiers. Both themes define and contrast-check all four banks, though the supplied question displays only House and Self assessment. Human review of perceptual distinction remains pending.
+
+## Five fixes
+
+1. DONE — question.css: secondary buttons use intrinsic nonshrinking widths and wrapping rows; Skip takes its own row. button and summary enforce white-space:nowrap. UI scale stays 16px. Action rail remains 224px laptop / 200px landscape, sticky at 24px; portrait stacks after the article.
+2. DONE — question.css: result markers occupy their own full-width line below option text, with white-space:nowrap and no 104px cap. Option prose can still wrap independently.
+3. DONE — build_question.py: “Rashes and fever” appears in reading head and foot tag. Hard-coded for this specimen as instructed; production build reads the display name from MODULES. Sample JSON remains unchanged.
+4. DONE — build_question.py icon(): small flat 1.5px stroke icons accompany verdict (circled warning) and Explain (oil lamp). Decorative SVGs are aria-hidden, retain text labels, and inherit text colour. No emoji or illustrated people.
+5. DONE — question.css: supplied figure is 400px wide on laptop/landscape, bounded by its column; portrait uses full column width capped at 480px. Proportions and imgAlt retained. Enlarging the source cannot add image detail.
+
+## Source acceptance and limits
+
+Run python build_question.py then python check_question.py in this directory. The checker tests eight page/control inventories, exact question copy, chapter display name, icon presence, image rules, nowrap declarations and action reflow, token coverage, allowed radii, absence of literal CSS colours/motion, 44×48px minimum controls, and calculated WCAG sRGB contrast in both themes. Tables include normal, hover, pressed, disabled and tag surfaces. No browser or rendering is used; actual layout, font fit, icon recognition and image readability await human review.
+
+Laptop reading font remains 18px/1.7, touch reading 20px/1.7, measure capped at 65ch. No motion. Any eventual reveal, focus or disclosure changes should be immediate. Exam clock is a static fixture. Theory/notes editors and jump overlays remain absent under the same round-1 fixture conditions. Historical warm reports and render/check-1.md are retained as previous-round records, not current palette evidence.
+
+<"'!-- calculated -->
+'"''',encoding='utf-8')
+'@ | python -
+python progress/redesign-2026-12/screens/question/build_question.py
+python progress/redesign-2026-12/screens/question/check_question.py" in D:\claude os\Medical school\Herophilus
+ exited 1 in 383ms:
+Built eight static question specimens from sample-question.json.
+Traceback (most recent call last):
+  File "D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\screens\question\check_question.py", line 178, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\screens\question\check_question.py", line 162, in main
+    value=ratio(tokens[ink],tokens[fill]); assert value>=minimum,(theme,ink,fill,value,minimum)
+                                                  ^^^^^^^^^^^^^^
+AssertionError: ('dark', '--tx-on-brand', '--fill-gold-hover', 4.361803211833268, 4.5)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+import runpy
+b=Path('progress/redesign-2026-12/screens/question');d=runpy.run_path(str(b/'check_question.py'))
+s=(b/'tokens-marble.css').read_text();s=s.replace('#4377AE','#4074AB');(b/'tokens-marble.css').write_text(s,encoding='utf-8')
+try:d['main']()
+except AssertionError as e:print(e)
+'@ | python -" in D:\claude os\Medical school\Herophilus
+ succeeded in 96ms:
+('light', '--tx-accent', '--fill-pressed', 4.145465623066213, 4.5)
+
+codex
+All eight pages have been rebuilt, and the source checks pass for copy, controls and the five fixes. Contrast checks caught two colours that need adjustment: the blue hover fill and light-theme gold text on pressed buttons.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+b=Path('progress/redesign-2026-12/screens/question');p=b/'tokens-marble.css';s=p.read_text();s=s.replace('#80621C','#745818');s=s.replace('--fill-gold-hover: #4074AB','--fill-gold-hover: #3E72A9');p.write_text(s,encoding='utf-8')
+'@ | python -
+python progress/redesign-2026-12/screens/question/check_question.py" in D:\claude os\Medical school\Herophilus
+ succeeded in 156ms:
+PASS: eight pages; source text, state control inventories, tokens, contrast and declared targets. No rendering.
+{"dark": {"minimum_text": 4.549, "minimum_control": 3.644}, "light": {"minimum_text": 4.843, "minimum_control": 3.2}}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+p=Path('progress/redesign-2026-12/screens/question/check_question.py')
+s=p.read_text(encoding='utf-8')
+s=s.replace(\"| Theme | Foreground | Background | Ratio | Required |\\\\n|---|---|---|---:|---:|\", \"| Theme | Foreground token | Background token | Actual foreground | Actual background | Ratio | Required |\\\\n|---|---|---|---|---|---:|---:|\")
+s=s.replace(\"        notes+=''.join(f'| {theme} | {ink} | {fill} | {v:.3f}:1 | {minimum}:1 |\\\\n' for ink,fill,v,minimum in rows)\", \"        tokens=themes(marble)[0 if theme=='dark' else 1]\\n        notes+=''.join(f'| {theme} | {ink} | {fill} | {tokens[ink]} | {tokens[fill]} | {v:.3f}:1 | {minimum}:1 |\\\\n' for ink,fill,v,minimum in rows)\")
+p.write_text(s,encoding='utf-8')
+'@ | python -
+python progress/redesign-2026-12/screens/question/check_question.py" in D:\claude os\Medical school\Herophilus
+ succeeded in 157ms:
+PASS: eight pages; source text, state control inventories, tokens, contrast and declared targets. No rendering.
+{"dark": {"minimum_text": 4.549, "minimum_control": 3.644}, "light": {"minimum_text": 4.843, "minimum_control": 3.2}}
+
+codex
+AGENTS.md loaded — Herophilus
+
+Updated all eight question pages with marble tokens and all five fixes. NOTES.md records contrast measurements, tag hues and fix locations.
+
+`check_question.py` passes:
+- Dark: text ≥4.549:1; controls ≥3.644:1.
+- Light: text ≥4.843:1; controls ≥3.200:1.
+
+Writes stayed inside the question directory. Source checks only; visual review remains pending.
+tokens used
+52,849
+AGENTS.md loaded — Herophilus
+
+Updated all eight question pages with marble tokens and all five fixes. NOTES.md records contrast measurements, tag hues and fix locations.
+
+`check_question.py` passes:
+- Dark: text ≥4.549:1; controls ≥3.644:1.
+- Light: text ≥4.843:1; controls ≥3.200:1.
+
+Writes stayed inside the question directory. Source checks only; visual review remains pending.
