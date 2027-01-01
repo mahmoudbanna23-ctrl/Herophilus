@@ -1,4 +1,4 @@
-﻿/* Herophilus S4b kit: the approved Session result pilot, shared by every S4b screen.
+/* Herophilus S4b kit: the approved Session result pilot, shared by every S4b screen.
    Load order: system/tokens.css, screens/question/tokens-marble.css, then this file.
    Add class="warm" to <body> for the warm palette. Only colours change. */
 
@@ -31,36 +31,39 @@
    colours it does not override are restated from system/tokens.css, so that the
    marble values do not leak into the warm palette. */
 body.warm {
-  --bg: #1A1410;
-  --fill-surface: #261D16;
-  --tx-primary: #F4E8D2;
-  --tx-muted: #D5C3A5;
+  /* Light parchment: values from screens/subject/warm/tokens-warm.css light block
+     (owner 2026-01-01: the browse screens must read as light mode). */
+  --bg: #F2E5CB;
+  --fill-surface: #FAEFD9;
+  --tx-primary: #302114;
+  --tx-muted: #59432C;
   --tx-on-brand: #21170F;
   --gold: #D7AE50;
-  --blue: #83ACCA;
-  --tx-accent: #E1BC65;
-  --line-subtle: #705A37;
-  --line-control: #B49A75;
-  --line-focus: #83ACCA;
-  --primary: #4074AB;      /* marble's Egyptian blue */
-  --on-primary: #F6F7F8;
-  --fill-hover: #392A1D;
-  --fill-pressed: #433021;
-  --fill-disabled: #302A24;
-  --fill-track: #58472F;
-  --fill-progress: #E1BC65;
+  --blue: #355E79;
+  --tx-accent: #705017;
+  --line-subtle: #B49A70;
+  --line-control: #796243;
+  --line-focus: #355E79;
+  --primary: #355E79;
+  --on-primary: #FFFFFF;
+  --fill-hover: #EDDCB9;
+  --fill-pressed: #E5D0A7;
+  --fill-disabled: #E4D9C4;
+  --fill-track: #D9C8A6;
+  --fill-progress: #796020;
   --fill-gold-hover: #E4C071;
   --fill-gold-pressed: #CBA146;
-  --fill-selected: #3A2C1E;
-  --fill-endpoint: #3D3523;
-  --fill-house: #293A45;
-  --fill-grade: #462B3B;
-  --fill-self: #16403B;
-  --fill-lock: #E1BC65;
-  --state-correct: #6FB48E;
-  --state-wrong: #E0795F;
-  --fill-correct: #233134;
-  --fill-wrong: #2F2B2F;
+  --fill-selected: #EEDDB8;
+  --fill-endpoint: #EADBB5;
+  --fill-house: #D9E4E7;
+  --fill-grade: #E9CBD6;
+  --fill-self: #C2DDD0;
+  --fill-lock: #705017;
+  --state-correct: #39594C;
+  --state-wrong: #75463C;
+  --fill-correct: #ECF1EA;
+  --fill-wrong: #F7EBE5;
+  color-scheme: light;
 }
 
 /* ---------- Base ---------- */
