@@ -16,7 +16,8 @@
 2. "Review due 38" and "Return home" use `--line-control` for the 1 px outline; panel and dividers use `--line-subtle`.
 3. Vertical positions the spec leaves open: content band starts at y=228, columns 360 + 40 gap + 720.
 4. Primary button hover changes only the border; there is no primary hover token.
-5. Warm palette is dark only. No light theme was specified for this kit.
+5. Every screen has dark and light (owner 2027-01-01): `data-theme` on `<html>`, switched by `theme.js`, saved in
+   `wardround.theme`; `#light` in the address forces light. Check with `node check-light.js`.
 6. Fixed 1440 px frame; no iPad layout in this round.
 
 ## Checks and open items
