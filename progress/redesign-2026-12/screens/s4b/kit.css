@@ -27,7 +27,7 @@
   font-style: normal;
 }
 
-/* Token blocks: warm dark and parchment light, both from
+/* Token blocks: warm dark (light = cool marble white, below), both from
    screens/subject/warm/tokens-warm.css. The state colours that file does not
    override are restated (dark: system/tokens.css), so that the marble values do
    not leak into the warm palettes. Marble pages take both modes from
@@ -65,36 +65,38 @@ body.warm {
   --fill-wrong: #2F2B2F;
 }
 :root[data-theme="light"] body.warm {
-  --bg: #F2E5CB;
-  --fill-surface: #FAEFD9;
-  --tx-primary: #302114;
-  --tx-muted: #59432C;
-  --tx-on-brand: #21170F;
-  --gold: #D7AE50;
-  --blue: #355E79;
-  --tx-accent: #705017;
-  --line-subtle: #B49A70;
-  --line-control: #796243;
-  --line-focus: #355E79;
-  --primary: #355E79;
-  --on-primary: #FFFFFF;
-  --fill-hover: #EDDCB9;
-  --fill-pressed: #E5D0A7;
-  --fill-disabled: #E4D9C4;
-  --fill-track: #D9C8A6;
-  --fill-progress: #796020;
-  --fill-gold-hover: #E4C071;
-  --fill-gold-pressed: #CBA146;
-  --fill-selected: #EEDDB8;
-  --fill-endpoint: #EADBB5;
-  --fill-house: #D9E4E7;
-  --fill-grade: #E9CBD6;
-  --fill-self: #C2DDD0;
-  --fill-lock: #705017;
-  --state-correct: #39594C;
-  --state-wrong: #75463C;
-  --fill-correct: #ECF1EA;
-  --fill-wrong: #F7EBE5;
+  /* Cool marble white, same values as tokens-marble.css light (owner 2027-01-01:
+     one light palette everywhere, no parchment). */
+  --bg: #E9EDF0;
+  --fill-surface: #F3F5F6;
+  --tx-primary: #222C36;
+  --tx-muted: #46525E;
+  --tx-on-brand: #F6F7F8;
+  --gold: #745818;
+  --blue: #285B90;
+  --tx-accent: #745818;
+  --line-subtle: #ADB6C0;
+  --line-control: #677583;
+  --line-focus: #285B90;
+  --primary: #285B90;
+  --on-primary: #F6F7F8;
+  --fill-hover: #E0E6EB;
+  --fill-pressed: #D4DDE4;
+  --fill-disabled: #E0E6EB;
+  --fill-track: #677583;
+  --fill-progress: #745818;
+  --fill-gold-hover: #306399;
+  --fill-gold-pressed: #234F7D;
+  --fill-selected: #D7E4F1;
+  --fill-endpoint: #E9D9B8;
+  --fill-house: #D7E0BD;
+  --fill-grade: #EBCDD6;
+  --fill-self: #BFE1E4;
+  --fill-lock: #745818;
+  --state-correct: #226B47;
+  --state-wrong: #A03E31;
+  --fill-correct: #D8EBDD;
+  --fill-wrong: #F2DCD7;
 }
 
 :root { color-scheme: dark; }
