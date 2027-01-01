@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="medallion-art" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+  <!-- Flat medallion: double ring and two laurel branches, open at the top. Colour = currentColor. -->
+  <defs>
+    <path id="laurel-leaf" d="M0 0 C7 -5 7 -17 0 -25 C-7 -17 -7 -5 0 0 Z"/>
+    <g id="laurel-branch" fill="currentColor">
+      <!-- stem: radius 133, from just past the foot to the upper left -->
+      <path d="M131.5 281.7 A133 133 0 0 1 73.7 41.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <g transform="rotate(196 150 150) translate(150 17)"><use href="#laurel-leaf" transform="rotate(52) scale(.72)"/><use href="#laurel-leaf" transform="rotate(128) scale(.62)"/></g>
+      <g transform="rotate(210 150 150) translate(150 17)"><use href="#laurel-leaf" transform="rotate(52) scale(.82)"/><use href="#laurel-leaf" transform="rotate(128) scale(.7)"/></g>
+      <g transform="rotate(224 150 150) translate(150 17)"><use href="#laurel-leaf" transform="rotate(52) scale(.92)"/><use href="#laurel-leaf" transform="rotate(128) scale(.76)"/></g>
+      <g transform="rotate(238 150 150) translate(150 17)"><use href="#laurel-leaf" transform="rotate(52)"/><use href="#laurel-leaf" transform="rotate(128) scale(.8)"/></g>
+      <g transform="rotate(252 150 150) translate(150 17)"><use href="#laurel-leaf" transform="rotate(52)"/><use href="#laurel-leaf" transform="rotate(128) scale(.8)"/></g>
+      <g transform="rotate(266 150 150) translate(150 17)"><use href="#laurel-leaf" transform="rotate(52)"/><use href="#laurel-leaf" transform="rotate(128) scale(.8)"/></g>
+      <g transform="rotate(280 150 150) translate(150 17)"><use href="#laurel-leaf" transform="rotate(52) scale(.94)"/><use href="#laurel-leaf" transform="rotate(128) scale(.76)"/></g>
+      <g transform="rotate(294 150 150) translate(150 17)"><use href="#laurel-leaf" transform="rotate(52) scale(.86)"/><use href="#laurel-leaf" transform="rotate(128) scale(.7)"/></g>
+      <g transform="rotate(308 150 150) translate(150 17)"><use href="#laurel-leaf" transform="rotate(54) scale(.76)"/><use href="#laurel-leaf" transform="rotate(126) scale(.62)"/></g>
+      <g transform="rotate(320 150 150) translate(150 17)"><use href="#laurel-leaf" transform="rotate(90) scale(.7)"/></g>
+    </g>
+  </defs>
+  <g fill="none" stroke="currentColor">
+    <circle cx="150" cy="150" r="118" stroke-width="1.5"/>
+    <circle cx="150" cy="150" r="112" stroke-width="1"/>
+  </g>
+  <use href="#laurel-branch"/>
+  <use href="#laurel-branch" transform="translate(300 0) scale(-1 1)"/>
+</svg>

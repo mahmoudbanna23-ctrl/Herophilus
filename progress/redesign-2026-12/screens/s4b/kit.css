@@ -1,0 +1,279 @@
+﻿/* Herophilus S4b kit: the approved Session result pilot, shared by every S4b screen.
+   Load order: system/tokens.css, screens/question/tokens-marble.css, then this file.
+   Add class="warm" to <body> for the warm palette. Only colours change. */
+
+@font-face {
+  font-family: 'GFS Didot';
+  src: url("../../system/fonts/GFSDidot-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url("../../system/fonts/Literata.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url("../../system/fonts/Literata-Italic.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url("../../system/fonts/Inter.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+/* Token block: copied from screens/subject/warm/tokens-warm.css (dark). The state
+   colours it does not override are restated from system/tokens.css, so that the
+   marble values do not leak into the warm palette. */
+body.warm {
+  --bg: #1A1410;
+  --fill-surface: #261D16;
+  --tx-primary: #F4E8D2;
+  --tx-muted: #D5C3A5;
+  --tx-on-brand: #21170F;
+  --gold: #D7AE50;
+  --blue: #83ACCA;
+  --tx-accent: #E1BC65;
+  --line-subtle: #705A37;
+  --line-control: #B49A75;
+  --line-focus: #83ACCA;
+  --fill-hover: #392A1D;
+  --fill-pressed: #433021;
+  --fill-disabled: #302A24;
+  --fill-track: #58472F;
+  --fill-progress: #E1BC65;
+  --fill-gold-hover: #E4C071;
+  --fill-gold-pressed: #CBA146;
+  --fill-selected: #3A2C1E;
+  --fill-endpoint: #3D3523;
+  --fill-house: #293A45;
+  --fill-grade: #462B3B;
+  --fill-self: #16403B;
+  --fill-lock: #E1BC65;
+  --state-correct: #6FB48E;
+  --state-wrong: #E0795F;
+  --fill-correct: #233134;
+  --fill-wrong: #2F2B2F;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx-primary);
+  font-family: var(--font-ui);
+  color-scheme: dark;
+}
+h1, h2, p, ol { margin: 0; }
+a { color: inherit; text-decoration: none; }
+.page { width: 1440px; min-height: 900px; margin: 0 auto; }
+.content { width: 1120px; margin: 0 auto; }
+
+:focus-visible {
+  outline: var(--line-focus-width) solid var(--line-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 88px;
+}
+.wordmark {
+  width: 240px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: .1em;
+}
+.nav { display: flex; gap: var(--space-32); }
+.nav-link {
+  position: relative;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--tx-muted);
+}
+.nav-link:hover { color: var(--tx-primary); }
+.nav-link.is-active { color: var(--tx-primary); }
+.nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 32px);
+  height: 1px;
+  background: var(--tx-primary);
+}
+.topbar-action { margin-left: auto; }
+
+/* ---------- Gold rule with diamond (sits at y=87) ---------- */
+.gold-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 87px;
+  height: 1px;
+  background: var(--gold);
+}
+.gold-rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8.5px;   /* 12px across the diagonal once turned */
+  height: 8.5px;
+  background: var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ---------- Page title ---------- */
+.page-head {
+  margin-top: 40px;                       /* title top at y=128 */
+  height: 69px;                           /* hairline at y=196 */
+  border-bottom: 1px solid var(--line-subtle);
+}
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 48px;
+}
+
+/* ---------- Two-column content band ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 360px 720px;
+  column-gap: 40px;
+  align-items: start;
+  margin-top: 31px;
+  padding-bottom: var(--space-48);
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ---------- Medallion slot ---------- */
+.medallion {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 300px;
+  height: 300px;
+}
+.medallion-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--gold);
+}
+.medallion-value {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.caption {
+  margin: var(--space-16) 0;
+  font-family: var(--font-reading);
+  font-size: 17px;
+  line-height: 1.6;
+  text-align: center;
+}
+.caption-line { display: block; }
+.meta {
+  margin-top: var(--space-12);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--tx-muted);
+  text-align: center;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 var(--space-20);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--tx-primary);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button:hover { background: var(--fill-hover); }
+.button:active { background: var(--fill-pressed); }
+.button-primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--tx-on-brand);
+}
+.button-primary:hover { background: var(--blue); border-color: var(--tx-primary); }
+.button-primary:active { background: var(--blue); }
+.button + .button-stacked { margin-top: var(--space-12); }
+.button-hug { align-self: flex-start; }
+
+/* ---------- Panel ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-32);
+  border: 1px solid var(--line-subtle);
+  border-radius: 8px;
+  background: var(--fill-surface);
+}
+.panel-title {
+  font-family: var(--font-reading);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+/* ---------- Numbered list ---------- */
+.numbered {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-12) 0 var(--space-24);
+  counter-reset: item;
+}
+.numbered-item {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: baseline;
+  padding: var(--space-16) 0;
+  counter-increment: item;
+  border-bottom: 1px solid var(--line-subtle);
+}
+.numbered-item::before {
+  content: counter(item);
+  font-family: var(--font-reading);
+  font-size: 18px;
+  color: var(--tx-accent);
+}
+.numbered-item:last-child { border-bottom: 0; }
+.stem {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--font-reading);
+  font-size: 16px;
+  line-height: 26px;
+}

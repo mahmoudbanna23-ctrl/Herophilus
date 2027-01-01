@@ -1,0 +1,133 @@
+/* S4b exam group. Loads after kit.css and uses only its variables. */
+
+/* ---------- Lead line under the page title ---------- */
+.lead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--space-40);
+  align-items: start;
+  margin-top: var(--space-24);
+}
+.lead-text {
+  max-width: 78ch;
+  font-family: var(--font-reading);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--tx-muted);
+}
+.kicker { font-size: 13px; line-height: 20px; color: var(--tx-accent); }
+.content.band { padding-bottom: var(--space-48); }
+
+/* ---------- Hairline rows inside a panel ---------- */
+.rows { margin-top: var(--space-12); }
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--space-16) 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-subtle);
+  background: transparent;
+  color: var(--tx-primary);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  text-align: left;
+}
+.row:last-child { border-bottom: 0; }
+button.row { cursor: pointer; }
+button.row:hover { background: var(--fill-hover); }
+.row-note { color: var(--tx-muted); font-size: 13px; line-height: 20px; }
+.row-main { flex: 1; min-width: 0; }
+.row-big { font-family: var(--font-display); font-size: 28px; line-height: 36px; }
+
+/* Text toggles and quiet actions */
+.toggle, .quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tx-primary);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.toggle[aria-pressed="false"] { color: var(--tx-muted); }
+.toggle:hover, .quiet:hover { color: var(--tx-accent); }
+.quiet { font-size: 13px; color: var(--tx-muted); }
+.mark { width: 16px; color: var(--tx-accent); }
+.count { color: var(--tx-muted); font-size: 13px; }
+
+/* ---------- Mock setup ---------- */
+.setup {
+  display: grid;
+  grid-template-columns: 720px 360px;
+  column-gap: 40px;
+  align-items: start;
+  margin-top: var(--space-32);
+}
+.module-name { font-family: var(--font-reading); font-size: 19px; }
+
+/* ---------- Review and weakest chapters ---------- */
+.hero-number {
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 1;
+  text-align: center;
+}
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-24); }
+.group { margin-top: var(--space-24); padding-top: var(--space-24); border-top: 1px solid var(--line-subtle); }
+.group-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); }
+.row .stem { font-size: 16px; }
+.state { font-size: 13px; white-space: nowrap; color: var(--tx-muted); }
+.state.is-due { color: var(--tx-accent); font-weight: 600; }
+.sub { display: block; margin-top: var(--space-4); color: var(--tx-muted); font-size: 13px; line-height: 20px; }
+.guess { display: inline-block; margin-right: var(--space-8); color: var(--tx-accent); font-size: 13px; }
+.rows > .panel + .panel { margin-top: var(--space-24); }
+.action-end { align-self: end; }
+.row-name { font-family: var(--font-reading); font-size: 18px; line-height: 26px; }
+.row-counts { width: 280px; color: var(--tx-muted); font-size: 13px; }
+.grade { width: 96px; text-align: right; font-family: var(--font-display); font-size: 30px; line-height: 1.1; }
+.grade-word { display: block; font-family: var(--font-ui); font-size: 13px; line-height: 20px; color: var(--tx-muted); }
+
+/* ---------- Overlay: dimmed page behind one centred panel ---------- */
+.overlay-page { position: relative; }
+.backdrop { opacity: .18; pointer-events: none; }
+.layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 112px;
+  padding-bottom: var(--space-48);
+}
+.layer.is-centred { align-items: center; height: 900px; padding: 0; }
+.dialog { width: 560px; }
+.dialog .caption { text-align: left; margin: var(--space-24) 0 var(--space-32); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-12); }
+.sheet { width: 1120px; }
+.sheet-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-24); padding: var(--space-12) 0; border-bottom: 1px solid var(--line-subtle); }
+.sheet-label { width: 72px; color: var(--tx-muted); font-size: 13px; }
+.topics { columns: 3; column-gap: var(--space-32); margin-top: var(--space-16); }
+.topic { break-inside: avoid; border-bottom: 1px solid var(--line-subtle); }
+.topic-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+.topic .toggle { flex: 1; font-size: 14px; }
+.chapters { display: flex; flex-direction: column; padding-left: var(--space-24); }
+.more { min-width: 44px; justify-content: center; }
+
+/* ---------- Question behind the hand-in confirm ---------- */
+.reading-head { display: flex; justify-content: space-between; margin-top: 40px; padding-bottom: var(--space-16); border-bottom: 1px solid var(--line-subtle); }
+.question { display: grid; grid-template-columns: 720px 360px; column-gap: 40px; margin-top: var(--space-32); }
+.question-text { font-family: var(--font-reading); font-size: 17px; line-height: 1.6; }
+.figure { margin: var(--space-16) 0; }
+.figure img { display: block; width: 160px; height: auto; }
+.option-line { display: flex; gap: var(--space-16); padding: var(--space-12) 0; border-bottom: 1px solid var(--line-subtle); }
+.option-line.is-struck { text-decoration: line-through; color: var(--tx-muted); }
+.aside { display: flex; flex-direction: column; gap: var(--space-12); }
