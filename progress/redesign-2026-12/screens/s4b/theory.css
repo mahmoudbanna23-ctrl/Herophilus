@@ -57,11 +57,7 @@
 
 /* ---------- Lecture text (document and book) ---------- */
 .lecture { display: block; padding: var(--space-48); font: 17px/1.75 var(--font-reading); }
-.th-intro, .th-h, .th-body > p, .th-body > ul, .th-body > h3, .th-body > .src, .th-test {
-  max-width: 68ch;
-  margin-left: auto;
-  margin-right: auto;
-}
+/* One text column: every block shares the sheet's left edge and width. */
 .th-sec { padding-top: var(--space-48); }
 .th-h {
   display: flex;
@@ -90,8 +86,7 @@
   font: 14px/1.5 var(--font-ui);
   color: var(--tx-muted);
 }
-.tbox { margin: var(--space-20) auto; overflow-x: auto; }
-.tbox.narrow { max-width: 68ch; }
+.tbox { margin: var(--space-20) 0; max-width: 100%; overflow-x: auto; }
 .th-table { width: 100%; border-collapse: collapse; font: 15px/1.6 var(--font-reading); }
 .th-table th, .th-table td {
   padding: var(--space-12) var(--space-8);
@@ -104,14 +99,15 @@
 .wide .th-table { font-size: 13.5px; line-height: 1.55; overflow-wrap: break-word; }
 
 /* ---------- Book: one A4 sheet, dark stone, never white ---------- */
+.th-book { grid-template-columns: 240px 640px 240px; column-gap: 0; }
 .bk-column { display: flex; flex-direction: column; align-items: center; margin-top: -11px; }
 .bk-stage { display: flex; align-items: center; justify-content: center; gap: var(--space-24); }
 .bk-btn { width: 56px; height: 96px; padding: 0; }
 .bk-btn:disabled { cursor: default; background: var(--fill-disabled); color: var(--tx-muted); }
 .bk-sheet {
   flex: none;
-  width: 467px;
-  height: 660px;
+  width: 450px;
+  height: 636px;
   padding: 20px 28px 12px;
 }
 .bk-run {
@@ -155,14 +151,18 @@
 .bk-flow .grouped th:first-child { width: 27%; }
 .bk-flow .grouped th:nth-child(2) { width: 36%; }
 .grouped .c { display: block; }
+/* The book's narrow head reads as one phrase, not a stack of three. */
+.bk-flow .grouped th .c { display: inline; }
+.bk-flow .grouped th .c + .c::before { content: " · "; }
 .grouped td .c + .c { margin-top: var(--space-4); }
 .bk-flow .bk-cont { margin: var(--space-4) 0; text-align: right; font: italic 12px/1.5 var(--font-ui); color: var(--tx-muted); }
 .bk-flow .cont .bk-cont { margin-top: 0; text-align: left; }
 .bk-flow .brk { break-before: column; padding-top: 0; margin-top: 0; }
 .bk-foot { padding-top: var(--space-8); text-align: center; font: 13px/1.5 var(--font-ui); color: var(--tx-muted); }
-.bk-prog { width: 467px; height: 4px; margin-top: 10px; background: var(--fill-disabled); border-radius: var(--radius-sm); }
+.bk-prog { width: 450px; height: 4px; margin-top: 10px; background: var(--fill-disabled); border-radius: var(--radius-sm); }
 .bk-prog i { display: block; height: 100%; background: var(--gold); border-radius: var(--radius-sm); }
 
 /* Hooks carried over from the lecture text. */
 .lecture .th-sub { letter-spacing: .01em; }
 .th-test .lbl, .wbadge.high, .wbadge.know { color: var(--tx-muted); }
+.lecture .th-intro, .lecture .th-body, .lecture .tbox.narrow { min-width: 0; }

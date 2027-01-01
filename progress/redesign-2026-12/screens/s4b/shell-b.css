@@ -5,13 +5,13 @@ h3 { margin: 0; }
 button { font-family: var(--font-ui); }
 .quiet { color: var(--tx-muted); }
 .lede { max-width: 760px; margin-top: var(--space-20); font-size: 15px; line-height: 1.6; color: var(--tx-muted); }
-.head-row { display: flex; align-items: flex-end; justify-content: space-between; }
-.head-row .button { height: 40px; margin-bottom: var(--space-12); }
+.head-row { display: flex; align-items: flex-start; justify-content: space-between; }
+.head-row .button { height: 40px; margin-top: var(--space-4); }
 .body-band { margin-top: 31px; padding-bottom: var(--space-48); }
 .side-by-side { display: grid; column-gap: 40px; align-items: start; }
 .wide-first { grid-template-columns: 800px 280px; }
 .narrow-first { grid-template-columns: 360px 720px; }
-.setup-first { grid-template-columns: 760px 320px; }
+.setup-first { grid-template-columns: 760px 320px; align-items: stretch; }
 .section-title { font-family: var(--font-reading); font-weight: 400; font-size: 18px; line-height: 1.4; }
 .ruled { margin-top: var(--space-20); padding-top: var(--space-20); border-top: 1px solid var(--line-subtle); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
@@ -43,7 +43,7 @@ button { font-family: var(--font-ui); }
 
 /* ---------- Case ---------- */
 .case-stem { font-family: var(--font-reading); font-size: 20px; line-height: 1.7; }
-.marker { margin: var(--space-24) 0 var(--space-32); font-size: 13px; color: var(--tx-muted); }
+.marker { margin: 0 0 var(--space-32); font-size: 13px; color: var(--tx-muted); }
 .pen { width: 40px; height: 40px; border: 1px solid var(--line-subtle); border-radius: var(--radius-md); background: transparent; color: var(--tx-primary); cursor: pointer; }
 .pen-ink::before { content: ""; display: block; width: 18px; height: 6px; margin: 0 auto; background: var(--gold); }
 .pen-green::before { background: var(--state-correct); }
@@ -92,7 +92,6 @@ button { font-family: var(--font-ui); }
 .step:first-child { padding-top: 0; }
 .begin { display: flex; align-items: center; justify-content: space-between; gap: var(--space-24); padding-top: var(--space-24); font-size: 14px; line-height: 1.6; color: var(--tx-muted); }
 .begin .button { min-width: 180px; }
-.history { padding: var(--space-8) 0; }
 .history .section-title { margin-bottom: var(--space-12); }
 
 /* ---------- Overlays ---------- */

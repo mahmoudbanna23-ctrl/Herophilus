@@ -42,6 +42,8 @@ body.warm {
   --line-subtle: #705A37;
   --line-control: #B49A75;
   --line-focus: #83ACCA;
+  --primary: #4074AB;      /* marble's Egyptian blue */
+  --on-primary: #F6F7F8;
   --fill-hover: #392A1D;
   --fill-pressed: #433021;
   --fill-disabled: #302A24;
@@ -107,7 +109,7 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(100% + 32px);
+  top: calc(100% + 6px);
   height: 1px;
   background: var(--tx-primary);
 }
@@ -220,12 +222,12 @@ a { color: inherit; text-decoration: none; }
 .button:hover { background: var(--fill-hover); }
 .button:active { background: var(--fill-pressed); }
 .button-primary {
-  border-color: var(--blue);
-  background: var(--blue);
-  color: var(--tx-on-brand);
+  border-color: var(--primary, var(--blue));
+  background: var(--primary, var(--blue));
+  color: var(--on-primary, var(--tx-on-brand));
 }
-.button-primary:hover { background: var(--blue); border-color: var(--tx-primary); }
-.button-primary:active { background: var(--blue); }
+.button-primary:hover { background: var(--primary, var(--blue)); border-color: var(--tx-primary); }
+.button-primary:active { background: var(--primary, var(--blue)); }
 .button + .button-stacked { margin-top: var(--space-12); }
 .button-hug { align-self: flex-start; }
 
