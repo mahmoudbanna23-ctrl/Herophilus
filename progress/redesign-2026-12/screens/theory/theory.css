@@ -1,0 +1,128 @@
+/* Theory reader. Colours come only from system/tokens.css + question/tokens-marble.css. */
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx-primary);color-scheme:var(--scheme)}
+body{font:var(--type-ui-size)/var(--type-ui-leading) var(--font-ui);font-variant-numeric:tabular-nums lining-nums}
+.screen{width:1440px;max-width:100%;margin:auto;padding:0 64px 64px}
+header{position:relative;display:flex;gap:32px;align-items:center;min-height:88px;border-bottom:1px solid var(--tx-accent)}
+header::after{content:"";position:absolute;width:8px;height:8px;left:calc(50% - 4px);bottom:-4px;transform:rotate(45deg);background:var(--tx-accent)}
+.wordmark{font:22px/1.2 var(--font-display);letter-spacing:.04em}
+nav{display:flex;gap:8px}.due{margin-left:auto}
+button{white-space:nowrap;font:inherit;min-height:48px;min-width:44px;padding:8px 16px;border:1px solid var(--line-control);border-radius:var(--radius-md);background:var(--fill-surface);color:var(--tx-primary);cursor:pointer}
+button:hover{background:var(--fill-hover)}button:active{background:var(--fill-pressed)}
+button:focus-visible{outline:3px solid var(--line-focus);outline-offset:4px}
+button:disabled{cursor:default;background:var(--fill-disabled);color:var(--tx-muted)}
+nav button{background:var(--bg);border-color:var(--bg);color:var(--tx-muted)}
+nav [aria-current]{border-bottom-color:var(--line-control);color:var(--tx-primary)}
+.primary{background:var(--blue);color:var(--tx-on-brand);border-color:var(--line-focus)}
+.primary:hover{background:var(--fill-gold-hover)}.primary:active{background:var(--fill-gold-pressed)}
+.quiet{background:var(--bg);color:var(--tx-accent)}
+
+/* Home and lecture list */
+.index{max-width:960px;margin:40px auto 0}
+.eyebrow{font-size:14px;letter-spacing:.04em;color:var(--tx-accent);margin-bottom:8px}
+h1{font:var(--type-title-size)/var(--type-title-leading) var(--font-display);font-weight:400;margin:0 0 12px}
+.page-sub{font:18px/1.7 var(--font-reading);color:var(--tx-muted);max-width:540px;margin:0 0 32px}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.mod-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:32px;border-radius:var(--radius-lg);min-height:160px}
+.mod-name{font:var(--type-card-size)/var(--type-card-leading) var(--font-display)}
+.mod-meta{color:var(--tx-muted)}
+.index .back{margin-bottom:24px;display:block}
+.rows{display:grid;gap:8px}
+.th-ch{display:flex;align-items:center;gap:16px;text-align:left;min-height:64px;padding:12px 20px}
+.th-ch .n{flex:1;font:18px/1.4 var(--font-reading);white-space:normal}
+.th-ch .m{font-size:14px;color:var(--tx-muted)}
+.ch-dot{width:8px;height:8px;background:var(--tx-accent);border-radius:var(--radius-sm);transform:rotate(45deg);flex:none}
+
+/* Lecture as one document */
+.bk-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-subtle)}
+.bk-acts{display:flex;gap:12px}
+.doc{max-width:1040px;margin:16px auto 0}
+.lecture{padding-top:40px}
+/* one fixed column for every prose block, so smaller type does not indent itself */
+.doc{--col:580px}
+.lecture>*{max-width:var(--col);margin-left:auto;margin-right:auto}
+.lecture{font:18px/1.75 var(--font-reading)}
+.doc-meta{font:14px/1.5 var(--font-ui);color:var(--tx-muted)}
+.bk-title{padding-bottom:24px;border-bottom:1px solid var(--line-subtle)}
+.th-intro{margin-top:24px;margin-bottom:8px}
+.lecture:not(.bk-flow) .th-intro>*{max-width:30em}
+.lecture>.th-sec{max-width:none;padding-top:48px}
+.lecture .th-sec>*,.lecture .th-body>*{max-width:var(--col);margin-left:auto;margin-right:auto}
+.lecture .th-sec>.th-body{max-width:none}
+.th-h{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line-control);padding-bottom:8px;margin-bottom:16px}
+.th-num{font:22px/1.2 var(--font-display);color:var(--tx-accent);flex:none}
+h2{flex:1;font:26px/1.3 var(--font-display);font-weight:400;margin:0}
+.wbadge{font:14px/1.5 var(--font-ui);white-space:nowrap;padding:2px 8px;border-radius:var(--radius-sm);border:1px solid var(--line-control);flex:none}
+.wbadge.must{background:var(--fill-endpoint)}.wbadge.high{background:var(--fill-selected)}.wbadge.know{background:var(--fill-disabled)}
+h3{font:600 1em/1.5 var(--font-ui);color:var(--tx-accent);margin-top:28px;margin-bottom:8px}
+p{margin-top:12px;margin-bottom:12px}
+ul{padding-left:20px;margin-top:12px;margin-bottom:12px}li{margin:6px 0}li::marker{color:var(--tx-accent)}
+strong{font-weight:700}.lt{color:var(--tx-accent)}
+blockquote{border-left:2px solid var(--line-control);padding-left:16px;margin-top:16px;margin-bottom:16px}
+.src{font:14px/1.5 var(--font-ui);color:var(--tx-muted)}
+.th-test{display:flex;align-items:center;gap:16px;margin-top:20px;font:16px/1.5 var(--font-ui);color:var(--tx-muted)}
+.lecture .th-body>.tbox{max-width:100%;margin:20px auto}
+.lecture .th-body>.tbox.narrow{max-width:760px}
+.tbox{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:16px/1.6 var(--font-reading)}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line-subtle)}
+th{font:600 14px/1.5 var(--font-ui);color:var(--tx-muted);border-bottom-color:var(--line-control)}
+.wide table{font-size:15px}.wide th,.wide td{padding:12px 8px}
+
+/* iPad */
+.touch button{min-height:48px;min-width:48px}
+.portrait .screen{width:820px;padding:0 32px 48px}
+.portrait header{flex-wrap:wrap;gap:8px;padding:16px 0}.portrait nav{order:3;width:100%;justify-content:space-between}
+.portrait .doc{--col:610px}.portrait .lecture{font-size:19px}
+/* six columns do not fit 756px: each disease is a card, every column labelled and on screen */
+.portrait .wide table,.portrait .wide tbody,.portrait .wide tr,.portrait .wide td{display:block}
+.portrait .wide thead{display:none}
+.portrait .wide tr{border:1px solid var(--line-control);border-radius:var(--radius-md);padding:12px 16px;margin-top:12px}
+.portrait .wide table{font-size:16px}
+.portrait .wide td{position:relative;border:0;padding:4px 0 4px 144px}
+.portrait .wide td::before{content:attr(data-label);position:absolute;left:0;top:4px;font:600 14px/1.8 var(--font-ui);color:var(--tx-muted)}
+.portrait .wide td:first-child{padding:0 0 8px;margin-bottom:4px;border-bottom:1px solid var(--line-subtle);font-size:20px}
+.portrait .wide td:first-child::before{content:none}
+
+/* Book reader: one A4 page. Dark: a lighter stone than the room. Light: pale marble. */
+.book-page{--sheet:var(--fill-hover)}
+:root[data-theme="light"] .book-page{--sheet:var(--fill-surface)}
+.book-page .screen{height:900px;padding-bottom:0;overflow:hidden}
+.book-page header{min-height:72px}
+.reader .bk-top{padding:16px 0 0;border:0}
+.bk-stage{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:4px}
+.bk-btn{width:56px;height:96px;padding:0;display:grid;place-items:center}
+/* width is explicit: aspect-ratio alone let the contents stretch the sheet */
+.bk-sheet{height:720px;width:509px;flex:none;display:flex;flex-direction:column;padding:24px 32px 14px;background:var(--sheet);border:1px solid var(--line-control);border-radius:var(--radius-sm)}
+.bk-run{display:flex;justify-content:space-between;gap:16px;font:12px/1.5 var(--font-ui);color:var(--tx-muted);border-bottom:1px solid var(--line-subtle);padding-bottom:6px;margin-bottom:12px;white-space:nowrap;overflow:hidden}
+.bk-run .r{overflow:hidden;text-overflow:ellipsis}
+.bk-view{position:relative;flex:1;min-height:0;overflow:hidden}
+.bk-tap{position:absolute;top:0;bottom:0;width:18%;z-index:1}.bk-tap.l{left:0}.bk-tap.r{right:0}
+.bk-flow{column-gap:48px;column-fill:auto;font:15px/1.65 var(--font-reading)}
+.bk-flow h1{font-size:28px}.bk-flow h2{font-size:20px}.bk-flow .th-num{font-size:17px}
+.bk-flow .th-sec{padding-top:24px}
+.bk-flow .th-intro>*{max-width:30em}
+.bk-flow .th-h{break-inside:avoid;break-after:avoid;gap:10px}
+.bk-flow .th-h h2{min-width:0}.bk-flow .wbadge{font-size:12px;padding:1px 6px}
+.bk-flow h3{break-after:avoid;margin-top:16px}
+.bk-flow li,.bk-flow tr,.bk-flow .th-test{break-inside:avoid}
+.bk-flow p,.bk-flow ul{margin-top:8px;margin-bottom:8px}.bk-flow li{margin:3px 0}
+.bk-flow .src{font-size:12px}
+.bk-flow .th-body>.tbox{margin:12px 0;max-width:none;overflow:visible}
+.bk-flow table{font-size:13.5px;line-height:1.55}.bk-flow th{font-size:12px}.bk-flow th,.bk-flow td{padding:7px 6px}
+/* grouped columns: a page-sized comparison that stays a table */
+.bk-flow .grouped table{table-layout:fixed;font-size:13px;line-height:1.5}
+.bk-flow .grouped th:first-child{width:27%}.bk-flow .grouped th:nth-child(2){width:36%}
+.grouped .c{display:block}.grouped td .c+.c{margin-top:4px}
+.grouped th:first-child,.grouped td:first-child{padding-left:0}
+.bk-flow .bk-cont{margin:4px 0;text-align:right;font:italic 12px/1.5 var(--font-ui);color:var(--tx-muted)}
+.bk-flow .cont .bk-cont{margin-top:0;text-align:left}
+.bk-flow .brk{break-before:column;padding-top:0;margin-top:0}
+.bk-foot{text-align:center;font:13px/1.5 var(--font-ui);color:var(--tx-muted);padding-top:8px}
+.bk-prog{width:509px;height:4px;margin:10px auto 0;background:var(--fill-disabled);border-radius:var(--radius-sm)}
+.bk-prog i{display:block;height:100%;background:var(--gold);border-radius:var(--radius-sm)}
+.landscape .screen{width:1180px;height:820px;padding:0 40px}
+.landscape header{gap:16px;min-height:64px}
+.landscape .bk-sheet{height:660px;width:467px;padding:20px 28px 12px}
+.landscape .bk-flow{font-size:14.5px}
+.landscape .bk-prog{width:467px;margin-top:8px}

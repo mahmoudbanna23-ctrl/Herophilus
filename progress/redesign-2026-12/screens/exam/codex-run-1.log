@@ -1,0 +1,1883 @@
+Reading prompt from stdin...
+OpenAI Codex v0.153.2
+--------
+workdir: D:\claude os\Medical school\Herophilus
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2d175-9d7b-7300-9fa9-6d3723e343ec
+--------
+user
+# Run: S4 batch 2 — mock exam, results, review deck, weakest chapters (round 1)
+
+Owner approved the home, the system board, the warm subject page and the marble question page.
+This run designs the screens around a paper and around what went wrong. You cannot render; do
+source checks only.
+
+Write grant (explicit, narrow): ONLY inside `progress/redesign-2026-12/screens/exam/`. Read-only:
+`../question/`, `../subject/warm/`, `../../system/`, `../../icons-c-flat/`. Never open `app/` or
+`app/data/`; everything you need is copied into `ref/`. No git, network, deletes, or process kills.
+
+## Read first
+- `ref/quiz.js`: `vMock` (line 1262) and `mockAdjust` (1239) = mock setup and its topics/sources
+  sheet; `examConfirmFinish` (656) = hand-in dialog; `examFinish` (665) = score dialog;
+  `examReview` (705) = going back through the paper (it reuses the question page — NOT redesigned
+  here); `finishSet` (564) + `vResults` (595) = session result; `vReview` (1126) = review deck;
+  `weakChapters` (1032) + `vWeak` (1076) = weakest chapters. `WEAK_MIN` is 5.
+- `ref/sample-data.json`: REAL module names, pool sizes, bank names + counts, question stems and
+  chapter names (read from the app). Its `note` says which numbers are specimen. Every name, stem
+  and count that is real must come from this file through the build script — no hand-typed names.
+- Approved looks to match: `../question/render/r2-laptop-answered-view.png` +
+  `../question/tokens-marble.css` + `../question/question.css` (marble family);
+  `../subject/warm/render/r4-laptop-view.png` + `../subject/warm/tokens-warm.css` +
+  `../subject/warm/warm.css` (warm family); `../../system/tokens.css` + `../../system/NOTES.md`.
+  Reuse their header, buttons, tags, type scale and the `icon()` stroke icons in
+  `../question/build_question.py`.
+
+## Which palette where
+- Marble (load `../../system/tokens.css` then `../question/tokens-marble.css`): the answer family —
+  mock setup, topics sheet, hand-in dialog, score dialog, session result. CALM: no painting, no
+  strip, no lamps, nothing that moves.
+- Warm (load `../../system/tokens.css` then `../subject/warm/tokens-warm.css`): the browse lists —
+  review deck, weakest chapters. No painted strip on these two (that belongs to subject pages);
+  at most the thin gold hairline with the small middle diamond under the header, once.
+
+## Make
+`exam.css` (shared layout; palette comes only from the token files), `build_exam.py` (writes every
+page from `ref/sample-data.json`), `check_exam.py`, `NOTES.md`, `svg/` if an icon is needed, and:
+
+Marble
+- `mock-setup-laptop.html` (1440), `mock-setup-ipad-port.html` (820x1180): step 1 modules —
+  Pediatrics and ENT on, Ophthalmology off, Neuropsychiatry on with summary
+  "20 of 35 chapters · 1 of 2 sources ›" (20 and 1 specimen; 35 = its real
+  `chaptersWithQuestions`); other "on" subjects show "All chapters · all sources ›". Module chip
+  counts = real `mockable`. Step 2 length: the 10 / 20 / 40 cards with minutes from `examMins`,
+  pool line "4600 questions in the selected pool." (no thousands comma: the live code prints the raw number) (specimen — Neuropsychiatry is partly off, so
+  it is not a plain sum; say so in NOTES).
+- `mock-topics-laptop.html`: the `mockAdjust` sheet for Pediatrics over the dimmed setup page:
+  Sources bar with its banks and counts (one bank switched off), Topics bar All / None, the group
+  chips with counts, one group opened to show its chapter chips, Done button.
+- `mock-handin-laptop.html`: hand-in dialog ("Hand in the paper?", 3 still unanswered, Keep
+  working / Hand in) over the approved exam page, dimmed. Take the backdrop markup from
+  `../question/laptop-exam.html` read-only; do not edit it.
+- `mock-score-laptop.html`, `mock-score-ipad-port.html`: score dialog — 75 %, 15 right out of 20,
+  in 23 min 41 s, 2 left blank counted as wrong; Dashboard / Go through the paper. Face icon per
+  `examFinish` (75 = target).
+- `results-laptop.html`, `results-ipad-port.html`, `results-light.html` (laptop, light theme):
+  session result — 14 / 18, 4 waiting for review, 2 skipped, 23 minutes taken, Continue / Return
+  home, "Wrong answers (4)" list = the four `resultsWrong` stems, Review wrong answers.
+
+Warm
+- `review-laptop.html`, `review-ipad-port.html`, `review-light.html` (laptop, light theme): review
+  deck — the four stats (Due today 5, In the deck 9, Lucky guesses 2, Nearly retired 1), module
+  filter chips (Pediatrics 5, ENT 4), Start 5 due / Whole deck (9) / Reset deck, then per module:
+  group header with count and due, the topics button, "N due now" / "All N" chips, and one row per
+  `deck` question (stem cut at 96 characters + "…", chapter name, "due now" or "in 3d"; two rows
+  carry the lucky-guess target icon).
+- `weak-laptop.html`, `weak-ipad-port.html`: weakest chapters — eyebrow "Where it hurts", title,
+  the sub line, Drill button (specimen: 19 wrong across the 5 weakest), "Ranked" = five chapters
+  (specimen scores 38, 46, 55, 62, 71 %; answered and wrong counts specimen, totals real),
+  "Too early to tell" = the other two with "—".
+
+## Design asks
+- The score is the hero of the result and the score dialog: big, calm, readable at a glance; the
+  number must never rely on colour alone to say good or bad (word or icon with it).
+- Rows (wrong answers, deck rows, chapter rows) are easy targets: iPad >= 44 px tall, stems in
+  one or two lines with a clean cut, never a wall. Due vs not-due and score bands are told apart
+  by icon or word, never colour alone.
+- iPad portrait must not squeeze: stats grid and length cards restack; dialogs fit 820 wide.
+- Dialogs: one clear primary action (Egyptian blue), the other secondary; scrim over the page,
+  no glass blur.
+- Live code paints some colours inline (`var(--bad)`, `var(--ent)`, `var(--neuro)`, `accColor`,
+  module `hex`). Replace them with token-file colours; module hues from the system tokens.
+
+Keep every control and every piece of wording those functions draw. Add no features. If a control
+looks redundant, keep it and say so in NOTES.md. Where the live app plays confetti or a Clepsydra
+pose, draw NOTHING — list it in NOTES.md under "motion / figure, decided at build".
+
+## Never
+Emoji, people or figures drawn by you (never the Clepsydra), neon, purple, lens flare, glass blur,
+letter-like art, radii other than 2/6/12, colour literals outside the token files and `svg/`, any
+edit outside `screens/exam/`, anything that moves, decoration behind reading text, a chapter or
+module name not read from `ref/sample-data.json`.
+
+## Done when
+All 14 pages exist; `check_exam.py` passes: every var() defined by the loaded token files, no
+stray colours, text pairs >= 4.5:1 and controls >= 3:1 in dark and light for both families (table
+in NOTES.md), every control and wording of each source function present on its page (list them),
+every stem and name identical to `ref/sample-data.json`, no wrapped button labels (`white-space:
+nowrap` or measured width), iPad targets >= 44 px. NOTES.md lists decisions and measured numbers.
+
+codex
+I’ll read the copied source and approved styles, build the 14 pages inside `screens/exam/`, and run source-only checks. I won’t render pages.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath 'progress/redesign-2026-12/screens/exam'; Get-Content -LiteralPath 'progress/redesign-2026-12/screens/exam/ref/sample-data.json' -Raw" in D:\claude os\Medical school\Herophilus
+ succeeded in 59ms:
+
+
+    Directory: D:\claude os\Medical school\Herophilus\progress\redesign-2026-12\screens\exam
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----          1/1/2027   3:33 PM                ref                                                                  
+-a----          1/1/2027   3:34 PM           7063 BRIEF.md                                                             
+-a----          1/1/2027   3:34 PM           7385 codex-run-1.log                                                      
+{
+  "note": "Names, stems, banks and pool sizes are real (read from app/data). Scores, due dates and answer counts are specimen numbers for the mock-up.",
+  "modules": [
+    {
+      "id": "ent",
+      "name": "ENT",
+      "hex": "#b4472f",
+      "icon": "ear",
+      "mockable": 2240,
+      "chaptersWithQuestions": 30,
+      "banks": [
+        {
+          "id": "endpoint",
+          "name": "Endpoint",
+          "n": 615
+        },
+        {
+          "id": "house",
+          "name": "House",
+          "n": 779
+        },
+        {
+          "id": "gradegain",
+          "name": "Grade Gain",
+          "n": 1101
+        }
+      ]
+    },
+    {
+      "id": "ophtho",
+      "name": "Ophthalmology",
+      "hex": "#5c7a52",
+      "icon": "eye",
+      "mockable": 1853,
+      "chaptersWithQuestions": 37,
+      "banks": [
+        {
+          "id": "endpoint",
+          "name": "Endpoint",
+          "n": 580
+        },
+        {
+          "id": "house",
+          "name": "House",
+          "n": 560
+        },
+        {
+          "id": "gradegain",
+          "name": "Grade Gain",
+          "n": 1038
+        }
+      ]
+    },
+    {
+      "id": "neuropsych",
+      "name": "Neuropsychiatry",
+      "hex": "#6d4c7d",
+      "icon": "brain",
+      "mockable": 1047,
+      "chaptersWithQuestions": 35,
+      "banks": [
+        {
+          "id": "endpoint",
+          "name": "Endpoint",
+          "n": 600
+        },
+        {
+          "id": "gradegain",
+          "name": "Grade Gain",
+          "n": 493
+        }
+      ]
+    },
+    {
+      "id": "pediatrics",
+      "name": "Pediatrics",
+      "hex": "#2e5f8a",
+      "icon": "teddy",
+      "mockable": 1897,
+      "chaptersWithQuestions": 52,
+      "banks": [
+        {
+          "id": "endpoint",
+          "name": "Endpoint",
+          "n": 1304
+        },
+        {
+          "id": "house",
+          "name": "House",
+          "n": 393
+        },
+        {
+          "id": "selfassess",
+          "name": "Self assessment",
+          "n": 880
+        }
+      ]
+    }
+  ],
+  "banks": [
+    {
+      "id": "endpoint",
+      "name": "Endpoint"
+    },
+    {
+      "id": "house",
+      "name": "House"
+    },
+    {
+      "id": "gradegain",
+      "name": "Grade Gain"
+    },
+    {
+      "id": "selfassess",
+      "name": "Self assessment"
+    }
+  ],
+  "resultsWrong": [
+    {
+      "id": "pedhd-inf-8",
+      "stem": "Harry, aged 21 months, presents with a 3 day history of cough and fever and is very miserable and feeding poorly. Examination reveals conjunctivitis and the widespread rash shown. Which of the following is the organism that is most likely to be the causative agent in this clinical scenario?",
+      "chapter": "infection-rash",
+      "chapterName": "Maculopapular exanthems",
+      "module": "pediatrics"
+    },
+    {
+      "id": "pedhd-inf-9",
+      "stem": "Maryam, a 10-month-old infant, is brought to her general practitioner. She has had an intermittent fever for 1 day and has a runny nose. Her mother is concerned as her appetite is reduced, but she is still drinking. She is generally miserable when febrile. On examination she has a temperature of 37.9Â°C, a runny nose and a fine macular rash, mainly on her trunk. Which of the following is the organism that is most likely to be the causative agent in this clinical scenario?",
+      "chapter": "infection-rash",
+      "chapterName": "Maculopapular exanthems",
+      "module": "pediatrics"
+    },
+    {
+      "id": "pedhd-inf-10",
+      "stem": "Jennifer, aged 12 years, developed a severe sore throat and lethargy. Amoxicillin was prescribed. The next day she developed the florid maculopapular rash shown. Which of the following is the organism that is most likely to be the causative agent in this clinical scenario?",
+      "chapter": "infection-rash",
+      "chapterName": "Maculopapular exanthems",
+      "module": "pediatrics"
+    },
+    {
+      "id": "pedhd-inf-12",
+      "stem": "Katie is 6 years old. She missed a few days of school as she had a fever and was generally lethargic. Now she has a temperature of 38.3Â°C and has a marked erythematous rash on her cheeks. Which of the following is the organism that is most likely to be the causative agent in this clinical scenario?",
+      "chapter": "infection-rash",
+      "chapterName": "Maculopapular exanthems",
+      "module": "pediatrics"
+    }
+  ],
+  "deck": {
+    "pediatrics": [
+      {
+        "id": "pedhd-devp-4",
+        "stem": "Fortuna is an 8-month-old black African girl who was born at term. She is seen in the paediatric outpatient department. She can roll over. She does not crawl. She can say â€˜dadaâ€™, but says it to everyone not just her father. She reaches out and grasps objects with her left hand but not with her right, and puts objects in her mouth. She smiles, but is not able to wave bye-bye. Which aspect of her development is of most concern?",
+        "chapter": "dev-problems",
+        "chapterName": "Developmental delay and disability",
+        "module": "pediatrics"
+      },
+      {
+        "id": "pedhd-devp-5",
+        "stem": "Gloria is a 19-month-old girl who presents to you in primary care. Her health visitor is concerned because she is still only babbling and says no distinct words. She is able to walk, scribbles with crayons and feeds herself with a spoon. What is the most appropriate first action?",
+        "chapter": "dev-problems",
+        "chapterName": "Developmental delay and disability",
+        "module": "pediatrics"
+      },
+      {
+        "id": "pedhd-devp-6",
+        "stem": "Jenny is an 8-week-old girl who was born preterm at 35 weeks' gestation. She is seen by her general practitioner for her surveillance review. Her mother is concerned that she does not smile. Her gross motor development appears to be normal and she startles to loud noises. However, she will not follow a face or a colourful ball. The appearance of one of her eyes is shown in the opposite figure. The other eye has a similar appearance. She has no other medical problems. What is the likely underlying diagnosis?",
+        "chapter": "dev-problems",
+        "chapterName": "Developmental delay and disability",
+        "module": "pediatrics"
+      },
+      {
+        "id": "pedhd-acc-1",
+        "stem": "What is the most common cause of death in children aged 1 year to 14 years in the UK?",
+        "chapter": "accidents",
+        "chapterName": "Accidents and poisoning",
+        "module": "pediatrics"
+      },
+      {
+        "id": "pedhd-acc-4",
+        "stem": "A 14-year-old girl self-presents to her local emergency department with a history of deliberate self-poisoning following an argument with her boyfriend. She agrees to blood tests which reveal high paracetamol blood levels necessitating treatment. Which is the appropriate treatment for this teenager?",
+        "chapter": "accidents",
+        "chapterName": "Accidents and poisoning",
+        "module": "pediatrics"
+      }
+    ],
+    "ent": [
+      {
+        "id": "enthd-ear-1",
+        "stem": "Which of the following middle ear walls harbors the **tensor tympani** muscle?",
+        "chapter": "ent-earanat",
+        "chapterName": "Anatomy and function of the ear",
+        "module": "ent"
+      },
+      {
+        "id": "enthd-ear-2",
+        "stem": "Which of the following structures of the inner ear is responsible for **producing endolymph**?",
+        "chapter": "ent-earanat",
+        "chapterName": "Anatomy and function of the ear",
+        "module": "ent"
+      },
+      {
+        "id": "entep-ear-51",
+        "stem": "Which of the following statements is considered true regarding the **infantile larynx**?",
+        "chapter": "ent-pharanat",
+        "chapterName": "Anatomy of pharynx and larynx",
+        "module": "ent"
+      },
+      {
+        "id": "entep-throat-9",
+        "stem": "Which muscle is **NOT affected by paralysis of the recurrent laryngeal nerve**?",
+        "chapter": "ent-pharanat",
+        "chapterName": "Anatomy of pharynx and larynx",
+        "module": "ent"
+      }
+    ]
+  },
+  "weakChapters": [
+    {
+      "id": "normal-dev",
+      "name": "Normal Development",
+      "module": "Pediatrics",
+      "total": 55
+    },
+    {
+      "id": "dev-problems",
+      "name": "Developmental delay and disability",
+      "module": "Pediatrics",
+      "total": 35
+    },
+    {
+      "id": "emergencies",
+      "name": "Pediatric emergencies",
+      "module": "Pediatrics",
+      "total": 103
+    },
+    {
+      "id": "accidents",
+      "name": "Accidents and poisoning",
+      "module": "Pediatrics",
+      "total": 37
+    },
+    {
+      "id": "ent-earanat",
+      "name": "Anatomy and function of the ear",
+      "module": "ENT",
+      "total": 66
+    },
+    {
+      "id": "ent-noseanat",
+      "name": "Anatomy of the nose",
+      "module": "ENT",
+      "total": 84
+    },
+    {
+      "id": "ent-pharanat",
+      "name": "Anatomy of pharynx and larynx",
+      "module": "ENT",
+      "total": 63
+    }
+  ]
+}
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p='"'progress/redesign-2026-12/screens/exam/ref/quiz.js'; "'$s=Get-Content -LiteralPath $p; $s[550..740]; $s[1020..1335]' in D:\claude os\Medical school\Herophilus
+ succeeded in 29ms:
+  if(n>=Q.ids.length){finishSet();return}
+  moveQ(n);render();
+  /* a new question: back to the screen's own pose. clepOnView cannot do this â€”
+     the view key has not changed, so its dedupe returns early. */
+  clearTimeout(CLEP.settleT); clepPose(clepViewPose());
+}
+/* âš ï¸ THIS SCORES THE SITTING, NOT THE CHAPTER. It used to count Q.ids through
+   isAnswered/isCorrect, which read S.answers â€” lifetime state. So a student who
+   had worked the chapter last week and now skipped straight through it was told
+   they had answered forty questions at 92%, "in 1 min"; and a brand-new profile
+   skipping everything was congratulated with "0%, you answered 0, all correct."
+   Q.did is written only where an answer is actually submitted in this run
+   (reveal and revealCase), so what the card reports is what just happened. */
+function finishSet(){
+  if(Q.exam){examFinish(false);return}
+  saveResume(true);
+  const ids=Object.keys(Q.did||{});
+  const done=ids.length;
+  const right=ids.filter(id=>Q.did[id]).length;
+  const missed=done-right;
+  const mins=Math.round((Date.now()-Q.t0)/60000);
+  const pct=done?Math.round(right/done*100):0;
+
+  /* Nothing answered is not a score of zero â€” it is not a score at all, and
+     dressing it as one is how the end of a set started reading as a machine
+     talking to itself. */
+  if(!done){
+    clepPose('presenting'); clepSettle(5000);
+    showModal(`<h3>${ico('scroll',40)} End of the set</h3>
+     <p>You reached the end without answering anything, so there is nothing to score. Everything here is still waiting whenever you want it.</p>
+     <div class="modal-actions">
+       <button class="btn sec" onclick="closeModal();go({name:'home'})">Dashboard</button>
+       <button class="btn go" onclick="closeModal();Q.i=0;render()">Back to the first question</button>
+     </div>`);
+    return;
+  }
+
+  if(pct>=80&&done>=3)confetti();
+  /* the end of a set is the one moment she gets to jump */
+  clepPose(pct>=80&&done>=3?'jumping':'presenting'); clepSettle(5000);
+  const skipped=Q.ids.length-done;
+  const wrong=ids.filter(id=>!Q.did[id]);
+  go({name:'results',result:{done:done,right:right,missed:missed,skipped:skipped,mins:mins,wrong:wrong}});
+}
+function vResults(p){
+  const r=view.result;
+  if(!r){go({name:'home'});return}
+  const quiet=r.missed
+    ?`${r.missed} answer${r.missed===1?' is':'s'} waiting for review.${r.skipped?` ${r.skipped} skipped, still unanswered.`:''}`
+    :`No wrong answers in this session.${r.skipped?` ${r.skipped} skipped, still unanswered.`:''}`;
+  let h=`<section class="session-results"><h1>Session result</h1><div class="result-grid"><section class="result-account"><div class="score">${r.right} / ${r.done}</div>
+    <p class="quiet">${quiet}</p><div class="result-actions"><button class="btn go" onclick="go({name:'quiz'})">Continue</button>
+    <button class="btn sec" onclick="go({name:'home'})">Return home</button></div>${r.mins?`<p class="quiet result-mins">${r.mins} minute${r.mins===1?'':'s'} taken</p>`:''}</section>`;
+  if(r.wrong.length)h+=`<section class="wrong-queue"><h2>Wrong answers${r.missed?` (${r.missed})`:''}</h2>`;
+  if(r.wrong.length){
+    h+=`<div class="wrong-list">${r.wrong.map(id=>{const q=qById(id);return `<div class="wrong-row">${q?mdInline(q.stem):'Question'}</div>`}).join('')}</div>
+      <button class="btn go" onclick="startQuiz(${JSON.stringify(r.wrong).replace(/"/g,'&quot;')},'Session review â€” wrong answers')">Review wrong answers</button>`;
+  }
+  if(r.wrong.length)h+=`</section>`;
+  p.innerHTML=h+`</div></section>`;
+}
+/* ---- Exam conditions ----------------------------------------------------
+   The mock page has always promised three things: random order, a running
+   clock, and no peeking at explanations until you finish. Only the first was
+   ever true. These functions are the other two.
+
+   Nothing here is a second quiz engine. Exam mode is one extra field on Q, and
+   the reason that is enough is that the whole verdict / confidence /
+   explanation / theory block in vQuiz lives inside `if(Q.shown)`. A paper
+   never sets Q.shown, so none of it is built, and there is nothing to peek at
+   even with the developer tools open.
+
+   The end time is a timestamp, not a countdown, so a tab that gets throttled
+   or suspended loses repaints but never loses time â€” the clock is right again
+   the instant it is looked at.                                             */
+let EXAM_T=null;
+function examLeft(){ return Q.exam?Math.max(0,Q.exam.end-Date.now()):0 }
+function examClockText(){
+  const s=Math.round(examLeft()/1000);
+  const digits=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  const cls=examClockClass();
+  /* Naming the state keeps the warning readable without its colour. */
+  const word=s<=0?' Time expired':cls?' Low time':'';
+  return digits+word;
+}
+function examClockClass(){ const s=examLeft()/1000; return s<=30?'out':s<=120?'low':'' }
+/* Repaint one node. render() once a second would rebuild the stem the student
+   is in the middle of reading, and take their highlighter selection with it. */
+function paintExamClock(){
+  const el=$('examClock'); if(!el)return;
+  el.textContent=examClockText();
+  el.className='exam-clock '+examClockClass();
+}
+/* Its own interval, not sessStartTick â€” that one returns early unless a study
+   session is running, and a mock exam is not a study session. */
+function examStartTick(){
+  examStopTick();
+  EXAM_T=setInterval(()=>{
+    /* Leaving the quiz view during a paper is walking out of the hall. */
+    if(!Q.exam||Q.exam.done||view.name!=='quiz'){examStopTick();return}
+    paintExamClock();
+    if(examLeft()<=0)examFinish(true);
+  },1000);
+}
+function examStopTick(){ clearInterval(EXAM_T); EXAM_T=null }
+function examConfirmFinish(){
+  const left=Q.exam?Q.ids.filter(id=>!(id in Q.exam.picked)).length:0;
+  showModal(`<h3>Hand in the paper?</h3>
+   <p>${left?`<strong>${left}</strong> question${left===1?' is':'s are'} still unanswered. Unanswered counts as wrong, the same as it would on the day.`:'Every question is answered.'}</p>
+   <div class="modal-actions">
+     <button class="btn sec" onclick="closeModal()">Keep working</button>
+     <button class="btn go" onclick="closeModal();examFinish(false)">Hand in</button>
+   </div>`);
+}
+function examFinish(byClock){
+  if(!Q.exam||Q.exam.done)return;
+  Q.exam.done=true;
+  examStopTick();
+  const picked=Q.exam.picked, ids=Q.ids;
+  const answered=ids.filter(id=>id in picked);
+  /* Scheduled once each, here, rather than on every tap: a paper is one
+     sitting, and a question whose answer was changed three times is still one
+     attempt. Unanswered questions are deliberately left out â€” they score as     from its own picks, not a later practice answer or a cloud merge. */
+  const correct=id=>isRight(qById(id),picked[id]);
+  answered.forEach(id=>scheduleSRS(id,correct(id)));
+  markDayActive(); saveResume();
+  const right=answered.filter(correct).length;
+  const pct=Math.round(right/ids.length*100);
+  const secs=Math.max(0,Math.round((Math.min(Date.now(),Q.exam.end)-Q.t0)/1000));
+  const mins=Math.floor(secs/60), rem=secs%60;
+  const taken=mins?`${mins} min ${rem} s`:`${rem} s`;
+  const blank=ids.length-answered.length;
+
+     <button class="btn sec" onclick="closeModal();go({name:'home'})">Dashboard</button>
+     <button class="btn go" onclick="examReview()">Go through the paper</button>
+   </div>`);
+}
+/* Marking every question as revealed hands the paper back to the ordinary quiz
+   view, which already knows how to show a verdict, an explanation, the theory
+   link and the confidence rating. A question left blank opens with no
+   selection, which reads as "not quite â€” the answer is C". That is what it was. */
+function examReview(){
+  Q.exam=null;
+  Q.ids.forEach(id=>{ Q.attempts[id]={sel:(id in picked)?picked[id]:null,shown:true,txt:'',peek:false} });
+  Q.i=0; Object.assign(Q,Q.attempts[Q.ids[0]]);
+  Q.title='Mock exam â€” the paper';
+  render();
+}
+/* The session listener above returns early when no session is running, so a
+   paper needs its own. Same reason: a backgrounded tab stops repainting, and
+   the clock would otherwise show the minute the student looked away. */
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden||!Q.exam||Q.exam.done||view.name!=='quiz')return;
+  const g=$('gate'); if(g&&!g.classList.contains('hide'))return;
+  examStartTick(); paintExamClock();
+});
+
+/* ============ A NOTE ON A QUESTION, AND A WAY TO SAY IT IS WRONG ============ */
+
+/* The note saves as it is typed and never re-renders, because a render would
+   take the cursor out of the box mid-sentence.
+
+   Emptying the box stores a blank note rather than deleting the key. Deleting
+   it looks tidier and loses the student's work: mergeStates treats an absent
+   key as "this device has nothing to say" and takes the other side's copy, so
+   a note cleared on the laptop came back from the phone's older copy on the
+   next sync, box open, reading "Saved 4 min ago". A blank note carries a
+   timestamp, so it wins the merge the way any other edit does. Everything
+   downstream reads a note with no text as no note. */
+let NOTE_T=null, NOTE_DIRTY=false;
+/* Only the write to disk is debounced; the state is updated on the keystroke.
+   Debouncing the state too meant a render inside the window â€” a confidence
+   button, Next, anything â€” rebuilt the textarea from state that had not caught
+   up yet and blanked the box under the student's hands. */
+function flushNote(){
+  h+=`<span class="hint">${armed?(armed==='er'?'Select text to erase':'Select text to highlight'):'Pick a colour to start'}</span>`;
+  return h+'</div>';
+}
+
+/* ============ WEAKEST CHAPTERS ============ */
+
+/* A chapter needs this many answered before it is ranked. Below it the number
+   is noise: one wrong out of two reads as 50% and would sit above a chapter
+   the student has genuinely failed forty questions in. */
+const WEAK_MIN=5;
+
+function weakChapters(){
+  /* One pass over QUESTIONS, bucketed by chapter â€” not qsIn() per chapter,
+     which is a full scan of the array each time. At 153 chapters that was 153
+     passes over four thousand questions, and renderNav calls this on every
+     render: every answer, every Next, every flag, every confidence tap. It
+     measured 7.7 ms a call on this desktop and a phone is several times that,
+     which is a stutter on the hottest path in the app rather than a fault
+     anybody would report. The bucketing runs once at 4,049 iterations. */
+  const by={};
+  for(let i=0;i<QUESTIONS.length;i++){
+    const q=QUESTIONS[i];
+    if(!bankOn(q))continue;
+    (by[q.chapter]||(by[q.chapter]=[])).push(q);
+  }
+  const out=[];
+  openModules().forEach(m=>{
+    m.groups.forEach(g=>{
+      g.chapters.forEach(([cid,cname])=>{
+        /* Topic buckets preserve module totals; exam rows deliberately read
+           their separate ordered membership and never enter those totals. */
+        const cq=((typeof EXAMS_NEURO!=='undefined'&&EXAMS_NEURO[cid])||(typeof EXAMS_PEDS!=='undefined'&&EXAMS_PEDS[cid]))?qsIn(cid):by[cid];
+        if(!cq||!cq.length)return;
+        /* One walk of the chapter, not three filters and then accuracy() over
+           the same array again. The accuracy is the same number accuracy(cq)
+           returns â€” answered questions only â€” computed from the counts this
+           walk already has. */
+        let done=0; const wrong=[];
+        for(let j=0;j<cq.length;j++){
+          const a=S.answers[cq[j].id];
+          if(a===undefined)continue;
+          done++; if(!a.ok)wrong.push(cq[j].id);
+        }
+        if(!done)return;
+        out.push({cid:cid,name:cname,mod:m,total:cq.length,done:done,
+                  wrong:wrong,acc:Math.round((done-wrong.length)/done*100)});
+      });
+    });
+  });
+  /* Worst first; on a tie the one with more answered questions, because that
+     verdict rests on more evidence. */
+  out.sort((a,b)=>a.acc-b.acc||b.done-a.done);
+  return out;
+}
+
+function vWeak(p){
+  const all=weakChapters();
+  const ranked=all.filter(c=>c.done>=WEAK_MIN);
+  const early=all.filter(c=>c.done<WEAK_MIN);
+  let h=`<div class="eyebrow" style="background:var(--bad)">Where it hurts</div><h1>${ico('target',26)} Weakest chapters</h1>
+  <p class="page-sub">Every chapter you have started, worst score first. A chapter is only ranked once you have answered ${WEAK_MIN} of its questions &mdash; below that the percentage says more about luck than about you.</p>`;
+
+  if(!all.length){
+    h+=`<div class="empty"><div class="big">${ico('target',46)}</div><h3>Nothing to rank yet</h3>
+     <p>Answer a few questions and this page will tell you where to spend your time.</p></div>`;
+    p.innerHTML=h;return;
+  }
+
+  const worst=ranked.slice(0,5);
+  const drill=[...new Set(worst.reduce((a,c)=>a.concat(c.wrong),[]))];
+  if(drill.length){
+    h+=`<div class="filterbar">
+      <button class="btn go" onclick="startQuiz(${JSON.stringify(drill).replace(/"/g,'&quot;')},'Weakest chapters â€” what you got wrong')">${ico('play')} Drill the ${drill.length} you got wrong in your ${worst.length===1?'weakest chapter':`${worst.length} weakest chapters`}</button>
+    </div>`;
+  }
+
+  if(ranked.length){
+    h+=`<div class="grouphdr">Ranked</div>`;
+    ranked.forEach(c=>{
+      h+=`<button class="ch-row" onclick="startChapter('${c.cid}')">
+        <span class="ch-dot" style="background:${accColor(c.acc)}"></span>
+        <span class="ch-name">${c.name}<span class="wk-mod">${c.mod.name}</span></span>
+        <span class="ch-count">${c.done} of ${c.total} answered${c.wrong.length?` &middot; ${c.wrong.length} wrong`:''}</span>
+        <span class="ch-acc" style="color:${accColor(c.acc)}">${c.acc}%</span>
+      </button>`;
+    });
+  }else{
+    h+=`<p class="page-sub">No chapter has ${WEAK_MIN} answered questions yet, so nothing is ranked. The chapters you have started are below.</p>`;
+  }
+
+  if(early.length){
+    h+=`<div class="grouphdr">Too early to tell</div>`;
+    early.forEach(c=>{
+      h+=`<button class="ch-row" onclick="startChapter('${c.cid}')">
+        <span class="ch-dot" style="background:var(--line-2)"></span>
+        <span class="ch-name">${c.name}<span class="wk-mod">${c.mod.name}</span></span>
+        <span class="ch-count">${c.done} of ${c.total} answered</span>
+        <span class="ch-acc" style="color:var(--ink-4)">&mdash;</span>
+      </button>`;
+    });
+  }
+  p.innerHTML=h;
+}
+
+/* ============ REVIEW DECK â€” CHANGE 3: by module ============ */
+function vReview(p){
+  let deck=deckAll(),due=dueNow();
+  const allDeck=deck;
+  let h=`<div class="eyebrow" style="background:var(--ent)">Spaced repetition</div><h1>${ico('hourglass',26)} Review deck</h1>
+  <p class="page-sub">Anything you got wrong, or got right but marked as a guess or as unsure, lands here. A guess comes back tomorrow, an unsure one in three days, then 7, 21, 60. Right answer moves it out a step; wrong resets it.</p>`;
+  if(!deck.length){
+    h+=`<div class="empty"><div class="big">${ico('hourglass',46)}</div><h3>Deck is empty</h3>
+     <p>Nothing wrong, nothing guessed, nothing unsure.</p></div>`;
+    p.innerHTML=h;return;
+  }
+  h+=`<div class="grid g4" style="margin-bottom:24px">
+    <div class="stat"><span class="emo">${ico('hourglass',20)}</span><div class="n" style="color:${due.length?'var(--ent)':'var(--ok)'}">${due.length}</div><div class="l">Due today</div></div>
+    <div class="stat"><span class="emo">${ico('amphora',20)}</span><div class="n">${deck.length}</div><div class="l">In the deck</div></div>
+    <div class="stat"><span class="emo">${ico('target',20)}</span><div class="n">${deck.filter(q=>{const a=answerAny(q);return a&&a.ok&&a.conf===0}).length}</div><div class="l">Lucky guesses</div></div>
+    <div class="stat"><span class="emo">${ico('laurel',20)}</span><div class="n">${deck.filter(q=>(S.srs[q.id]||{}).lvl>=3).length}</div><div class="l">Nearly retired</div></div>
+  </div>`;
+  const mods=activeModules().filter(m=>allDeck.some(q=>q.module===m.id));
+  h+=`<div class="filterbar">${mods.map(m=>`<button class="chip ${revModOff[m.id]?'':'on'}" style="--c:${m.hex}" aria-pressed="${!revModOff[m.id]}" onclick="revModOff['${m.id}']=!revModOff['${m.id}'];render()">${ico(m.icon,15)} <span class="chiplabel">${m.name}</span> <span style="opacity:.7">${allDeck.filter(q=>q.module===m.id).length}</span></button>`).join('')}</div>`;
+  const pick=allDeck.filter(q=>!revModOff[q.module]&&!revChOff[q.chapter]),ds=new Set(due),pdue=pick.filter(q=>ds.has(q));
+  deck=pick;due=pdue;
+  if(!deck.length){
+    h+=`<div class="filterbar"><span style="color:var(--ink-3)">Nothing picked</span><button class="btn sec" onclick="resetDeck()">Reset deck</button></div>`;
+  }else if(due.length){
+    h+=`<div class="filterbar"><button class="btn go" onclick="startQuiz(${JSON.stringify(due.map(q=>q.id)).replace(/"/g,'&quot;')},'Review â€” due today')">${ico('play')} Start ${due.length} due</button>
+    <button class="btn sec" onclick="startQuiz(${JSON.stringify(deck.map(q=>q.id)).replace(/"/g,'&quot;')},'Review â€” all')">Whole deck (${deck.length})</button>
+    <button class="btn sec" onclick="resetDeck()">Reset deck</button></div>`;
+  }else{
+    h+=`<div class="filterbar"><button class="btn sec" onclick="startQuiz(${JSON.stringify(deck.map(q=>q.id)).replace(/"/g,'&quot;')},'Review â€” all')">Nothing due â€” practise anyway (${deck.length})</button>
+    <button class="btn sec" onclick="resetDeck()">Reset deck</button></div>`;
+  }
+
+  const dueSet=new Set(due);
+  activeModules().forEach(m=>{
+    const ma=allDeck.filter(q=>q.module===m.id),md_=deck.filter(q=>q.module===m.id);
+    if(!ma.length||revModOff[m.id])return;
+    const mdue=md_.filter(q=>dueSet.has(q));
+    const gs=m.groups.filter(g=>g.chapters.some(c=>ma.some(q=>q.chapter===c[0]))),on=gs.filter(g=>g.chapters.some(c=>ma.some(q=>q.chapter===c[0]&&!revChOff[c[0]]))).length;
+    h+=`<div class="grouphdr">${ico(m.icon,15)} ${m.name} â€” ${md_.length}${mdue.length?` Â· ${mdue.length} due`:''}</div>`;
+    h+=`<button class="mockadjust" onclick="mockAdjust('${m.id}','rev')">${on===gs.length?'All topics â€º':`${on} of ${gs.length} topics â€º`}</button>`;
+    if(!md_.length)return;
+    h+=`<div class="filterbar">
+      ${mdue.length?`<button class="chip on" style="--c:${m.hex}" onclick="startQuiz(${JSON.stringify(mdue.map(q=>q.id)).replace(/"/g,'&quot;')},'${m.name} â€” due')">${ico('play')} ${mdue.length} due now</button>`:''}
+      <button class="chip" onclick="startQuiz(${JSON.stringify(md_.map(q=>q.id)).replace(/"/g,'&quot;')},'${m.name} â€” review')">All ${md_.length}</button>
+    </div>`;
+    md_.forEach(q=>{
+      const s=S.srs[q.id]||{lvl:0,due:todayISO()};
+      const isDue=s.due<=todayISO();
+      const ga=answerAny(q);   /* a deck question may be answered only in an exam row */
+      const guess=!!(ga&&ga.ok&&ga.conf===0);
+      h+=`<button class="ch-row" onclick="startQuiz(['${q.id}'],'Single question')">
+        <span class="ch-dot" style="background:${isDue?'var(--ent)':'var(--line-2)'}"></span>
+        <span class="ch-name" style="font-size:13.2px;font-weight:600">${guess?ico('target',13)+' ':''}${esc(q.stem.slice(0,96))}â€¦</span>
+        <span class="ch-count">${esc(chapterName(q.chapter))}</span>
+        <span class="ch-acc" style="color:${isDue?'var(--ent)':'var(--ink-4)'};min-width:62px">${isDue?'due now':'in '+daysUntil(s.due)+'d'}</span>
+      </button>`;
+    });
+  });
+  p.innerHTML=h;
+}
+function resetDeck(){
+  const n=deckAll().length;
+  showModal(`<h3>Empty the review deck?</h3>
+   <p>All ${n} question${n===1?'':'s'} leave the deck. Your answers, scores and progress are kept. A question comes back only if you get it wrong again, or mark it as a guess or as unsure. This cannot be undone.</p>
+   <div class="modal-actions">
+     <button class="btn sec" onclick="closeModal()">Cancel</button>
+     <button class="btn" style="background:var(--bad);border-color:var(--bad)" onclick="doResetDeck()">Empty it</button>
+   </div>`);
+}
+function doResetDeck(){
+  /* ponytail: srs is cleared on this device only; another device's old timings can
+     return through sync. Harmless â€” inDeck ignores a question older than the stamp. */
+  S.deckResetAt=Date.now();S.srs={};
+  save();closeModal();render();toast('Review deck emptied');
+}
+function daysUntil(iso){return Math.max(Math.ceil((new Date(iso)-new Date(todayISO()))/86400000),0)}
+
+function vFlagged(p){
+  const f=QUESTIONS.filter(q=>S.flags[q.id]);
+  let h=`<div class="eyebrow" style="background:var(--gold);color:var(--on-accent)">Marked by you</div><h1>${ico('laurel',26)} Flagged</h1>
+  <p class="page-sub">Anything you wanted to come back to, right or wrong.</p>`;
+  if(!f.length){
+    h+=`<div class="empty"><div class="big">${ico('laurel',46)}</div><h3>No flags yet</h3><p>Hit the flag button on any question â€” or press <b>F</b> â€” to park it here.</p></div>`;
+  }else{
+    activeModules().forEach(m=>{
+      const fm=f.filter(q=>q.module===m.id);
+      if(!fm.length)return;
+      h+=`<div class="grouphdr">${ico(m.icon,15)} ${m.name} â€” ${fm.length}</div>
+      <div class="filterbar"><button class="chip on" style="--c:${m.hex}" onclick="startQuiz(${JSON.stringify(fm.map(q=>q.id)).replace(/"/g,'&quot;')},'${m.name} â€” flagged')">${ico('play')} Practise ${fm.length}</button></div>`;
+      fm.forEach(q=>{
+        h+=`<button class="ch-row" onclick="startQuiz(['${q.id}'],'Flagged')">
+          <span class="ch-dot" style="background:var(--gold)"></span>
+          <span class="ch-name" style="font-size:13.2px;font-weight:600">${esc(q.stem.slice(0,100))}â€¦</span>
+          <span class="ch-count">${esc(chapterName(q.chapter))}</span></button>`;
+      });
+    });
+  }
+  p.innerHTML=h;
+}
+
+/* ============ MOCK â€” CHANGE 3: by module ============ */
+let mockMods={},mockChOff={},pracChOff={},revModOff={},revChOff={},mockBankOff={},mockOpen={};
+/* Free-text cases stay out of a paper. They reveal themselves through vCase's
+   own path, which exam mode does not intercept, so one in the pool would be a
+   hole in the no-peeking promise. Both the pool and the counts beside the
+   module chips have to use this, or the chip promises questions the paper
+   will not contain. The mock has its own source picker, separate from the
+   module-page filter. */
+function mockable(q){ return q.type!=='case' }
+function mockPool(){return QUESTIONS.filter(q=>mockMods[q.module]&&mockable(q)&&!mockChOff[q.chapter]&&banksOf(q).some(b=>!mockBankOff[q.module+'|'+b]))}
+function mockGroup(id,i,on,mode){
+  const m=MODULES.find(x=>x.id===id),mq=mode==='prac'?qsInModule(id):mode==='rev'?deckAll().filter(q=>q.module===id):QUESTIONS.filter(q=>q.module===id&&mockable(q)),off=mode==='prac'?pracChOff:mode==='rev'?revChOff:mockChOff;
+  m.groups[i].chapters.filter(c=>mq.some(q=>q.chapter===c[0])).forEach(c=>{if(on)delete off[c[0]];else off[c[0]]=true});
+}
+function mockAdjust(id,mode){
+  const m=MODULES.find(x=>x.id===id),mq=mode==='prac'?qsInModule(id):mode==='rev'?deckAll().filter(q=>q.module===id):QUESTIONS.filter(q=>q.module===id&&mockable(q)),off=mode==='prac'?pracChOff:mode==='rev'?revChOff:mockChOff,offName=mode==='prac'?'pracChOff':mode==='rev'?'revChOff':'mockChOff',openPre=mode==='prac'?'prac|':mode==='rev'?'rev|':'',modeArg=mode?`,'${mode}'`:'';
+  if(!m)return;
+  const banks=mode==='prac'?[]:BANKS.filter(b=>mq.some(q=>banksOf(q).indexOf(b.id)>=0));
+  let h=`<div class="mock-modal"><div class="mockhead"><h3>${ico(m.icon,19)} ${m.name}</h3><button class="btn go" onclick="closeModal();render()">Done</button></div>`;
+  if(!mode&&(banks.length>1||banks.some(b=>mockBankOff[id+'|'+b.id])))h+=`<div class="bankbar"><span class="bank-lbl">Sources</span>${banks.map(b=>{
+    const on=!mockBankOff[id+'|'+b.id],n=mq.filter(q=>banksOf(q).indexOf(b.id)>=0).length;
+    return `<button class="bankchip ${on?'on':''}" style="--bk:${b.hex}" onclick="if(mockBankOff['${id}|${b.id}'])delete mockBankOff['${id}|${b.id}'];else mockBankOff['${id}|${b.id}']=true;mockAdjust('${id}');render()" aria-pressed="${on}"><span class="banklabel">${b.name}</span><span class="bankn">${n}</span></button>`;
+  }).join('')}</div>`;
+  h+=`<div class="mocktopics"><div class="mocktopicbar"><span class="bank-lbl">Topics</span><button class="chip" style="--c:${m.hex}" onclick="MODULES.find(x=>x.id==='${id}').groups.forEach(g=>g.chapters.forEach(c=>delete ${offName}[c[0]]));mockAdjust('${id}'${modeArg});render()">All</button><button class="chip" style="--c:${m.hex}" onclick="MODULES.find(x=>x.id==='${id}').groups.forEach(g=>g.chapters.forEach(c=>${offName}[c[0]]=true));mockAdjust('${id}'${modeArg});render()">None</button></div>`;
+  m.groups.forEach((g,i)=>{
+    const gc=g.chapters.filter(c=>mq.some(q=>q.chapter===c[0]));
+    if(!gc.length)return;
+    const on=gc.filter(c=>!off[c[0]]).length,pressed=on===gc.length?'true':on?'mixed':'false',open=mockOpen[openPre+id+'|'+i];
+    h+=`<div class="mocktopic"><div class="mocktopicrow"><button class="chip ${on?'on':''}" style="--c:${m.hex}" aria-pressed="${pressed}" onclick="mockGroup('${id}',${i},${on!==gc.length}${modeArg});mockAdjust('${id}'${modeArg});render()"><span class="chiplabel">${g.name}</span> <span style="opacity:.7">${gc.reduce((n,c)=>n+mq.filter(q=>q.chapter===c[0]).length,0)}</span></button>${gc.length>1?`<button class="mockmore" aria-label="${open?'Hide':'Show'} ${g.name} topics" onclick="mockOpen['${openPre+id+'|'+i}']=!mockOpen['${openPre+id+'|'+i}'];mockAdjust('${id}'${modeArg});render()">â€º</button>`:''}</div>`;
+    if(open&&gc.length>1)h+=`<div class="filterbar mockchapters">${gc.map(c=>{
+      const n=mq.filter(q=>q.chapter===c[0]).length,on=!off[c[0]];
+      return `<button class="chip ${on?'on':''}" style="--c:${m.hex}" aria-pressed="${on}" onclick="if(${offName}['${c[0]}'])delete ${offName}['${c[0]}'];else ${offName}['${c[0]}']=true;mockAdjust('${id}'${modeArg});render()"><span class="chiplabel">${c[1]}</span> <span style="opacity:.7">${n}</span></button>`;
+    }).join('')}</div>`;
+    h+=`</div>`;
+  });
+  showModal(h+`</div>`);
+}
+function vMock(p){
+  activeModules().forEach(m=>{if(mockMods[m.id]===undefined)mockMods[m.id]=QUESTIONS.filter(q=>q.module===m.id&&mockable(q)).length>0});
+  const pool=mockPool();
+  let h=`<div class="eyebrow" style="background:var(--neuro)">Exam conditions</div><h1>${ico('amphora',26)} Mock exam</h1>
+  <p class="page-sub">Pick your modules and a length. Tap a subject line to choose its chapters and sources. Random order, a clock you can see, and no explanations until you hand the paper in. Anything left blank counts as wrong.</p>
+  <h2>1 Â· Choose modules</h2><div class="filterbar">`;
+  openModules().forEach(m=>{
+    const mq=QUESTIONS.filter(q=>q.module===m.id&&mockable(q)),n=mq.length;
+    const cs=m.groups.reduce((a,g)=>a.concat(g.chapters.filter(c=>mq.some(q=>q.chapter===c[0]))),[]);
+    const on=cs.filter(c=>!mockChOff[c[0]]).length,banks=BANKS.filter(b=>mq.some(q=>banksOf(q).indexOf(b.id)>=0)),live=banks.filter(b=>!mockBankOff[m.id+'|'+b.id]).length;
+    const summary=on===cs.length&&live===banks.length?'All chapters Â· all sources â€º':`${on} of ${cs.length} chapters${live===banks.length?'':` Â· ${live} of ${banks.length} sources`} â€º`;
+    h+=`<div class="mocksubject"><button class="chip ${mockMods[m.id]&&n?'on':''}" style="--c:${m.hex};${n?'':'opacity:.4'}" aria-pressed="${!!(mockMods[m.id]&&n)}"
+      ${n?`onclick="mockMods['${m.id}']=!mockMods['${m.id}'];render()"`:'disabled'}>
+      ${ico(m.icon,15)} ${m.name} <span style="opacity:.7">${n}</span></button>${mockMods[m.id]&&n?`<button class="mockadjust" onclick="mockAdjust('${m.id}')">${summary}</button>`:''}</div>`;
+  });
+  h+=`</div>`;
+  h+=`<h2>2 Â· Choose length</h2>`;
+  if(!pool.length){
+    const mods=QUESTIONS.some(q=>mockMods[q.module]&&mockable(q));
+    const ch=QUESTIONS.some(q=>mockMods[q.module]&&mockable(q)&&!mockChOff[q.chapter]);
+    const title=!mods?'No module picked':!ch?'No chapter picked':'No source picked';
+    const text=!mods?'Pick at least one module above that has questions loaded.':!ch?'Tap the line under a subject and pick at least one chapter.':'Tap the line under a subject and pick at least one source.';
+    h+=`<div class="empty"><div class="big">${ico('amphora',46)}</div><h3>${title}</h3><p>${text}</p></div>`;
+  }else{
+    h+=`<p class="page-sub" style="margin-bottom:14px">${pool.length} question${pool.length===1?'':'s'} in the selected pool.</p><div class="grid g3" style="max-width:780px">`;
+    [10,20,40].forEach(n=>{
+      const ok=pool.length>=n;
+      h+=`<button class="card" ${ok?`onclick="runMock(${n})"`:'disabled'} style="--c:rgba(109,76,125,.4)">
+        <div class="mod-top"><span class="mod-ic" style="background:var(--neuro)">${ico('clepsydra',22)}</span><span class="mod-name">${n} questions</span></div>
+        <div class="mod-meta">${examMins(n)} minutes on the clock${ok?'':' Â· pool too small'}</div></button>`;
+    });
+    if(pool.length<40)h+=`<button class="card" onclick="runMock(${pool.length})" style="--c:rgba(109,76,125,.4)">
+      <div class="mod-top"><span class="mod-ic" style="background:var(--gold);color:var(--on-accent)">${ico('target',22)}</span><span class="mod-name">All ${pool.length}</span></div>
+      <div class="mod-meta">${examMins(pool.length)} minutes on the clock</div></button>`;
+    h+=`</div>`;
+  }
+  p.innerHTML=h;
+}
+/* 72 seconds a question. The card said "~1.2 minutes each" long before there
+   was a clock to hold it to; keeping the same figure means the length the
+   student has been choosing all along is the length they now get. */
+function examMins(n){ return Math.max(1,Math.round(n*1.2)) }
+function runMock(n){
+  if(hasSavedMock()){offerMockResume();return}
+  if(hasStoredMock()){
+    toast('A saved paper belongs to another semester. Switch back to resume or discard it before starting another.');
+    return;
+  }
+  const pool=mockPool().slice();
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const mins=examMins(n);
+  startQuiz(pool.slice(0,n).map(q=>q.id),'Mock exam',null,null,
+    {end:Date.now()+mins*60000,mins:mins,picked:{},done:false});
+}
+
+/* ============ STUDY SESSION â€” the screen ============ */
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 'progress/redesign-2026-12/system/tokens.css','progress/redesign-2026-12/system/NOTES.md','progress/redesign-2026-12/screens/question/tokens-marble.css','progress/redesign-2026-12/screens/question/question.css','progress/redesign-2026-12/screens/subject/warm/tokens-warm.css','progress/redesign-2026-12/screens/subject/warm/warm.css','progress/redesign-2026-12/screens/question/build_question.py'" in D:\claude os\Medical school\Herophilus
+ succeeded in 50ms:
+  --auto: auto;
+  --board-width: 1440px;
+  --columns: repeat(3, minmax(0, 1fr));
+  --two-columns: repeat(2, minmax(0, 1fr));
+  --swatch-columns: repeat(4, minmax(0, 1fr));
+  --button-columns: 140px repeat(5, minmax(0, 1fr));
+  --flex-one: 1;
+  --regular: 400;
+  --tracking: .04em;
+  --measure: 65ch;
+  --laptop-control: 40px;
+  --touch-control: 48px;
+  --control-min: 44px;
+  --bar-height: 6px;
+  --thin-bar: 4px;
+  --progress: 48%;
+  --chapter-progress: 30%;
+  --tally-columns: repeat(10, 24px);
+  --tile: 24px;
+  --chip-width: 40px;
+  --toggle-width: 64px;
+  --figure-height: 160px;
+  --modal-width: 520px;
+  --swatch-height: 48px;
+  --mini-scale: .5;
+  --laptop-width: 1440px;
+  --laptop-height: 900px;
+  --ipad-width: 1180px;
+  --ipad-height: 820px;
+  --laptop-mini-width: 720px;
+  --laptop-mini-height: 450px;
+  --ipad-mini-width: 590px;
+  --ipad-mini-height: 410px;
+  --mini-origin: top left;
+  --mini-margin: 80px;
+  --mini-card: 680px;
+  --mini-ipad-body: 20px;
+  --scheme: dark;
+  --outline-none: none;
+  --fill-canvas: #F4EFE5;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --type-wordmark-size: 22px;
+  --type-wordmark-leading: 1.2;
+  --type-wordmark-weight: 400;
+  --type-title-size: 40px;
+  --type-title-leading: 1.2;
+  --type-title-weight: 400;
+  --type-card-size: 24px;
+  --type-card-leading: 1.25;
+  --type-card-weight: 400;
+  --type-body-size: 18px;
+  --type-body-leading: 1.6;
+  --type-body-weight: 400;
+  --type-stem-size: 17px;
+  --type-stem-leading: 1.6;
+  --type-stem-weight: 400;
+  --type-ui-size: 16px;
+  --type-ui-leading: 1.5;
+  --type-ui-weight: 400;
+  --type-small-size: 14px;
+  --type-small-leading: 1.5;
+  --type-small-weight: 400;
+  --type-number-size: 60px;
+  --type-number-leading: 1;
+  --type-number-weight: 400;
+}
+
+:root[data-theme="light"], .theme[data-theme="light"] {
+  --bg: #F4EFE5;
+  --fill-surface: #FAF8F4;
+  --tx-primary: #12171C;
+  --tx-muted: #52534F;
+  --tx-on-brand: #12171C;
+  --gold: #CDA853;
+  --blue: #6C9BC4;
+  --tx-accent: #5D5132;
+  --line-subtle: #C7C6C4;
+  --line-control: #7A7C7D;
+  --line-focus: #3A5268;
+  --fill-hover: #EDECE8;
+  --fill-pressed: #E3E2DE;
+  --fill-disabled: #EBE9E5;
+  --fill-track: #585A5D;
+  --fill-gold-hover: #D2B166;
+  --fill-gold-pressed: #B7974C;
+  --fill-selected: #E8ECEE;
+  --state-correct: #39594C;
+  --state-wrong: #75463C;
+  --fill-correct: #ECF1EA;
+  --fill-wrong: #F7EBE5;
+  --fill-endpoint: #F2EAD7;
+  --fill-house: #E0E7EB;
+  --fill-grade: #F2C7D4;
+  --fill-self: #A9DDD5;
+  --fill-lock: #826E3D;
+  --scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: var(--motion-reduced); --motion-normal: var(--motion-reduced); }
+}
+# S3 â€” Herophilus design system
+
+Static board awaiting human review. No rendering or visual inspection was performed. Source checks and mathematical contrast calculations only; no claim of clinical or visual verification.
+
+## Decisions
+
+- Read the approved icons-c-flat/index.html and all SVG sources, research-spec.md, the supplied rendered home reference and ../../../style/*.md. No network, git, app access or scanned-page handling.
+- Preserved the dark palette exactly. Study screens are opaque, plain and flat. No painting, texture, blur, glow, people, faces or emoji. Textual check and cross symbols are state indicators, not emoji.
+- Pair A: GFS Didot display, Literata reading, Inter UI. Local fallback fonts only; no @font-face or download. Font metrics await review when intended files are available.
+- 18px/1.6 reading, 17px/1.6 stem, 20px/1.6 iPad reading; 65ch reading measure. Counts/timers have tabular-nums lining-nums. Mastery uses the 60px serif number; timers use UI type.
+- Radius is exactly 2 / 6 / 12px. Spacing uses multiples of 4. Laptop buttons 40px; iPad buttons and options 48px. Checkbox and switch are labelled static specimens; product hit wrappers must be at least 44px.
+- Text (--tx-*), borders (--line-*) and raised fills (--fill-*) are independent semantic families. Never substitute one for another just because their hex values coincide.
+- Gold remains #CDA853 in both themes. Dark ink #12171C is selected for gold fills by calculation. Light accent text uses a dark gold-derived tone; bright gold itself is not used for light-theme text.
+- Correct/wrong use the research verdigris and terracotta seeds and explicit state labels. Danger uses a strong neutral outline to reserve red for wrong answers. Grade Gain pink is a muted mixture, not a new vivid accent.
+- Native-looking flat gold gauge preserves the home's fill percentage. Removed its gradient glow and changed the 3px rounding to 2px. Tally counts answers without punishing wrong outcomes.
+- Tutor explanation follows the options; timed explanations wait until completion. No real clinical question or answer key is invented.
+- Laptop miniature is 1440Ã—900 at transform scale(.5), with a 720Ã—450 wrapper. iPad is 1180Ã—820 at .5, with a 590Ã—410 wrapper. Both fit beside each other on the 1440px board.
+- Light overrides contain custom-property declarations only. The additional .theme[data-theme="light"] selector shares exactly the root theme values so both themes appear in one static file. No component CSS is duplicated by theme.
+- No shadows. Short 120/180ms token budget; reduced motion sets both durations to 0ms. No looping effects.
+- Overlays are intentionally in normal document flow; no application behaviour, focus trap, persistence or modal dismissal logic is shipped.
+
+## Home drift and corrections
+
+| Approved source | Drift | Board |
+|---|---|---|
+| mastery, subject, continue | radius 10px | 12px |
+| continue button | radius 5px | 6px |
+| due badge, ship captions | radius 4px | 2px tags / 6px controls |
+| SVG gauge track and fill | rx 3px | 2px |
+| continue button | height 43px | 40px laptop, 48px iPad |
+| cards | near-opaque alpha fills over painting | opaque surface |
+| gauge tip | radial glow | flat endpoint |
+| score | lining-nums only | tabular-nums lining-nums |
+
+## Colour derivation
+
+All blends are rounded per sRGB channel, not optical or linear-light blends. Contrast calculation subsequently linearises sRGB. Base seeds are the six owner colours. White is used solely as a neutral lightening endpoint for the cream, never as a standalone UI colour. The two research state seeds are #6FB48E and #E0795F. Every output colour appears in tokens.css and the board swatches.
+
+- Dark bg/surface/primary/muted/gold/blue: exact owner colours.
+- Light bg = cream â†’ white 40%; surface = cream â†’ white 75%; primary = dark bg; muted = dark bg â†’ owner muted 43%.
+- Light accent text = gold â†’ dark bg 60%; dark accent text = gold.
+- Subtle line = surface â†’ primary 22%; control line = surface â†’ primary 55%.
+- Focus = blue â†’ cream 28% dark, blue â†’ dark bg 55% light.
+- Hover/pressed: surface toward primary 5.5%/10%; disabled: surface toward muted 9%; track: surface toward primary 20% dark / 70% light.
+- Gold hover = gold â†’ cream 15%; pressed = gold â†’ dark bg 12%.
+- Selected = surface â†’ blue 13%; correct/wrong fill = surface â†’ corresponding state seed 10%.
+- Correct/wrong foreground in light = state seed â†’ dark bg 58%/52%; dark = original seeds.
+- Endpoint: surface toward gold 18%; House: surface toward blue 18%. Grade Gain: terracotta HLS hue rotated -35 degrees toward rose, then blended into surface 22% dark / 32% light. Self assessment: gold HLS hue rotated +35 degrees toward olive, then blended into surface 14% dark / 32% light. Bank hues follow the Round 2 owner request.
+- Locked marker: gold toward surface 25% dark; gold toward dark bg 40% light. Exposed page canvas uses the light background.
+
+## Contrast ledger
+
+Reproduce with `python build_board.py` (offline; writes only beside this script). WCAG contrast = (Llighter + 0.05)/(Ldarker + 0.05). sRGB channels use the 0.04045 threshold, division by 12.92 below it, and exponent 2.4 above it; luminance weights 0.2126, 0.7152, 0.0722. Decisions use unrounded ratios; display uses two decimals. Body text threshold 4.5:1 is applied to all text, including large text (whose minimum would be 3:1). Focus/control boundaries use 3:1. Disabled text also meets 4.5:1 voluntarily. Chips' nonessential borders and dividers are exempt; they never carry the sole indication of a control or outcome.
+
+The ledger includes conservative text/fill combinations beyond the actual specimens so variants do not silently create unmeasured pairs. Focus is offset by 4px, adjoining the parent background/surface rather than the gold fill.
+
+| Theme | Foreground | Background | Ratio | Required | Role |
+|---|---|---|---:|---:|---|
+| dark | --tx-primary #ECE5D3 | --bg #12171C | 14.35:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-surface #1B222A | 12.77:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-hover #262D33 | 11.10:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-pressed #30363B | 9.74:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-disabled #282E33 | 10.93:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-selected #26323E | 10.39:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-correct #233134 | 10.71:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-wrong #2F2B2F | 11.09:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-endpoint #3B3A31 | 9.11:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-house #2A3846 | 9.54:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-grade #462F40 | 9.60:1 | 4.5:1 | body |
+| dark | --tx-primary #ECE5D3 | --fill-self #2F3A30 | 9.45:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --bg #12171C | 7.15:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-surface #1B222A | 6.36:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-hover #262D33 | 5.53:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-pressed #30363B | 4.85:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-disabled #282E33 | 5.45:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-selected #26323E | 5.18:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-correct #233134 | 5.34:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-wrong #2F2B2F | 5.52:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-endpoint #3B3A31 | 4.54:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-house #2A3846 | 4.75:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-grade #462F40 | 4.78:1 | 4.5:1 | body |
+| dark | --tx-muted #A8A393 | --fill-self #2F3A30 | 4.71:1 | 4.5:1 | body |
+| dark | --tx-accent #CDA853 | --bg #12171C | 8.00:1 | 4.5:1 | body |
+| dark | --tx-accent #CDA853 | --fill-surface #1B222A | 7.12:1 | 4.5:1 | body |
+| dark | --tx-on-brand #12171C | --gold #CDA853 | 8.00:1 | 4.5:1 | body |
+| dark | --tx-on-brand #12171C | --fill-gold-hover #D2B166 | 8.77:1 | 4.5:1 | body |
+| dark | --tx-on-brand #12171C | --fill-gold-pressed #B7974C | 6.48:1 | 4.5:1 | body |
+| dark | --state-correct #6FB48E | --fill-correct #233134 | 5.51:1 | 4.5:1 | body |
+| dark | --state-wrong #E0795F | --fill-wrong #2F2B2F | 4.69:1 | 4.5:1 | body |
+| dark | --line-focus #90B0C8 | --bg #12171C | 7.92:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-surface #1B222A | 7.05:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-hover #262D33 | 6.13:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-pressed #30363B | 5.38:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-disabled #282E33 | 6.04:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-selected #26323E | 5.74:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-correct #233134 | 5.92:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-wrong #2F2B2F | 6.12:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-endpoint #3B3A31 | 5.03:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-house #2A3846 | 5.27:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-grade #462F40 | 5.30:1 | 3:1 | focus |
+| dark | --line-focus #90B0C8 | --fill-self #2F3A30 | 5.22:1 | 3:1 | focus |
+| dark | --line-control #8E8D87 | --bg #12171C | 5.42:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-surface #1B222A | 4.82:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-hover #262D33 | 4.19:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-pressed #30363B | 3.68:1 | 3:1 | control |
+| dark | --line-control #8E8D87 | --fill-selected #26323E | 3.92:1 | 3:1 | control |
+| dark | --gold #CDA853 | --fill-track #45494C | 4.03:1 | 3:1 | progress |
+| dark | --fill-lock #A08649 | --fill-surface #1B222A | 4.58:1 | 3:1 | marker |
+| light | --tx-primary #12171C | --bg #F4EFE5 | 15.73:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-surface #FAF8F4 | 16.99:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-hover #EDECE8 | 15.25:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-pressed #E3E2DE | 13.90:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-disabled #EBE9E5 | 14.87:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-selected #E8ECEE | 15.16:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-correct #ECF1EA | 15.74:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-wrong #F7EBE5 | 15.42:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-endpoint #F2EAD7 | 15.04:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-house #E0E7EB | 14.42:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-grade #F2C7D4 | 11.93:1 | 4.5:1 | body |
+| light | --tx-primary #12171C | --fill-self #E1EAC0 | 14.36:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --bg #F4EFE5 | 6.76:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-surface #FAF8F4 | 7.31:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-hover #EDECE8 | 6.56:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-pressed #E3E2DE | 5.98:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-disabled #EBE9E5 | 6.39:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-selected #E8ECEE | 6.52:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-correct #ECF1EA | 6.77:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-wrong #F7EBE5 | 6.63:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-endpoint #F2EAD7 | 6.47:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-house #E0E7EB | 6.20:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-grade #F2C7D4 | 5.13:1 | 4.5:1 | body |
+| light | --tx-muted #52534F | --fill-self #E1EAC0 | 6.18:1 | 4.5:1 | body |
+| light | --tx-accent #5D5132 | --bg #F4EFE5 | 6.82:1 | 4.5:1 | body |
+| light | --tx-accent #5D5132 | --fill-surface #FAF8F4 | 7.36:1 | 4.5:1 | body |
+| light | --tx-on-brand #12171C | --gold #CDA853 | 8.00:1 | 4.5:1 | body |
+| light | --tx-on-brand #12171C | --fill-gold-hover #D2B166 | 8.77:1 | 4.5:1 | body |
+| light | --tx-on-brand #12171C | --fill-gold-pressed #B7974C | 6.48:1 | 4.5:1 | body |
+| light | --state-correct #39594C | --fill-correct #ECF1EA | 6.77:1 | 4.5:1 | body |
+| light | --state-wrong #75463C | --fill-wrong #F7EBE5 | 6.66:1 | 4.5:1 | body |
+| light | --line-focus #3A5268 | --bg #F4EFE5 | 7.08:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-surface #FAF8F4 | 7.65:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-hover #EDECE8 | 6.87:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-pressed #E3E2DE | 6.26:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-disabled #EBE9E5 | 6.70:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-selected #E8ECEE | 6.83:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-correct #ECF1EA | 7.09:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-wrong #F7EBE5 | 6.95:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-endpoint #F2EAD7 | 6.78:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-house #E0E7EB | 6.49:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-grade #F2C7D4 | 5.37:1 | 3:1 | focus |
+| light | --line-focus #3A5268 | --fill-self #E1EAC0 | 6.47:1 | 3:1 | focus |
+| light | --line-control #7A7C7D | --bg #F4EFE5 | 3.66:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-surface #FAF8F4 | 3.95:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-hover #EDECE8 | 3.55:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-pressed #E3E2DE | 3.24:1 | 3:1 | control |
+| light | --line-control #7A7C7D | --fill-selected #E8ECEE | 3.53:1 | 3:1 | control |
+| light | --gold #CDA853 | --fill-track #585A5D | 3.07:1 | 3:1 | progress |
+| light | --fill-lock #826E3D | --fill-surface #FAF8F4 | 4.66:1 | 3:1 | marker |
+
+## Remaining review
+
+No unresolved design choice prevented this board. Human review still needed for overall appearance, fallback-font wrapping, intended font metrics, exact visual fit, iPad touch ergonomics and assistive-technology interaction in later implementation. No screenshot or browser rendering is claimed. The board is deliberately 1440px fixed width; phone layout is a later screen concern.
+
+## Source check results
+
+- variable_references: 114
+- defined_tokens: 120
+- missing_tokens: []
+- contrast_pairs: 100
+- contrast_failures: 0
+- strict_utf8: True
+- charset_first: True
+- light_declarations_only: True
+- radius_scale: [2, 6, 12]
+- balanced_html: True
+- unique_ids: True
+- sections_per_theme: 10
+- external_resources: 0
+- literal_style_dimensions: 0
+- rendered: False
+
+## Round 2
+
+- Separated Grade Gain (muted rose) and Self assessment (muted olive) in both themes. Updated the swatch ratios and full contrast ledger above.
+- Corrected both miniature labels to iPad.
+- Locked rows now use the surface fill with a short flat gold-muted bar and explicit muted Locked text. Empty rows retain the greyed disabled fill and no-questions wording.
+- Darkened the light progress track; gold stays #CDA853. Gauge, chapter bar and tally share this token.
+- Set the page canvas to the light background and made main a flow root so the page ends on light, including any exposed canvas below the final section.
+- Updated the generator so subsequent offline runs retain all five fixes. Source checks only; no rendering, git, network or deletes. Visual appearance awaits human review.
+
+| Theme | Grade primary / muted text | Self primary / muted text | Gold / track |
+|---|---:|---:|---:|
+| dark | 9.60:1 / 4.78:1 | 9.45:1 / 4.71:1 | 4.03:1 |
+| light | 11.93:1 / 5.13:1 | 14.36:1 / 6.18:1 | 3.07:1 |
+
+Round 2 source checks: {"balanced_html": true, "charset_first": true, "contrast_failures": 0, "contrast_pairs": 100, "defined_tokens": 120, "external_resources": 0, "light_declarations_only": true, "literal_style_dimensions": 0, "missing_tokens": [], "radius_scale": [2, 6, 12], "rendered": false, "sections_per_theme": 10, "strict_utf8": true, "unique_ids": true, "variable_references": 114}
+
+## Round 3
+
+Self assessment now uses muted teal in both themes, separating it from Endpoint. Only the two --fill-self declarations changed. Text contrast recalculated from the actual tokens using the WCAG sRGB luminance formula documented above.
+
+| Theme | Primary text / Self | Muted text / Self |
+|---|---:|---:|
+| dark | 9.56:1 | 4.76:1 |
+| light | 14.34:1 | 6.17:1 |
+
+All four text pairs exceed 4.5:1. Earlier ledgers describe Round 2 and are superseded for Self assessment by this table. The system board?s hardcoded swatch captions and build_board.py remain outside this brief?s edit scope; regenerating that board could restore the old colours. Source checks only; appearance awaits human review.
+
+### Round 3 follow-up - subject fix round / subject NOTES Round 2
+
+Only the two --fill-self declarations changed again: dark #263A3A -> #104044; light #D8E9E5 -> #A9DDD5. This increases blue-green chroma while retaining the existing text tokens. Endpoint remains #3B3A31 dark / #F2EAD7 light.
+
+| Theme | Self fill | Primary text / Self | Muted text / Self | Self / Endpoint fill luminance ratio |
+|---|---|---:|---:|---:|
+| dark | #104044 | 9.09:1 | 4.53:1 | 1.00:1 |
+| light | #A9DDD5 | 12.01:1 | 5.16:1 | 1.25:1 |
+
+Calculated from actual tokens by ../screens/subject/check_subject.py using the WCAG sRGB formula. All four text pairs exceed 4.5:1. Dark fill separation relies on stronger chroma and the distinct bank labels, not luminance contrast; at-a-glance appearance awaits human review. These values supersede the earlier Self tables. The prior caveat about build_board.py and hardcoded board captions still applies: neither is in scope, and regenerating the board can restore old colours. Source checks only; no rendering.
+/* Question-only marble palette. Legacy gold hover names carry action blue. */
+:root {
+  --bg: #15181E;
+  --fill-surface: #1E232B;
+  --tx-primary: #ECEAE4;
+  --tx-muted: #BDC3CC;
+  --tx-on-brand: #F6F7F8;
+  --gold: #CDA853;
+  --blue: #4074AB;
+  --tx-accent: #CDA853;
+  --line-subtle: #4D5561;
+  --line-control: #939DAA;
+  --line-focus: #729FCF;
+  --fill-hover: #29313B;
+  --fill-pressed: #303945;
+  --fill-disabled: #29313B;
+  --fill-track: #8A95A3;
+  --fill-gold-hover: #3E72A9;
+  --fill-gold-pressed: #3B6FA6;
+  --fill-selected: #263C50;
+  --state-correct: #7BC6A0;
+  --state-wrong: #F29A88;
+  --fill-correct: #253C32;
+  --fill-wrong: #482D2D;
+  --fill-endpoint: #493A22;
+  --fill-house: #384026;
+  --fill-grade: #493039;
+  --fill-self: #174249;
+  --fill-lock: #CDA853;
+  --fill-canvas: #E9EDF0;
+  --scheme: dark;
+  --font-display: 'GFS Didot', Georgia, 'Times New Roman', serif;
+  --font-reading: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', Arial, Helvetica, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --line-thin: 1px;
+  --line-strong: 2px;
+  --line-focus-width: 3px;
+  --focus-offset: 4px;
+  --shadow: none;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-reduced: 0ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --zero: 0;
+  --full: 100%;
+  --half: 50%;
+  --auto: auto;
+  --board-width: 1440px;
+  --columns: repeat(3, minmax(0, 1fr));
+  --two-columns: repeat(2, minmax(0, 1fr));
+  --swatch-columns: repeat(4, minmax(0, 1fr));
+  --button-columns: 140px repeat(5, minmax(0, 1fr));
+  --flex-one: 1;
+  --regular: 400;
+  --tracking: .04em;
+  --measure: 65ch;
+  --laptop-control: 40px;
+  --touch-control: 48px;
+  --control-min: 44px;
+  --bar-height: 6px;
+  --thin-bar: 4px;
+  --progress: 48%;
+  --chapter-progress: 30%;
+  --tally-columns: repeat(10, 24px);
+  --tile: 24px;
+  --chip-width: 40px;
+  --toggle-width: 64px;
+  --figure-height: 160px;
+  --modal-width: 520px;
+  --swatch-height: 48px;
+  --mini-scale: .5;
+  --laptop-width: 1440px;
+  --laptop-height: 900px;
+  --ipad-width: 1180px;
+  --ipad-height: 820px;
+  --laptop-mini-width: 720px;
+  --laptop-mini-height: 450px;
+  --ipad-mini-width: 590px;
+  --ipad-mini-height: 410px;
+  --mini-origin: top left;
+  --mini-margin: 80px;
+  --mini-card: 680px;
+  --mini-ipad-body: 20px;
+  --outline-none: none;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --type-wordmark-size: 22px;
+  --type-wordmark-leading: 1.2;
+  --type-wordmark-weight: 400;
+  --type-title-size: 40px;
+  --type-title-leading: 1.2;
+  --type-title-weight: 400;
+  --type-card-size: 24px;
+  --type-card-leading: 1.25;
+  --type-card-weight: 400;
+  --type-body-size: 18px;
+  --type-body-leading: 1.6;
+  --type-body-weight: 400;
+  --type-stem-size: 17px;
+  --type-stem-leading: 1.6;
+  --type-stem-weight: 400;
+  --type-ui-size: 16px;
+  --type-ui-leading: 1.5;
+  --type-ui-weight: 400;
+  --type-small-size: 14px;
+  --type-small-leading: 1.5;
+  --type-small-weight: 400;
+  --type-number-size: 60px;
+  --type-number-leading: 1;
+  --type-number-weight: 400;
+}
+
+:root[data-theme="light"], .theme[data-theme="light"] {
+  --bg: #E9EDF0;
+  --fill-surface: #F3F5F6;
+  --tx-primary: #222C36;
+  --tx-muted: #46525E;
+  --tx-on-brand: #F6F7F8;
+  --gold: #745818;
+  --blue: #285B90;
+  --tx-accent: #745818;
+  --line-subtle: #ADB6C0;
+  --line-control: #677583;
+  --line-focus: #285B90;
+  --fill-hover: #E0E6EB;
+  --fill-pressed: #D4DDE4;
+  --fill-disabled: #E0E6EB;
+  --fill-track: #677583;
+  --fill-gold-hover: #306399;
+  --fill-gold-pressed: #234F7D;
+  --fill-selected: #D7E4F1;
+  --state-correct: #226B47;
+  --state-wrong: #A03E31;
+  --fill-correct: #D8EBDD;
+  --fill-wrong: #F2DCD7;
+  --fill-endpoint: #E9D9B8;
+  --fill-house: #D7E0BD;
+  --fill-grade: #EBCDD6;
+  --fill-self: #BFE1E4;
+  --fill-lock: #745818;
+  --fill-canvas: #E9EDF0;
+  --scheme: light;
+  --font-display: 'GFS Didot', Georgia, 'Times New Roman', serif;
+  --font-reading: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', Arial, Helvetica, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --line-thin: 1px;
+  --line-strong: 2px;
+  --line-focus-width: 3px;
+  --focus-offset: 4px;
+  --shadow: none;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-reduced: 0ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --zero: 0;
+  --full: 100%;
+  --half: 50%;
+  --auto: auto;
+  --board-width: 1440px;
+  --columns: repeat(3, minmax(0, 1fr));
+  --two-columns: repeat(2, minmax(0, 1fr));
+  --swatch-columns: repeat(4, minmax(0, 1fr));
+  --button-columns: 140px repeat(5, minmax(0, 1fr));
+  --flex-one: 1;
+  --regular: 400;
+  --tracking: .04em;
+  --measure: 65ch;
+  --laptop-control: 40px;
+  --touch-control: 48px;
+  --control-min: 44px;
+  --bar-height: 6px;
+  --thin-bar: 4px;
+  --progress: 48%;
+  --chapter-progress: 30%;
+  --tally-columns: repeat(10, 24px);
+  --tile: 24px;
+  --chip-width: 40px;
+  --toggle-width: 64px;
+  --figure-height: 160px;
+  --modal-width: 520px;
+  --swatch-height: 48px;
+  --mini-scale: .5;
+  --laptop-width: 1440px;
+  --laptop-height: 900px;
+  --ipad-width: 1180px;
+  --ipad-height: 820px;
+  --laptop-mini-width: 720px;
+  --laptop-mini-height: 450px;
+  --ipad-mini-width: 590px;
+  --ipad-mini-height: 410px;
+  --mini-origin: top left;
+  --mini-margin: 80px;
+  --mini-card: 680px;
+  --mini-ipad-body: 20px;
+  --outline-none: none;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --type-wordmark-size: 22px;
+  --type-wordmark-leading: 1.2;
+  --type-wordmark-weight: 400;
+  --type-title-size: 40px;
+  --type-title-leading: 1.2;
+  --type-title-weight: 400;
+  --type-card-size: 24px;
+  --type-card-leading: 1.25;
+  --type-card-weight: 400;
+  --type-body-size: 18px;
+  --type-body-leading: 1.6;
+  --type-body-weight: 400;
+  --type-stem-size: 17px;
+  --type-stem-leading: 1.6;
+  --type-stem-weight: 400;
+  --type-ui-size: 16px;
+  --type-ui-leading: 1.5;
+  --type-ui-weight: 400;
+  --type-small-size: 14px;
+  --type-small-leading: 1.5;
+  --type-small-weight: 400;
+  --type-number-size: 60px;
+  --type-number-leading: 1;
+  --type-number-weight: 400;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx-primary);color-scheme:var(--scheme)}
+body{font:var(--type-ui-size)/var(--type-ui-leading) var(--font-ui);font-variant-numeric:tabular-nums lining-nums}
+.screen{width:1440px;max-width:100%;margin:auto;padding:0 64px 64px}
+header{position:relative;display:flex;gap:32px;align-items:center;min-height:88px;border-bottom:1px solid var(--tx-accent)}
+header::after{content:"";position:absolute;width:8px;height:8px;left:calc(50% - 4px);bottom:-4px;transform:rotate(45deg);background:var(--tx-accent)}
+.wordmark{font:22px/1.2 var(--font-display);letter-spacing:.04em;color:var(--tx-primary)}
+nav{display:flex;gap:8px}.due{margin-left:auto}
+button,summary{white-space:nowrap;font:inherit;min-height:48px;min-width:44px;padding:8px 16px;border:1px solid var(--line-control);border-radius:var(--radius-md);background:var(--fill-surface);color:var(--tx-primary);cursor:pointer}
+button:hover,summary:hover{background:var(--fill-hover)}button:active,summary:active{background:var(--fill-pressed)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--line-focus);outline-offset:4px}
+button:disabled{cursor:default}button:disabled:hover{background:var(--fill-surface)}
+nav button{background:var(--bg);border-color:var(--bg);color:var(--tx-muted)}nav [aria-current]{border-bottom-color:var(--line-control);color:var(--tx-primary)}
+main{max-width:1120px;margin:32px auto 0}.reading-head{display:flex;align-items:center;gap:16px;padding:0 0 20px;border-bottom:1px solid var(--line-subtle);margin-bottom:28px;color:var(--tx-muted)}
+.reading-head button{margin-left:auto;color:var(--tx-accent)}.exam-clock{color:var(--tx-primary);font-size:20px}
+.question-layout{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:32px 48px;align-items:start}
+article{min-width:0}.stem,.explanation{font:18px/1.7 var(--font-reading);max-width:65ch}.stem{margin-bottom:16px}
+.marker,.row,.foot,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.marker{font-size:14px;color:var(--tx-muted);margin-bottom:24px}.hint{flex-basis:100%;margin-top:4px}
+.pen{padding:0;width:44px}.pen::after{content:"";display:block;width:20px;height:6px;margin:auto;background:var(--tx-accent)}
+.pen.green::after{background:var(--state-correct)}.pen.pink::after{background:var(--state-wrong)}.pen.blue::after{background:var(--line-focus)}
+mark{background:var(--fill-selected);color:var(--tx-primary)}
+figure{margin:0 0 28px}figure img{display:block;width:400px;height:auto;max-width:100%;border-radius:var(--radius-sm)}
+.options{display:grid;gap:12px}.option{display:flex;align-items:stretch;border:1px solid var(--line-control);border-radius:var(--radius-md);background:var(--fill-surface);overflow:hidden}
+.option-answer{display:flex;flex-wrap:wrap;align-items:center;gap:16px;text-align:left;border:0;flex:1;min-width:0;min-height:64px;border-radius:var(--radius-md);padding:16px}.letter{font-weight:bold;min-width:20px;color:var(--tx-muted)}.option-text{flex:1;white-space:normal}.strike{border:0;border-left:1px solid var(--line-control);border-radius:var(--radius-sm);min-width:48px;padding:8px}.struck .option-text{text-decoration:line-through;color:var(--tx-muted)}
+.result{font-size:14px;white-space:nowrap;flex-basis:100%;padding-left:36px}.correct .result{color:var(--state-correct)}.wrong .result{color:var(--state-wrong)}
+.verdict{font-size:20px;margin:28px 0 16px}.confidence{padding:20px 0;border-top:1px solid var(--line-subtle);border-bottom:1px solid var(--line-subtle)}.confidence p{margin:0 0 12px}
+.explanation{margin-top:28px}.explanation summary{font:16px/1.5 var(--font-ui);display:flex;justify-content:space-between;list-style:none}.explanation summary::-webkit-details-marker{display:none}
+.explanation p{margin:24px 0}.explanation table{border-collapse:collapse;table-layout:fixed;width:100%;margin:24px 0;font-size:17px;line-height:1.65}.explanation th,.explanation td{padding:16px 12px;border-bottom:1px solid var(--line-subtle);text-align:left;vertical-align:top;overflow-wrap:anywhere}.explanation th:first-child{width:29%}code{font:inherit;overflow-wrap:anywhere}.objective{border-top:1px solid var(--line-subtle);margin-top:28px}.objective h2{font:20px/1.5 var(--font-display);margin-bottom:0}.foot{margin-top:24px}
+.actions{position:sticky;top:24px;grid-column:2;grid-row:1;padding:20px;background:var(--fill-surface);border:1px solid var(--line-control);border-radius:var(--radius-lg)}.actions>div>button{width:100%}.secondary{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.secondary button{flex:1 0 auto}.secondary [data-control="skip"]{flex-basis:100%}.secondary span{width:100%;font-size:14px;color:var(--tx-muted)}
+.primary{background:var(--blue);color:var(--tx-on-brand);border-color:var(--line-focus)}.primary:hover{background:var(--fill-gold-hover)}.primary:active{background:var(--fill-gold-pressed)}.primary:disabled,.primary:disabled:hover{background:var(--fill-disabled);color:var(--tx-muted);border-color:var(--line-control)}
+.tools{grid-column:1 / -1;padding-top:24px;border-top:1px solid var(--line-subtle);font-size:14px;color:var(--tx-muted)}.tag{padding:6px 10px;border:1px solid var(--line-control);border-radius:var(--radius-sm);color:var(--tx-primary);background:var(--fill-surface)}.endpoint{background:var(--fill-endpoint)}.grade{background:var(--fill-grade)}.house{background:var(--fill-house)}.self{background:var(--fill-self)}.source{flex-basis:100%;overflow-wrap:anywhere}
+.landscape .screen{width:1180px;min-height:820px;padding:0 40px 48px}.touch .stem,.touch .explanation{font-size:20px}.touch button,.touch summary{min-height:48px;min-width:44px}.landscape .question-layout{grid-template-columns:minmax(0,1fr) 200px;gap:32px}.landscape header{gap:16px}
+.portrait .screen{width:820px;min-height:1180px;padding:0 32px 48px}.portrait header{flex-wrap:wrap;gap:8px;padding:16px 0}.portrait nav{order:3;width:100%;justify-content:space-between}.portrait .question-layout{display:flex;flex-direction:column;gap:28px}.portrait article{width:100%}.portrait .actions{position:static;width:100%;display:flex;gap:24px;align-items:center}.portrait .actions>div{flex:1}.portrait .secondary{margin:0}.portrait .tools{width:100%}.portrait .option-answer{flex-wrap:wrap}.portrait .result{max-width:none;flex-basis:100%;padding-left:36px}
+
+.portrait figure img{width:100%;max-width:480px}
+.icon{width:20px;height:20px;flex:none;vertical-align:middle;margin-right:8px}
+.verdict{display:flex;align-items:center}
+.explanation summary{justify-content:flex-start;align-items:center}.explanation summary>span{margin-left:auto}
+.option:has(.option-answer[aria-pressed="true"]){border-color:var(--line-focus);background:var(--fill-selected)}
+progress{accent-color:var(--blue)}
+/* Value overrides only. The approved system sheet loads first. */
+:root {
+  --bg: #1A1410;
+  --fill-surface: #261D16;
+  --tx-primary: #F4E8D2;
+  --tx-muted: #D5C3A5;
+  --tx-on-brand: #21170F;
+  --gold: #D7AE50;
+  --blue: #83ACCA;
+  --tx-accent: #E1BC65;
+  --line-subtle: #705A37;
+  --line-control: #B49A75;
+  --line-focus: #83ACCA;
+  --fill-hover: #392A1D;
+  --fill-pressed: #433021;
+  --fill-disabled: #302A24;
+  --fill-track: #58472F;
+  --fill-progress: #E1BC65;
+  --fill-gold-hover: #E4C071;
+  --fill-gold-pressed: #CBA146;
+  --fill-selected: #3A2C1E;
+  --fill-endpoint: #3D3523;
+  --fill-house: #293A45;
+  --fill-grade: #462B3B;
+  --fill-self: #16403B;
+  --fill-lock: #E1BC65;
+  --fill-finished: #322517;
+  --hero-ink: #F4E8D2;
+  --hero-muted: #D5C3A5;
+  --hero-gold: #E1BC65;
+  --hero-scrim: #1A1410EB;
+  --hero-track: #58472F;
+  --clear: #1A141000;
+  --meander-ink: #705A37;
+}
+:root[data-theme="light"], .theme[data-theme="light"] {
+  --bg: #F2E5CB;
+  --fill-surface: #FAEFD9;
+  --tx-primary: #302114;
+  --tx-muted: #59432C;
+  --tx-on-brand: #21170F;
+  --gold: #D7AE50;
+  --blue: #355E79;
+  --tx-accent: #705017;
+  --line-subtle: #B49A70;
+  --line-control: #796243;
+  --line-focus: #355E79;
+  --fill-hover: #EDDCB9;
+  --fill-pressed: #E5D0A7;
+  --fill-disabled: #E4D9C4;
+  --fill-track: #D9C8A6;
+  --fill-progress: #796020;
+  --fill-gold-hover: #E4C071;
+  --fill-gold-pressed: #CBA146;
+  --fill-selected: #EEDDB8;
+  --fill-endpoint: #EADBB5;
+  --fill-house: #D9E4E7;
+  --fill-grade: #E9CBD6;
+  --fill-self: #C2DDD0;
+  --fill-lock: #705017;
+  --fill-finished: #F1DFB9;
+  --hero-ink: #302114;
+  --hero-muted: #59432C;
+  --hero-gold: #705017;
+  --hero-scrim: #F2E5CBEB;
+  --hero-track: #D9C8A6;
+  --clear: #F2E5CB00;
+  --meander-ink: #B49A70;
+}
+*{box-sizing:border-box}html,body{margin:var(--zero);background:var(--bg);color:var(--tx-primary);color-scheme:var(--scheme)}
+body{font-family:var(--font-ui);font-size:var(--type-ui-size);line-height:var(--type-ui-leading);font-variant-numeric:tabular-nums lining-nums}
+.screen{width:var(--laptop-width);padding:var(--zero) var(--space-64) var(--space-80)}
+header{display:flex;align-items:center;gap:var(--space-32);min-height:calc(var(--space-80) + var(--space-8));border-bottom:var(--line-thin) solid var(--line-control)}
+.wordmark{font-family:var(--font-display);font-size:var(--type-wordmark-size);letter-spacing:var(--tracking);color:var(--tx-accent)}
+nav{display:flex;gap:var(--space-8)}.due{margin-left:auto}h1,h2,h3,p{margin:var(--zero)}h1,h2,h3{font-family:var(--font-display);font-weight:var(--regular)}h1{font-size:var(--type-title-size);line-height:var(--type-title-leading)}h2,h3{font-size:var(--type-card-size);line-height:var(--type-card-leading)}
+button{font:inherit;min-height:var(--laptop-control);min-width:var(--control-min);padding:var(--space-8) var(--space-16);border:var(--line-thin) solid var(--line-control);border-radius:var(--radius-md);background:var(--fill-surface);color:var(--tx-primary);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8)}
+button:focus-visible{outline:var(--line-focus-width) solid var(--line-focus);outline-offset:var(--focus-offset)}button:hover{background:var(--fill-hover)}button:active{background:var(--fill-pressed)}.primary{background:var(--gold);color:var(--tx-on-brand)}.primary:hover{background:var(--fill-gold-hover)}.primary:active{background:var(--fill-gold-pressed)}.quiet{border-color:var(--fill-surface)}nav button{background:var(--bg);border-color:var(--bg);color:var(--tx-muted)}nav [aria-current]{color:var(--tx-primary);border-bottom-color:var(--line-control)}
+button:disabled,.disabled{background:var(--fill-disabled);color:var(--tx-muted);border-color:var(--line-subtle)}.muted,small{color:var(--tx-muted)}small,.label{font-size:var(--type-small-size);line-height:var(--type-small-leading)}.accent{color:var(--tx-accent)}
+.back-actions{display:flex;flex-wrap:wrap;gap:var(--space-12);margin-top:var(--space-24)}.hero{display:grid;grid-template-columns:var(--two-columns);gap:var(--space-48);align-items:center;margin:var(--space-24) var(--zero) var(--space-32)}.hero p{margin-top:var(--space-12)}.summary{display:flex;gap:var(--space-24);align-items:center}.number{font-family:var(--font-display);font-size:var(--type-number-size);line-height:var(--type-number-leading);color:var(--tx-accent)}.summary-detail{flex:var(--flex-one)}
+.gauge{height:var(--bar-height);background:var(--fill-track);border-radius:var(--radius-sm);margin:var(--space-12) var(--zero)}.gauge span{display:block;height:var(--full);background:var(--gold);border-radius:var(--radius-sm)}
+.actions{display:grid;grid-template-columns:var(--two-columns);gap:var(--space-16)}.card{background:var(--fill-surface);padding:var(--space-24);border:var(--line-thin) solid var(--line-subtle);border-radius:var(--radius-lg)}.action-buttons,.utility,.banks{display:flex;flex-wrap:wrap;gap:var(--space-12);align-items:center}.action-buttons{margin-top:var(--space-16)}.utility{margin-top:var(--space-16)}.utility .topics{margin-left:auto}.sources{margin-top:var(--space-32);padding:var(--space-24) var(--zero);border-top:var(--line-thin) solid var(--line-subtle);border-bottom:var(--line-thin) solid var(--line-subtle)}.sources p{margin-top:var(--space-12)}.banks .label{margin-right:var(--space-12)}.chip{border-radius:var(--radius-sm);font-size:var(--type-small-size)}.endpoint{background:var(--fill-endpoint)}.house{background:var(--fill-house)}.grade{background:var(--fill-grade)}.self{background:var(--fill-self)}
+.catalogue{margin-top:var(--space-40)}.paper{margin-top:var(--space-40)}.paper-title{display:flex;justify-content:space-between;align-items:baseline;border-bottom:var(--line-thin) solid var(--line-subtle);padding-bottom:var(--space-16);margin-bottom:var(--space-24)}.group{display:grid;grid-template-columns:var(--toggle-width) 1fr;column-gap:var(--space-24);margin-top:var(--space-24)}.group-heading{grid-column:1 / -1;display:flex;align-items:baseline;gap:var(--space-16);margin-bottom:var(--space-12)}.group-heading h3{font-family:var(--font-ui);font-size:var(--type-ui-size)}.group-index{width:var(--toggle-width);color:var(--tx-muted);font-size:var(--type-small-size)}.rows{grid-column:2;display:grid;gap:var(--space-8)}
+.chapter{display:grid;grid-template-columns:minmax(0,1fr) var(--figure-height);gap:var(--space-24);text-align:left;justify-content:stretch;width:var(--full);padding:var(--space-20);border:var(--line-thin) solid var(--line-subtle);border-radius:var(--radius-md);background:var(--fill-surface)}.chapter-name{display:block}.chapter small{display:block}.chapter .gauge{height:var(--thin-bar);margin-bottom:var(--zero)}.theory{color:var(--tx-muted);font-size:var(--type-small-size)}.lock-marker{display:inline-block;width:var(--space-16);height:var(--space-4);background:var(--fill-lock);border-radius:var(--radius-sm);margin-right:var(--space-8)}.chapter.disabled{background:var(--fill-disabled)}footer{margin-top:var(--space-48);border-top:var(--line-thin) solid var(--line-subtle);padding-top:var(--space-24)}
+.landscape .screen{width:var(--ipad-width);min-height:var(--ipad-height);padding-left:var(--space-40);padding-right:var(--space-40)}.touch button{min-height:var(--touch-control)}.landscape header{gap:var(--space-16)}.landscape .group{grid-template-columns:var(--space-40) 1fr}.landscape .group-index{width:var(--space-40)}.landscape .chapter{grid-template-columns:minmax(0,1fr) var(--figure-height);gap:var(--space-16)}
+.portrait .screen{width:var(--ipad-height);min-height:var(--ipad-width);padding-left:var(--space-32);padding-right:var(--space-32)}.portrait header{flex-wrap:wrap;gap:var(--space-8);padding:var(--space-20) var(--zero)}.portrait nav{order:3;width:var(--full);justify-content:space-between}.portrait .hero{grid-template-columns:1fr;gap:var(--space-24)}.portrait .summary{border-top:var(--line-thin) solid var(--line-subtle);padding-top:var(--space-24)}.portrait .actions{grid-template-columns:1fr}.portrait .action-buttons button{flex:var(--flex-one)}.portrait .utility{display:grid;grid-template-columns:var(--two-columns)}.portrait .utility .topics{margin-left:var(--zero)}.portrait .banks{display:grid;grid-template-columns:var(--two-columns)}.portrait .banks>.label{grid-column:1 / -1}.portrait .group{display:block}.portrait .group-index{width:var(--space-32)}.portrait .chapter{grid-template-columns:minmax(0,1fr) var(--figure-height);gap:var(--space-12)}.portrait .paper-title{align-items:flex-start;gap:var(--space-16)}
+/* Warm composition; inherited component geometry above remains unchanged. */
+body{position:relative;isolation:isolate}.screen{position:relative}
+.paint{position:absolute;top:0;left:0;width:1440px;height:440px;z-index:-1;overflow:hidden;pointer-events:none}
+.paint img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.paint::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--clear) 65%,var(--bg) 100%),linear-gradient(to right,var(--hero-scrim) 0%,var(--hero-scrim) 50%,var(--clear) 80%)}
+header{position:relative;background:var(--clear);border-bottom-color:var(--hero-gold)}
+header::after{content:"";position:absolute;width:8px;height:8px;left:calc(50% - 4px);bottom:-4px;transform:rotate(45deg);background:var(--hero-gold)}
+.wordmark{color:var(--hero-gold)}nav button{background:var(--clear);border-color:var(--clear);color:var(--hero-muted)}
+nav [aria-current]{color:var(--hero-ink);border-bottom-color:var(--hero-gold)}nav button:hover,nav button:active{background:var(--clear);color:var(--hero-ink)}
+.hero{width:660px;grid-template-columns:1fr;gap:16px;padding:16px;background:var(--clear);color:var(--hero-ink);margin-bottom:32px}
+.hero .muted,.hero small{color:var(--hero-muted)}.hero .number{color:var(--hero-gold)}.hero p{margin-top:8px}.hero .summary p{margin-top:0}
+.hero .gauge{background:var(--hero-track)}.hero .gauge span{background:var(--hero-gold)}
+.subject-sign{display:flex;align-items:center;gap:20px}.subject-sign img{flex:0 0 88px}
+.gauge span{background:var(--fill-progress)}
+button,.quiet,.chapter{border-color:var(--line-control)}.primary{border-color:var(--tx-on-brand)}
+button:disabled,.chapter.disabled{border-color:var(--line-control)}
+.primary:hover{color:var(--tx-on-brand)}.primary:active{color:var(--tx-on-brand)}
+.sources{border-color:var(--line-subtle)}.paper-title{position:relative;border-bottom:0;padding-bottom:24px;margin-bottom:12px}
+.paper-title::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:16px;background-image:url(svg/meander.svg);background-repeat:repeat-x;background-position:left center;background-size:32px 16px}
+.paper-title small,.group-index{color:var(--tx-accent)}
+.group{border-top:var(--line-thin) solid var(--line-subtle);padding-top:24px;margin-top:24px}.group-heading{margin-bottom:12px}
+.chapter{grid-template-columns:36px minmax(0,1fr) 180px;gap:16px;align-items:center}
+.chapter-lamp{width:36px;height:36px}.chapter.finished{background:var(--fill-finished)}.chapter.finished:hover{background:var(--fill-hover)}
+.chapter.disabled{grid-template-columns:minmax(0,1fr) 180px}
+.lamp-legend{display:flex;gap:24px;flex-wrap:wrap;margin:12px 0;color:var(--tx-muted);font-size:var(--type-small-size)}
+.lamp-legend>span{display:inline-flex;gap:8px;align-items:center}.lamp-legend img{width:36px;height:36px}
+.landscape .paint{width:1180px;height:420px}.landscape .hero{width:560px}
+.landscape .chapter{grid-template-columns:36px minmax(0,1fr) 180px}
+.landscape .chapter.disabled{grid-template-columns:minmax(0,1fr) 180px}
+.touch button{min-height:48px;min-width:44px}
+.portrait .paint{width:820px;height:690px}.portrait .paint img{object-position:66% 50%}
+.portrait header{padding-top:12px;padding-bottom:12px}.portrait .back-actions{margin-top:12px}
+.portrait .hero{width:100%;margin-top:360px;gap:16px}.portrait .summary{padding-top:16px;border-top-color:var(--hero-gold)}
+.portrait .chapter{grid-template-columns:36px minmax(0,1fr) 180px;gap:12px}.portrait .chapter.disabled{grid-template-columns:minmax(0,1fr) 180px}
+
+/* Portrait header remains above the ship; its scrim tapers before the sail. */
+.portrait .paint::after{background:linear-gradient(to bottom,var(--hero-scrim) 0%,var(--hero-scrim) 20%,var(--clear) 29%,var(--clear) 65%,var(--bg) 80%)}
+"""Offline static review specimens; all question copy comes from the JSON."""
+from pathlib import Path
+import html
+import json
+import re
+
+BASE = Path(__file__).resolve().parent
+PAGES = {
+    'laptop-unanswered': ('laptop', 'unanswered', 'dark'),
+    'laptop-answered': ('laptop', 'answered', 'dark'),
+    'laptop-exam': ('laptop', 'exam', 'dark'),
+    'laptop-light': ('laptop', 'unanswered', 'light'),
+    'ipad-land-unanswered': ('landscape touch', 'unanswered', 'dark'),
+    'ipad-land-answered': ('landscape touch', 'answered', 'dark'),
+    'ipad-port-unanswered': ('portrait touch', 'unanswered', 'dark'),
+    'ipad-port-answered': ('portrait touch', 'answered', 'dark'),
+}
+esc = html.escape
+
+def inline(text):
+    text = esc(text)
+    text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
+    text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
+    return re.sub(r'\*([^*]+)\*', r'<em>\1</em>', text)
+
+def markdown(text):
+    blocks = []
+    for block in text.split('\n\n'):
+        if block.startswith('|'):
+            rows = block.splitlines()
+            cells = lambda row: [inline(c.strip()) for c in row.strip('|').split('|')]
+            head = ''.join('<th scope="col">'+c+'</th>' for c in cells(rows[0]))
+            body = ''.join('<tr>'+''.join('<td>'+c+'</td>' for c in cells(row))+'</tr>' for row in rows[2:])
+            blocks.append('<table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table>')
+        else:
+            blocks.append('<p>'+inline(block)+'</p>')
+    return ''.join(blocks)
+
+def button(label, control, cls='', attrs=''):
+    return f'<button type="button" class="{cls}" data-control="{control}" {attrs}>{label}</button>'
+
+def icon(kind):
+    paths = {'verdict': '<circle cx="12" cy="12" r="9"></circle><path d="M12 7v6m0 3v1"></path>',
+             'explain': '<path d="M4 14h16l-3 5H7zM16 14l4-3M11 11c-3-3 2-4 1-8 4 4 4 6 1 8"></path>'}
+    return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+paths[kind]+'</svg>'
+
+def build(name, layout, state, theme, q):
+    answered = state == 'answered'
+    exam = state == 'exam'
+    # Deterministic wrong specimen; never alter the supplied answer index.
+    wrong = next(i for i in range(len(q['options'])) if i != q['answer'])
+    nav = ''.join(button(label, 'nav-'+key, attrs='aria-current="page"' if key=='subjects' else '') for key,label in [('home','Home'),('subjects','Subjects'),('mock','Mock exams'),('review','Review')])
+    header = f'<header><span class="wordmark">HEROPHILUS</span><nav aria-label="Main">{nav}</nav>{button("Review due&nbsp; 38", "review-due", "due")}</header>'
+    head = f'<div class="reading-head"><span>{esc("Maculopapular exanthems")}</span>{button("8 / 20", "jump", attrs="title=\"Jump to a question (J)\"")}'
+    if exam:
+        head += '<span class="exam-clock" title="Time left in this paper">12:40</span>'
+    head += '</div>'
+    stem = esc(q['stem'])
+    if answered:
+        phrase = '3 day history of cough and fever'
+        assert phrase in q['stem']
+        stem = stem.replace(phrase, '<mark>'+phrase+'</mark>', 1)
+    pens = ''.join(button('', 'pen-'+key, 'pen '+key, f'title="{label} highlighter" aria-label="{label} highlighter"') for key,label in [('yellow','Yellow'),('green','Green'),('pink','Pink'),('blue','Blue')])
+    marker = '<div class="marker"><span>Marker</span>'+pens+button('âŒ«','eraser',attrs='title="Eraser" aria-label="Eraser"')
+    if answered:
+        marker += button('Clear all', 'clear')
+    marker += '<span class="hint">Pick a colour to start</span></div>'
+    notice = '<div class="two-right">Two sources mark different answers here. Both count as right â€” read the explanation.</div>' if q.get('alsoRight') else ''
+    figure = f'<figure><img src="ref/{esc(q["image"])}.jpg" alt="{esc(q["imgAlt"])}" width="270" height="345"></figure>'
+    options = '<div class="options" aria-label="Answer options">'
+    for i, option in enumerate(q['options']):
+        cls = 'option'
+        status = ''
+        if answered and i == q['answer']:
+            cls += ' correct'; status = '<span class="result">âœ“ Correct answer</span>'
+        elif answered and i == wrong:
+            cls += ' wrong'; status = '<span class="result">Ã— Your answer Â· Wrong</span>'
+        elif not answered and i == 4:
+            cls += ' struck'
+        options += f'<div class="{cls}">'+button(f'<span class="letter">{chr(65+i)}</span><span class="option-text">{esc(option)}</span>{status}',f'option-{i}','option-answer','disabled' if answered else 'aria-pressed="false"')
+        if not answered:
+            label = 'Restore option' if i==4 else 'Strike out option'
+            options += button('<span aria-hidden="true">â€”</span>', f'strike-{i}', 'strike', f'aria-label="{label}" title="{label}" aria-pressed="{str(i==4).lower()}"')
+        options += '</div>'
+    options += '</div>'
+    explanation = ''
+    if answered:
+        explanation = f'<p class="verdict">{icon("verdict")}Not quite â€” the answer is {chr(65+q["answer"])}</p><section class="confidence"><p>How sure were you? This sets when it comes back.</p><div class="row">'+''.join(button(label,'confidence-'+str(i)) for i,label in enumerate(('Guessed','Unsure','Confident')))+'</div></section>'
+        explanation += '<details class="explanation" open><summary data-control="explanation">'+icon('explain')+'Explain this answer<span aria-hidden="true"> â–¾</span></summary><div id="explanation-copy">'+markdown(q['explanation'])+'</div><section class="objective"><h2>Educational objective</h2>'+markdown(q['objective'])+'</section></details>'
+        explanation += '<div class="foot">'+button('Write a note on this','note')+button('Something wrong here?','report')+'</div>'
+    if exam:
+        primary = button('Next â†’','next','primary')
+        secondary = button('â†','previous',attrs='aria-label="Previous question"')+button('Flag','flag')+'<span>13 unanswered</span>'+button('Hand in','hand-in')
+    elif answered:
+        primary = button('Next â†’','next','primary')
+        secondary = button('Flag','flag')+button('â†','previous',attrs='aria-label="Previous question"')
+    else:
+        primary = button('Check answer','check','primary','disabled')
+        secondary = button('Flag','flag')+button('â†','previous',attrs='aria-label="Previous question"')+button('Skip â†’','skip')
+    actions = f'<aside class="actions" aria-label="Question actions"><div>{primary}</div><div class="secondary">{secondary}</div></aside>'
+    bank_labels = {'house': ('House','house'), 'selfassess': ('Self assessment','self')}
+    tags = ''.join(f'<span class="tag {bank_labels[key][1]}">{bank_labels[key][0]}</span>' for key in [q['bank']]+q.get('alsoIn',[]))
+    tools = '<div class="tools">'+button('â†','back',attrs='aria-label="Back to Pediatrics"')+f'<span class="tag">{esc("Maculopapular exanthems")}</span>{tags}<span class="source">{esc(q["source"])}</span></div>'
+    return f'<!doctype html>\n<html lang="en" data-theme="{theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Herophilus Â· Question 8 Â· {state}</title><link rel="stylesheet" href="../../system/tokens.css"><link rel="stylesheet" href="tokens-marble.css"><link rel="stylesheet" href="question.css"></head><body class="{layout}" data-state="{state}"><div class="screen">{header}<main>{head}<div class="question-layout"><article><div class="stem" id="stem">{stem}</div>{marker}{notice}{figure}{options}{explanation}</article>{actions}{tools}</div></main></div></body></html>\n'
+
+def main():
+    q = json.loads((BASE/'ref/sample-question.json').read_text(encoding='utf-8-sig'))
+    assert type(q['answer']) is int and 0 <= q['answer'] < len(q['options'])
+    for name, (layout,state,theme) in PAGES.items():
+        (BASE/(name+'.html')).write_text(build(name,layout,state,theme,q),encoding='utf-8')
+    print('Built eight static question specimens from sample-question.json.')
+
+if __name__ == '__main__':
+    main()
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath 'progress/redesign-2026-12/screens/exam/ref'; "'$s=Get-Content -LiteralPath '"'progress/redesign-2026-12/screens/exam/ref/quiz.js' -Encoding UTF8; "'$s[1180..1315]' in D:\claude os\Medical school\Herophilus
+ succeeded in 29ms:
+    });
+  });
+  p.innerHTML=h;
+}
+function resetDeck(){
+  const n=deckAll().length;
+  showModal(`<h3>Empty the review deck?</h3>
+   <p>All ${n} question${n===1?'':'s'} leave the deck. Your answers, scores and progress are kept. A question comes back only if you get it wrong again, or mark it as a guess or as unsure. This cannot be undone.</p>
+   <div class="modal-actions">
+     <button class="btn sec" onclick="closeModal()">Cancel</button>
+     <button class="btn" style="background:var(--bad);border-color:var(--bad)" onclick="doResetDeck()">Empty it</button>
+   </div>`);
+}
+function doResetDeck(){
+  /* ponytail: srs is cleared on this device only; another device's old timings can
+     return through sync. Harmless — inDeck ignores a question older than the stamp. */
+  S.deckResetAt=Date.now();S.srs={};
+  save();closeModal();render();toast('Review deck emptied');
+}
+function daysUntil(iso){return Math.max(Math.ceil((new Date(iso)-new Date(todayISO()))/86400000),0)}
+
+function vFlagged(p){
+  const f=QUESTIONS.filter(q=>S.flags[q.id]);
+  let h=`<div class="eyebrow" style="background:var(--gold);color:var(--on-accent)">Marked by you</div><h1>${ico('laurel',26)} Flagged</h1>
+  <p class="page-sub">Anything you wanted to come back to, right or wrong.</p>`;
+  if(!f.length){
+    h+=`<div class="empty"><div class="big">${ico('laurel',46)}</div><h3>No flags yet</h3><p>Hit the flag button on any question — or press <b>F</b> — to park it here.</p></div>`;
+  }else{
+    activeModules().forEach(m=>{
+      const fm=f.filter(q=>q.module===m.id);
+      if(!fm.length)return;
+      h+=`<div class="grouphdr">${ico(m.icon,15)} ${m.name} — ${fm.length}</div>
+      <div class="filterbar"><button class="chip on" style="--c:${m.hex}" onclick="startQuiz(${JSON.stringify(fm.map(q=>q.id)).replace(/"/g,'&quot;')},'${m.name} — flagged')">${ico('play')} Practise ${fm.length}</button></div>`;
+      fm.forEach(q=>{
+        h+=`<button class="ch-row" onclick="startQuiz(['${q.id}'],'Flagged')">
+          <span class="ch-dot" style="background:var(--gold)"></span>
+          <span class="ch-name" style="font-size:13.2px;font-weight:600">${esc(q.stem.slice(0,100))}…</span>
+          <span class="ch-count">${esc(chapterName(q.chapter))}</span></button>`;
+      });
+    });
+  }
+  p.innerHTML=h;
+}
+
+/* ============ MOCK — CHANGE 3: by module ============ */
+let mockMods={},mockChOff={},pracChOff={},revModOff={},revChOff={},mockBankOff={},mockOpen={};
+/* Free-text cases stay out of a paper. They reveal themselves through vCase's
+   own path, which exam mode does not intercept, so one in the pool would be a
+   hole in the no-peeking promise. Both the pool and the counts beside the
+   module chips have to use this, or the chip promises questions the paper
+   will not contain. The mock has its own source picker, separate from the
+   module-page filter. */
+function mockable(q){ return q.type!=='case' }
+function mockPool(){return QUESTIONS.filter(q=>mockMods[q.module]&&mockable(q)&&!mockChOff[q.chapter]&&banksOf(q).some(b=>!mockBankOff[q.module+'|'+b]))}
+function mockGroup(id,i,on,mode){
+  const m=MODULES.find(x=>x.id===id),mq=mode==='prac'?qsInModule(id):mode==='rev'?deckAll().filter(q=>q.module===id):QUESTIONS.filter(q=>q.module===id&&mockable(q)),off=mode==='prac'?pracChOff:mode==='rev'?revChOff:mockChOff;
+  m.groups[i].chapters.filter(c=>mq.some(q=>q.chapter===c[0])).forEach(c=>{if(on)delete off[c[0]];else off[c[0]]=true});
+}
+function mockAdjust(id,mode){
+  const m=MODULES.find(x=>x.id===id),mq=mode==='prac'?qsInModule(id):mode==='rev'?deckAll().filter(q=>q.module===id):QUESTIONS.filter(q=>q.module===id&&mockable(q)),off=mode==='prac'?pracChOff:mode==='rev'?revChOff:mockChOff,offName=mode==='prac'?'pracChOff':mode==='rev'?'revChOff':'mockChOff',openPre=mode==='prac'?'prac|':mode==='rev'?'rev|':'',modeArg=mode?`,'${mode}'`:'';
+  if(!m)return;
+  const banks=mode==='prac'?[]:BANKS.filter(b=>mq.some(q=>banksOf(q).indexOf(b.id)>=0));
+  let h=`<div class="mock-modal"><div class="mockhead"><h3>${ico(m.icon,19)} ${m.name}</h3><button class="btn go" onclick="closeModal();render()">Done</button></div>`;
+  if(!mode&&(banks.length>1||banks.some(b=>mockBankOff[id+'|'+b.id])))h+=`<div class="bankbar"><span class="bank-lbl">Sources</span>${banks.map(b=>{
+    const on=!mockBankOff[id+'|'+b.id],n=mq.filter(q=>banksOf(q).indexOf(b.id)>=0).length;
+    return `<button class="bankchip ${on?'on':''}" style="--bk:${b.hex}" onclick="if(mockBankOff['${id}|${b.id}'])delete mockBankOff['${id}|${b.id}'];else mockBankOff['${id}|${b.id}']=true;mockAdjust('${id}');render()" aria-pressed="${on}"><span class="banklabel">${b.name}</span><span class="bankn">${n}</span></button>`;
+  }).join('')}</div>`;
+  h+=`<div class="mocktopics"><div class="mocktopicbar"><span class="bank-lbl">Topics</span><button class="chip" style="--c:${m.hex}" onclick="MODULES.find(x=>x.id==='${id}').groups.forEach(g=>g.chapters.forEach(c=>delete ${offName}[c[0]]));mockAdjust('${id}'${modeArg});render()">All</button><button class="chip" style="--c:${m.hex}" onclick="MODULES.find(x=>x.id==='${id}').groups.forEach(g=>g.chapters.forEach(c=>${offName}[c[0]]=true));mockAdjust('${id}'${modeArg});render()">None</button></div>`;
+  m.groups.forEach((g,i)=>{
+    const gc=g.chapters.filter(c=>mq.some(q=>q.chapter===c[0]));
+    if(!gc.length)return;
+    const on=gc.filter(c=>!off[c[0]]).length,pressed=on===gc.length?'true':on?'mixed':'false',open=mockOpen[openPre+id+'|'+i];
+    h+=`<div class="mocktopic"><div class="mocktopicrow"><button class="chip ${on?'on':''}" style="--c:${m.hex}" aria-pressed="${pressed}" onclick="mockGroup('${id}',${i},${on!==gc.length}${modeArg});mockAdjust('${id}'${modeArg});render()"><span class="chiplabel">${g.name}</span> <span style="opacity:.7">${gc.reduce((n,c)=>n+mq.filter(q=>q.chapter===c[0]).length,0)}</span></button>${gc.length>1?`<button class="mockmore" aria-label="${open?'Hide':'Show'} ${g.name} topics" onclick="mockOpen['${openPre+id+'|'+i}']=!mockOpen['${openPre+id+'|'+i}'];mockAdjust('${id}'${modeArg});render()">›</button>`:''}</div>`;
+    if(open&&gc.length>1)h+=`<div class="filterbar mockchapters">${gc.map(c=>{
+      const n=mq.filter(q=>q.chapter===c[0]).length,on=!off[c[0]];
+      return `<button class="chip ${on?'on':''}" style="--c:${m.hex}" aria-pressed="${on}" onclick="if(${offName}['${c[0]}'])delete ${offName}['${c[0]}'];else ${offName}['${c[0]}']=true;mockAdjust('${id}'${modeArg});render()"><span class="chiplabel">${c[1]}</span> <span style="opacity:.7">${n}</span></button>`;
+    }).join('')}</div>`;
+    h+=`</div>`;
+  });
+  showModal(h+`</div>`);
+}
+function vMock(p){
+  activeModules().forEach(m=>{if(mockMods[m.id]===undefined)mockMods[m.id]=QUESTIONS.filter(q=>q.module===m.id&&mockable(q)).length>0});
+  const pool=mockPool();
+  let h=`<div class="eyebrow" style="background:var(--neuro)">Exam conditions</div><h1>${ico('amphora',26)} Mock exam</h1>
+  <p class="page-sub">Pick your modules and a length. Tap a subject line to choose its chapters and sources. Random order, a clock you can see, and no explanations until you hand the paper in. Anything left blank counts as wrong.</p>
+  <h2>1 · Choose modules</h2><div class="filterbar">`;
+  openModules().forEach(m=>{
+    const mq=QUESTIONS.filter(q=>q.module===m.id&&mockable(q)),n=mq.length;
+    const cs=m.groups.reduce((a,g)=>a.concat(g.chapters.filter(c=>mq.some(q=>q.chapter===c[0]))),[]);
+    const on=cs.filter(c=>!mockChOff[c[0]]).length,banks=BANKS.filter(b=>mq.some(q=>banksOf(q).indexOf(b.id)>=0)),live=banks.filter(b=>!mockBankOff[m.id+'|'+b.id]).length;
+    const summary=on===cs.length&&live===banks.length?'All chapters · all sources ›':`${on} of ${cs.length} chapters${live===banks.length?'':` · ${live} of ${banks.length} sources`} ›`;
+    h+=`<div class="mocksubject"><button class="chip ${mockMods[m.id]&&n?'on':''}" style="--c:${m.hex};${n?'':'opacity:.4'}" aria-pressed="${!!(mockMods[m.id]&&n)}"
+      ${n?`onclick="mockMods['${m.id}']=!mockMods['${m.id}'];render()"`:'disabled'}>
+      ${ico(m.icon,15)} ${m.name} <span style="opacity:.7">${n}</span></button>${mockMods[m.id]&&n?`<button class="mockadjust" onclick="mockAdjust('${m.id}')">${summary}</button>`:''}</div>`;
+  });
+  h+=`</div>`;
+  h+=`<h2>2 · Choose length</h2>`;
+  if(!pool.length){
+    const mods=QUESTIONS.some(q=>mockMods[q.module]&&mockable(q));
+    const ch=QUESTIONS.some(q=>mockMods[q.module]&&mockable(q)&&!mockChOff[q.chapter]);
+    const title=!mods?'No module picked':!ch?'No chapter picked':'No source picked';
+    const text=!mods?'Pick at least one module above that has questions loaded.':!ch?'Tap the line under a subject and pick at least one chapter.':'Tap the line under a subject and pick at least one source.';
+    h+=`<div class="empty"><div class="big">${ico('amphora',46)}</div><h3>${title}</h3><p>${text}</p></div>`;
+  }else{
+    h+=`<p class="page-sub" style="margin-bottom:14px">${pool.length} question${pool.length===1?'':'s'} in the selected pool.</p><div class="grid g3" style="max-width:780px">`;
+    [10,20,40].forEach(n=>{
+      const ok=pool.length>=n;
+      h+=`<button class="card" ${ok?`onclick="runMock(${n})"`:'disabled'} style="--c:rgba(109,76,125,.4)">
+        <div class="mod-top"><span class="mod-ic" style="background:var(--neuro)">${ico('clepsydra',22)}</span><span class="mod-name">${n} questions</span></div>
+        <div class="mod-meta">${examMins(n)} minutes on the clock${ok?'':' · pool too small'}</div></button>`;
+    });
+    if(pool.length<40)h+=`<button class="card" onclick="runMock(${pool.length})" style="--c:rgba(109,76,125,.4)">
+      <div class="mod-top"><span class="mod-ic" style="background:var(--gold);color:var(--on-accent)">${ico('target',22)}</span><span class="mod-name">All ${pool.length}</span></div>
+      <div class="mod-meta">${examMins(pool.length)} minutes on the clock</div></button>`;
+    h+=`</div>`;
+  }
+  p.innerHTML=h;
+}
+/* 72 seconds a question. The card said "~1.2 minutes each" long before there
+   was a clock to hold it to; keeping the same figure means the length the
+   student has been choosing all along is the length they now get. */
+function examMins(n){ return Math.max(1,Math.round(n*1.2)) }
+function runMock(n){
+  if(hasSavedMock()){offerMockResume();return}
+  if(hasStoredMock()){
+    toast('A saved paper belongs to another semester. Switch back to resume or discard it before starting another.');
+    return;
+  }
+  const pool=mockPool().slice();
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const mins=examMins(n);
+  startQuiz(pool.slice(0,n).map(q=>q.id),'Mock exam',null,null,
+    {end:Date.now()+mins*60000,mins:mins,picked:{},done:false});
+}
+
+
+
+
+codex
+AGENTS.md loaded — Herophilus
+
+Stopped at a missing-data blocker, as rule 9 requires.
+
+`ref/sample-data.json` has no Pediatrics topic groups, group membership, group question counts, or chapter-level mockable counts. `mockAdjust` needs these to build the required topics sheet. The `weakChapters` totals cannot safely substitute for mockable counts.
+
+Please supply those fields in `ref/sample-data.json`. I haven’t changed any files, rendered pages, or accessed `app/`.
+tokens used
+38,345
+AGENTS.md loaded — Herophilus
+
+Stopped at a missing-data blocker, as rule 9 requires.
+
+`ref/sample-data.json` has no Pediatrics topic groups, group membership, group question counts, or chapter-level mockable counts. `mockAdjust` needs these to build the required topics sheet. The `weakChapters` totals cannot safely substitute for mockable counts.
+
+Please supply those fields in `ref/sample-data.json`. I haven’t changed any files, rendered pages, or accessed `app/`.

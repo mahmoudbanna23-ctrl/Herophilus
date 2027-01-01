@@ -1,0 +1,1998 @@
+{
+  "note": "Names, stems, banks and pool sizes are real (read from app/data). Scores, due dates and answer counts are specimen numbers for the mock-up.",
+  "modules": [
+    {
+      "id": "ent",
+      "name": "ENT",
+      "hex": "#b4472f",
+      "icon": "ear",
+      "mockable": 2240,
+      "chaptersWithQuestions": 30,
+      "banks": [
+        {
+          "id": "endpoint",
+          "name": "Endpoint",
+          "n": 615
+        },
+        {
+          "id": "house",
+          "name": "House",
+          "n": 779
+        },
+        {
+          "id": "gradegain",
+          "name": "Grade Gain",
+          "n": 1101
+        }
+      ]
+    },
+    {
+      "id": "ophtho",
+      "name": "Ophthalmology",
+      "hex": "#5c7a52",
+      "icon": "eye",
+      "mockable": 1853,
+      "chaptersWithQuestions": 37,
+      "banks": [
+        {
+          "id": "endpoint",
+          "name": "Endpoint",
+          "n": 580
+        },
+        {
+          "id": "house",
+          "name": "House",
+          "n": 560
+        },
+        {
+          "id": "gradegain",
+          "name": "Grade Gain",
+          "n": 1038
+        }
+      ]
+    },
+    {
+      "id": "neuropsych",
+      "name": "Neuropsychiatry",
+      "hex": "#6d4c7d",
+      "icon": "brain",
+      "mockable": 1047,
+      "chaptersWithQuestions": 35,
+      "banks": [
+        {
+          "id": "endpoint",
+          "name": "Endpoint",
+          "n": 600
+        },
+        {
+          "id": "gradegain",
+          "name": "Grade Gain",
+          "n": 493
+        }
+      ]
+    },
+    {
+      "id": "pediatrics",
+      "name": "Pediatrics",
+      "hex": "#2e5f8a",
+      "icon": "teddy",
+      "mockable": 1897,
+      "chaptersWithQuestions": 52,
+      "banks": [
+        {
+          "id": "endpoint",
+          "name": "Endpoint",
+          "n": 1304
+        },
+        {
+          "id": "house",
+          "name": "House",
+          "n": 393
+        },
+        {
+          "id": "selfassess",
+          "name": "Self assessment",
+          "n": 880
+        }
+      ]
+    }
+  ],
+  "banks": [
+    {
+      "id": "endpoint",
+      "name": "Endpoint"
+    },
+    {
+      "id": "house",
+      "name": "House"
+    },
+    {
+      "id": "gradegain",
+      "name": "Grade Gain"
+    },
+    {
+      "id": "selfassess",
+      "name": "Self assessment"
+    }
+  ],
+  "resultsWrong": [
+    {
+      "id": "pedhd-inf-8",
+      "stem": "Harry, aged 21 months, presents with a 3 day history of cough and fever and is very miserable and feeding poorly. Examination reveals conjunctivitis and the widespread rash shown. Which of the following is the organism that is most likely to be the causative agent in this clinical scenario?",
+      "chapter": "infection-rash",
+      "chapterName": "Maculopapular exanthems",
+      "module": "pediatrics"
+    },
+    {
+      "id": "pedhd-inf-9",
+      "stem": "Maryam, a 10-month-old infant, is brought to her general practitioner. She has had an intermittent fever for 1 day and has a runny nose. Her mother is concerned as her appetite is reduced, but she is still drinking. She is generally miserable when febrile. On examination she has a temperature of 37.9°C, a runny nose and a fine macular rash, mainly on her trunk. Which of the following is the organism that is most likely to be the causative agent in this clinical scenario?",
+      "chapter": "infection-rash",
+      "chapterName": "Maculopapular exanthems",
+      "module": "pediatrics"
+    },
+    {
+      "id": "pedhd-inf-10",
+      "stem": "Jennifer, aged 12 years, developed a severe sore throat and lethargy. Amoxicillin was prescribed. The next day she developed the florid maculopapular rash shown. Which of the following is the organism that is most likely to be the causative agent in this clinical scenario?",
+      "chapter": "infection-rash",
+      "chapterName": "Maculopapular exanthems",
+      "module": "pediatrics"
+    },
+    {
+      "id": "pedhd-inf-12",
+      "stem": "Katie is 6 years old. She missed a few days of school as she had a fever and was generally lethargic. Now she has a temperature of 38.3°C and has a marked erythematous rash on her cheeks. Which of the following is the organism that is most likely to be the causative agent in this clinical scenario?",
+      "chapter": "infection-rash",
+      "chapterName": "Maculopapular exanthems",
+      "module": "pediatrics"
+    }
+  ],
+  "deck": {
+    "pediatrics": [
+      {
+        "id": "pedhd-devp-4",
+        "stem": "Fortuna is an 8-month-old black African girl who was born at term. She is seen in the paediatric outpatient department. She can roll over. She does not crawl. She can say ‘dada’, but says it to everyone not just her father. She reaches out and grasps objects with her left hand but not with her right, and puts objects in her mouth. She smiles, but is not able to wave bye-bye. Which aspect of her development is of most concern?",
+        "chapter": "dev-problems",
+        "chapterName": "Developmental delay and disability",
+        "module": "pediatrics"
+      },
+      {
+        "id": "pedhd-devp-5",
+        "stem": "Gloria is a 19-month-old girl who presents to you in primary care. Her health visitor is concerned because she is still only babbling and says no distinct words. She is able to walk, scribbles with crayons and feeds herself with a spoon. What is the most appropriate first action?",
+        "chapter": "dev-problems",
+        "chapterName": "Developmental delay and disability",
+        "module": "pediatrics"
+      },
+      {
+        "id": "pedhd-devp-6",
+        "stem": "Jenny is an 8-week-old girl who was born preterm at 35 weeks' gestation. She is seen by her general practitioner for her surveillance review. Her mother is concerned that she does not smile. Her gross motor development appears to be normal and she startles to loud noises. However, she will not follow a face or a colourful ball. The appearance of one of her eyes is shown in the opposite figure. The other eye has a similar appearance. She has no other medical problems. What is the likely underlying diagnosis?",
+        "chapter": "dev-problems",
+        "chapterName": "Developmental delay and disability",
+        "module": "pediatrics"
+      },
+      {
+        "id": "pedhd-acc-1",
+        "stem": "What is the most common cause of death in children aged 1 year to 14 years in the UK?",
+        "chapter": "accidents",
+        "chapterName": "Accidents and poisoning",
+        "module": "pediatrics"
+      },
+      {
+        "id": "pedhd-acc-4",
+        "stem": "A 14-year-old girl self-presents to her local emergency department with a history of deliberate self-poisoning following an argument with her boyfriend. She agrees to blood tests which reveal high paracetamol blood levels necessitating treatment. Which is the appropriate treatment for this teenager?",
+        "chapter": "accidents",
+        "chapterName": "Accidents and poisoning",
+        "module": "pediatrics"
+      }
+    ],
+    "ent": [
+      {
+        "id": "enthd-ear-1",
+        "stem": "Which of the following middle ear walls harbors the **tensor tympani** muscle?",
+        "chapter": "ent-earanat",
+        "chapterName": "Anatomy and function of the ear",
+        "module": "ent"
+      },
+      {
+        "id": "enthd-ear-2",
+        "stem": "Which of the following structures of the inner ear is responsible for **producing endolymph**?",
+        "chapter": "ent-earanat",
+        "chapterName": "Anatomy and function of the ear",
+        "module": "ent"
+      },
+      {
+        "id": "entep-ear-51",
+        "stem": "Which of the following statements is considered true regarding the **infantile larynx**?",
+        "chapter": "ent-pharanat",
+        "chapterName": "Anatomy of pharynx and larynx",
+        "module": "ent"
+      },
+      {
+        "id": "entep-throat-9",
+        "stem": "Which muscle is **NOT affected by paralysis of the recurrent laryngeal nerve**?",
+        "chapter": "ent-pharanat",
+        "chapterName": "Anatomy of pharynx and larynx",
+        "module": "ent"
+      }
+    ]
+  },
+  "weakChapters": [
+    {
+      "id": "normal-dev",
+      "name": "Normal Development",
+      "module": "Pediatrics",
+      "total": 55
+    },
+    {
+      "id": "dev-problems",
+      "name": "Developmental delay and disability",
+      "module": "Pediatrics",
+      "total": 35
+    },
+    {
+      "id": "emergencies",
+      "name": "Pediatric emergencies",
+      "module": "Pediatrics",
+      "total": 103
+    },
+    {
+      "id": "accidents",
+      "name": "Accidents and poisoning",
+      "module": "Pediatrics",
+      "total": 37
+    },
+    {
+      "id": "ent-earanat",
+      "name": "Anatomy and function of the ear",
+      "module": "ENT",
+      "total": 66
+    },
+    {
+      "id": "ent-noseanat",
+      "name": "Anatomy of the nose",
+      "module": "ENT",
+      "total": 84
+    },
+    {
+      "id": "ent-pharanat",
+      "name": "Anatomy of pharynx and larynx",
+      "module": "ENT",
+      "total": 63
+    }
+  ],
+  "groups": {
+    "ent": [
+      {
+        "name": "Ear",
+        "chapters": [
+          {
+            "id": "ent-earanat",
+            "name": "Anatomy and function of the ear",
+            "mockable": 66,
+            "banks": {
+              "endpoint": 25,
+              "house": 22,
+              "gradegain": 23
+            }
+          },
+          {
+            "id": "ent-aom",
+            "name": "Acute otitis media and effusion",
+            "mockable": 117,
+            "banks": {
+              "endpoint": 58,
+              "house": 28,
+              "gradegain": 38
+            }
+          },
+          {
+            "id": "ent-csom",
+            "name": "CSOM and complications",
+            "mockable": 115,
+            "banks": {
+              "endpoint": 48,
+              "house": 39,
+              "gradegain": 38
+            }
+          },
+          {
+            "id": "ent-facial",
+            "name": "Facial nerve paralysis",
+            "mockable": 84,
+            "banks": {
+              "endpoint": 26,
+              "house": 29,
+              "gradegain": 35
+            }
+          },
+          {
+            "id": "ent-hearing",
+            "name": "Hearing loss, tinnitus",
+            "mockable": 68,
+            "banks": {
+              "endpoint": 34,
+              "house": 24,
+              "gradegain": 21
+            }
+          },
+          {
+            "id": "ent-otalgia",
+            "name": "Otalgia",
+            "mockable": 78,
+            "banks": {
+              "endpoint": 30,
+              "house": 26,
+              "gradegain": 27
+            }
+          },
+          {
+            "id": "ent-otorrhea",
+            "name": "Otorrhea",
+            "mockable": 33,
+            "banks": {
+              "endpoint": 13,
+              "house": 10,
+              "gradegain": 12
+            }
+          },
+          {
+            "id": "ent-audio",
+            "name": "Audiovestibular evaluation",
+            "mockable": 84,
+            "banks": {
+              "endpoint": 23,
+              "house": 27,
+              "gradegain": 36
+            }
+          },
+          {
+            "id": "ent-vertigo",
+            "name": "Vertigo, dizziness",
+            "mockable": 88,
+            "banks": {
+              "endpoint": 28,
+              "house": 38,
+              "gradegain": 25
+            }
+          }
+        ]
+      },
+      {
+        "name": "Nose",
+        "chapters": [
+          {
+            "id": "ent-noseanat",
+            "name": "Anatomy of the nose",
+            "mockable": 83,
+            "banks": {
+              "endpoint": 5,
+              "house": 44,
+              "gradegain": 35
+            }
+          },
+          {
+            "id": "ent-septum",
+            "name": "Septum diseases and nasal trauma",
+            "mockable": 102,
+            "banks": {
+              "endpoint": 20,
+              "house": 44,
+              "gradegain": 42
+            }
+          },
+          {
+            "id": "ent-rhin",
+            "name": "Rhinitis",
+            "mockable": 86,
+            "banks": {
+              "endpoint": 13,
+              "house": 29,
+              "gradegain": 54
+            }
+          },
+          {
+            "id": "ent-epistaxis",
+            "name": "Epistaxis and smell disorders",
+            "mockable": 81,
+            "banks": {
+              "endpoint": 17,
+              "house": 41,
+              "gradegain": 35
+            }
+          },
+          {
+            "id": "ent-nasalobs",
+            "name": "Nasal obstruction, discharge",
+            "mockable": 65,
+            "banks": {
+              "endpoint": 28,
+              "house": 15,
+              "gradegain": 27
+            }
+          },
+          {
+            "id": "ent-facialpain",
+            "name": "Facial pain, rhinogenic headache",
+            "mockable": 17,
+            "banks": {
+              "endpoint": 4,
+              "house": 6,
+              "gradegain": 10
+            }
+          },
+          {
+            "id": "ent-sinusitis",
+            "name": "Sinusitis",
+            "mockable": 69,
+            "banks": {
+              "endpoint": 18,
+              "house": 31,
+              "gradegain": 27
+            }
+          },
+          {
+            "id": "ent-sinuscomp",
+            "name": "Complications of sinusitis",
+            "mockable": 12,
+            "banks": {
+              "endpoint": 4,
+              "house": 4,
+              "gradegain": 5
+            }
+          },
+          {
+            "id": "ent-nasalmass",
+            "name": "Approach to nasal masses",
+            "mockable": 99,
+            "banks": {
+              "endpoint": 41,
+              "house": 38,
+              "gradegain": 34
+            }
+          }
+        ]
+      },
+      {
+        "name": "Throat",
+        "chapters": [
+          {
+            "id": "ent-pharanat",
+            "name": "Anatomy of pharynx and larynx",
+            "mockable": 63,
+            "banks": {
+              "endpoint": 9,
+              "house": 23,
+              "gradegain": 37
+            }
+          },
+          {
+            "id": "ent-pharsupp",
+            "name": "Pharyngeal suppurations",
+            "mockable": 96,
+            "banks": {
+              "endpoint": 26,
+              "house": 29,
+              "gradegain": 55
+            }
+          },
+          {
+            "id": "ent-paedlar",
+            "name": "Paediatric laryngeal lesions",
+            "mockable": 95,
+            "banks": {
+              "endpoint": 12,
+              "house": 35,
+              "gradegain": 59
+            }
+          },
+          {
+            "id": "ent-dysph",
+            "name": "Dysphagia — ENT perspective",
+            "mockable": 67,
+            "banks": {
+              "endpoint": 11,
+              "house": 15,
+              "gradegain": 50
+            }
+          },
+          {
+            "id": "ent-swallow",
+            "name": "Swallowing disorders",
+            "mockable": 16,
+            "banks": {
+              "endpoint": 5,
+              "house": 5,
+              "gradegain": 9
+            }
+          },
+          {
+            "id": "ent-neck",
+            "name": "Neck masses",
+            "mockable": 55,
+            "banks": {
+              "endpoint": 16,
+              "house": 20,
+              "gradegain": 35
+            }
+          },
+          {
+            "id": "ent-hoarse",
+            "name": "Hoarseness of voice",
+            "mockable": 127,
+            "banks": {
+              "endpoint": 35,
+              "house": 30,
+              "gradegain": 84
+            }
+          },
+          {
+            "id": "ent-vocal",
+            "name": "Vocal cord paralysis",
+            "mockable": 33,
+            "banks": {
+              "endpoint": 9,
+              "house": 12,
+              "gradegain": 20
+            }
+          },
+          {
+            "id": "ent-tonsils",
+            "name": "Tonsils and adenoids",
+            "mockable": 146,
+            "banks": {
+              "endpoint": 27,
+              "house": 52,
+              "gradegain": 86
+            }
+          },
+          {
+            "id": "ent-osa",
+            "name": "Snoring and OSA",
+            "mockable": 9,
+            "banks": {
+              "endpoint": 4,
+              "house": 2,
+              "gradegain": 5
+            }
+          },
+          {
+            "id": "ent-stridor",
+            "name": "Stridor and tracheostomy",
+            "mockable": 135,
+            "banks": {
+              "endpoint": 23,
+              "house": 48,
+              "gradegain": 92
+            }
+          },
+          {
+            "id": "ent-phon",
+            "name": "Introduction to phoniatrics",
+            "mockable": 51,
+            "banks": {
+              "endpoint": 3,
+              "house": 13,
+              "gradegain": 45
+            }
+          }
+        ]
+      }
+    ],
+    "ophtho": [
+      {
+        "name": "Examination of the Eye",
+        "chapters": [
+          {
+            "id": "op-intro",
+            "name": "Introduction, history and the anatomy the module assumes",
+            "mockable": 18,
+            "banks": {
+              "endpoint": 1,
+              "house": 2,
+              "gradegain": 15
+            }
+          },
+          {
+            "id": "op-intro-exam",
+            "name": "The book’s examination sequence, and what it adds",
+            "mockable": 43,
+            "banks": {
+              "endpoint": 39,
+              "house": 29,
+              "gradegain": 5
+            }
+          },
+          {
+            "id": "op-va",
+            "name": "VA, Field, Lid, Lac, Orbit",
+            "mockable": 23,
+            "banks": {
+              "endpoint": 3,
+              "house": 2,
+              "gradegain": 18
+            }
+          },
+          {
+            "id": "op-pupil",
+            "name": "Pupil, EOM, Fundus",
+            "mockable": 36,
+            "banks": {
+              "endpoint": 2,
+              "house": 7,
+              "gradegain": 29
+            }
+          }
+        ]
+      },
+      {
+        "name": "Optics and Errors of Refraction",
+        "chapters": [
+          {
+            "id": "op-refract",
+            "name": "Errors of refraction — the optics, myopia and hyperopia",
+            "mockable": 70,
+            "banks": {
+              "endpoint": 30,
+              "house": 28,
+              "gradegain": 29
+            }
+          },
+          {
+            "id": "op-refract-astig",
+            "name": "Astigmatism, presbyopia and prescribing",
+            "mockable": 30,
+            "banks": {
+              "endpoint": 1,
+              "house": 9,
+              "gradegain": 20
+            }
+          }
+        ]
+      },
+      {
+        "name": "Orbit",
+        "chapters": [
+          {
+            "id": "op-orbit",
+            "name": "Orbit, thyroid eye disease and cellulitis",
+            "mockable": 52,
+            "banks": {
+              "endpoint": 25,
+              "house": 23,
+              "gradegain": 20
+            }
+          },
+          {
+            "id": "op-orbit-mass",
+            "name": "Orbital emergencies, tumours and the socket",
+            "mockable": 24,
+            "banks": {
+              "house": 10,
+              "gradegain": 14
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lacrimal System",
+        "chapters": [
+          {
+            "id": "op-lac",
+            "name": "Lacrimal System",
+            "mockable": 79,
+            "banks": {
+              "endpoint": 28,
+              "house": 30,
+              "gradegain": 37
+            }
+          }
+        ]
+      },
+      {
+        "name": "Eyelids",
+        "chapters": [
+          {
+            "id": "op-lid",
+            "name": "Lid",
+            "mockable": 115,
+            "banks": {
+              "endpoint": 32,
+              "house": 34,
+              "gradegain": 70
+            }
+          }
+        ]
+      },
+      {
+        "name": "Conjunctiva",
+        "chapters": [
+          {
+            "id": "op-conj",
+            "name": "Conjunctiva",
+            "mockable": 137,
+            "banks": {
+              "endpoint": 41,
+              "house": 34,
+              "gradegain": 87
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sclera",
+        "chapters": [
+          {
+            "id": "op-sclera",
+            "name": "Sclera",
+            "mockable": 39,
+            "banks": {
+              "endpoint": 16,
+              "house": 25,
+              "gradegain": 10
+            }
+          }
+        ]
+      },
+      {
+        "name": "Cornea",
+        "chapters": [
+          {
+            "id": "op-cornea",
+            "name": "Cornea — infection, trauma and the red eye",
+            "mockable": 115,
+            "banks": {
+              "endpoint": 37,
+              "house": 33,
+              "gradegain": 65
+            }
+          },
+          {
+            "id": "op-cornea-surg",
+            "name": "Cornea — ectasia, grafts and refractive surgery",
+            "mockable": 25,
+            "banks": {
+              "endpoint": 3,
+              "house": 3,
+              "gradegain": 20
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lens",
+        "chapters": [
+          {
+            "id": "op-cat",
+            "name": "Cataract — types, maturity and clinical picture",
+            "mockable": 87,
+            "banks": {
+              "endpoint": 30,
+              "house": 25,
+              "gradegain": 48
+            }
+          },
+          {
+            "id": "op-cat-surg",
+            "name": "Cataract surgery, IOLs and the aphakic eye",
+            "mockable": 51,
+            "banks": {
+              "endpoint": 2,
+              "house": 9,
+              "gradegain": 41
+            }
+          }
+        ]
+      },
+      {
+        "name": "Uveal Tract",
+        "chapters": [
+          {
+            "id": "op-uvea",
+            "name": "Uvea",
+            "mockable": 93,
+            "banks": {
+              "endpoint": 35,
+              "house": 31,
+              "gradegain": 47
+            }
+          }
+        ]
+      },
+      {
+        "name": "Glaucoma",
+        "chapters": [
+          {
+            "id": "op-glauc",
+            "name": "Glaucoma",
+            "mockable": 139,
+            "banks": {
+              "endpoint": 31,
+              "house": 31,
+              "gradegain": 88
+            }
+          }
+        ]
+      },
+      {
+        "name": "Vitreous",
+        "chapters": [
+          {
+            "id": "op-vitreous",
+            "name": "Vitreous",
+            "mockable": 14,
+            "banks": {
+              "endpoint": 14,
+              "house": 8
+            }
+          }
+        ]
+      },
+      {
+        "name": "Retina",
+        "chapters": [
+          {
+            "id": "op-ret-dr",
+            "name": "Diabetic retinopathy and the macula",
+            "mockable": 62,
+            "banks": {
+              "endpoint": 17,
+              "house": 17,
+              "gradegain": 34
+            }
+          },
+          {
+            "id": "op-ret-vasc",
+            "name": "Retinal vascular disorders",
+            "mockable": 59,
+            "banks": {
+              "endpoint": 24,
+              "house": 14,
+              "gradegain": 32
+            }
+          },
+          {
+            "id": "op-ret",
+            "name": "Retinal detachment",
+            "mockable": 54,
+            "banks": {
+              "endpoint": 13,
+              "house": 10,
+              "gradegain": 36
+            }
+          }
+        ]
+      },
+      {
+        "name": "Neuro-ophthalmology",
+        "chapters": [
+          {
+            "id": "op-neuro",
+            "name": "Pupil, the visual pathway and field defects",
+            "mockable": 59,
+            "banks": {
+              "endpoint": 32,
+              "house": 15,
+              "gradegain": 29
+            }
+          },
+          {
+            "id": "op-neuro-motil",
+            "name": "Ocular motility disorders",
+            "mockable": 34,
+            "banks": {
+              "endpoint": 3,
+              "house": 7,
+              "gradegain": 25
+            }
+          },
+          {
+            "id": "op-neuro-optic",
+            "name": "The optic nerve",
+            "mockable": 56,
+            "banks": {
+              "endpoint": 6,
+              "house": 8,
+              "gradegain": 45
+            }
+          }
+        ]
+      },
+      {
+        "name": "Squint",
+        "chapters": [
+          {
+            "id": "op-squint",
+            "name": "Squint",
+            "mockable": 59,
+            "banks": {
+              "endpoint": 13,
+              "house": 18,
+              "gradegain": 38
+            }
+          }
+        ]
+      },
+      {
+        "name": "Pediatric Ophthalmology",
+        "chapters": [
+          {
+            "id": "op-peds",
+            "name": "Pediatric Ophthalmology",
+            "mockable": 16,
+            "banks": {
+              "endpoint": 16,
+              "house": 6,
+              "gradegain": 1
+            }
+          }
+        ]
+      },
+      {
+        "name": "Malignancies of the Eye and its Adnexa",
+        "chapters": [
+          {
+            "id": "op-onc",
+            "name": "Oncology",
+            "mockable": 38,
+            "banks": {
+              "endpoint": 14,
+              "house": 17,
+              "gradegain": 18
+            }
+          }
+        ]
+      },
+      {
+        "name": "Ocular Trauma",
+        "chapters": [
+          {
+            "id": "op-trauma",
+            "name": "Trauma",
+            "mockable": 84,
+            "banks": {
+              "endpoint": 25,
+              "house": 22,
+              "gradegain": 51
+            }
+          }
+        ]
+      },
+      {
+        "name": "Ocular Manifestations of Systemic Conditions and Diseases",
+        "chapters": [
+          {
+            "id": "op-systemic",
+            "name": "Systemic Diseases",
+            "mockable": 48,
+            "banks": {
+              "endpoint": 28,
+              "house": 17,
+              "gradegain": 15
+            }
+          }
+        ]
+      },
+      {
+        "name": "Drugs and the Eye",
+        "chapters": [
+          {
+            "id": "op-drugs",
+            "name": "Drugs and the Eye",
+            "mockable": 11,
+            "banks": {
+              "endpoint": 11,
+              "house": 8
+            }
+          }
+        ]
+      },
+      {
+        "name": "Keys for Diagnosis",
+        "chapters": [
+          {
+            "id": "op-acute",
+            "name": "Acute Visual Loss",
+            "mockable": 23,
+            "banks": {
+              "endpoint": 3,
+              "house": 7,
+              "gradegain": 14
+            }
+          },
+          {
+            "id": "op-white",
+            "name": "The White Eye",
+            "mockable": 5,
+            "banks": {
+              "house": 2,
+              "gradegain": 3
+            }
+          },
+          {
+            "id": "op-insid",
+            "name": "Insidious Visual Loss",
+            "mockable": 32,
+            "banks": {
+              "endpoint": 3,
+              "house": 11,
+              "gradegain": 20
+            }
+          },
+          {
+            "id": "op-vissym",
+            "name": "Visual Symptoms",
+            "mockable": 17,
+            "banks": {
+              "endpoint": 1,
+              "house": 6,
+              "gradegain": 11
+            }
+          },
+          {
+            "id": "op-red",
+            "name": "Red eye — the approach and the causes",
+            "mockable": 4,
+            "banks": {
+              "endpoint": 1,
+              "house": 2,
+              "gradegain": 1
+            }
+          },
+          {
+            "id": "op-red-mgmt",
+            "name": "Red eye — danger signals, referral and treatment",
+            "mockable": 2,
+            "banks": {
+              "gradegain": 2
+            }
+          }
+        ]
+      }
+    ],
+    "neuropsych": [
+      {
+        "name": "Neurology",
+        "chapters": [
+          {
+            "id": "nr-intro",
+            "name": "Introduction to neurology and localization",
+            "mockable": 21,
+            "banks": {
+              "endpoint": 14,
+              "gradegain": 7
+            }
+          },
+          {
+            "id": "nr-exam",
+            "name": "The neurological examination",
+            "mockable": 17,
+            "banks": {
+              "endpoint": 3,
+              "gradegain": 14
+            }
+          },
+          {
+            "id": "nr-stroke",
+            "name": "Cerebrovascular stroke",
+            "mockable": 73,
+            "banks": {
+              "endpoint": 49,
+              "gradegain": 24
+            }
+          },
+          {
+            "id": "nr-epilepsy",
+            "name": "Seizures and epilepsy",
+            "mockable": 76,
+            "banks": {
+              "endpoint": 40,
+              "gradegain": 36
+            }
+          },
+          {
+            "id": "nr-hemi",
+            "name": "Hemiplegia and hemiparesis",
+            "mockable": 27,
+            "banks": {
+              "endpoint": 16,
+              "gradegain": 11
+            }
+          },
+          {
+            "id": "nr-para",
+            "name": "Paraparesis and ataxia",
+            "mockable": 31,
+            "banks": {
+              "endpoint": 14,
+              "gradegain": 18
+            }
+          },
+          {
+            "id": "nr-headache",
+            "name": "Headache",
+            "mockable": 64,
+            "banks": {
+              "endpoint": 42,
+              "gradegain": 22
+            }
+          },
+          {
+            "id": "nr-ms",
+            "name": "MS and demyelinating disorders",
+            "mockable": 51,
+            "banks": {
+              "endpoint": 27,
+              "gradegain": 24
+            }
+          },
+          {
+            "id": "nr-coma",
+            "name": "Coma",
+            "mockable": 41,
+            "banks": {
+              "endpoint": 22,
+              "gradegain": 22
+            }
+          },
+          {
+            "id": "nr-comapproach",
+            "name": "Approach to the comatose patient",
+            "mockable": 2,
+            "banks": {
+              "endpoint": 2
+            }
+          },
+          {
+            "id": "nr-delirium",
+            "name": "Delirium",
+            "mockable": 21,
+            "banks": {
+              "endpoint": 13,
+              "gradegain": 9
+            }
+          },
+          {
+            "id": "nr-movement",
+            "name": "Movement disorders",
+            "mockable": 57,
+            "banks": {
+              "endpoint": 28,
+              "gradegain": 31
+            }
+          },
+          {
+            "id": "nr-cns",
+            "name": "CNS infections",
+            "mockable": 38,
+            "banks": {
+              "endpoint": 21,
+              "gradegain": 20
+            }
+          },
+          {
+            "id": "nr-lmn",
+            "name": "Muscle disease and the neuromuscular junction",
+            "mockable": 42,
+            "banks": {
+              "endpoint": 19,
+              "gradegain": 25
+            }
+          },
+          {
+            "id": "nr-nerve",
+            "name": "Peripheral neuropathy and Guillain-Barré",
+            "mockable": 56,
+            "banks": {
+              "endpoint": 38,
+              "gradegain": 19
+            }
+          },
+          {
+            "id": "nr-cranial",
+            "name": "Cranial nerves disorders",
+            "mockable": 58,
+            "banks": {
+              "endpoint": 28,
+              "gradegain": 34
+            }
+          },
+          {
+            "id": "nr-backpain",
+            "name": "Low back pain and sciatica",
+            "mockable": 28,
+            "banks": {
+              "endpoint": 14,
+              "gradegain": 15
+            }
+          },
+          {
+            "id": "nr-neckpain",
+            "name": "Neck pain and brachialgia",
+            "mockable": 13,
+            "banks": {
+              "endpoint": 6,
+              "gradegain": 8
+            }
+          }
+        ]
+      },
+      {
+        "name": "Psychiatry",
+        "chapters": [
+          {
+            "id": "ps-interview",
+            "name": "Interview Assessment",
+            "mockable": 1,
+            "banks": {
+              "endpoint": 1
+            }
+          },
+          {
+            "id": "ps-symptom",
+            "name": "Symptomatology",
+            "mockable": 42,
+            "banks": {
+              "endpoint": 25,
+              "gradegain": 22
+            }
+          },
+          {
+            "id": "ps-psychoed",
+            "name": "Psychoeducation and Myths",
+            "mockable": 5,
+            "banks": {
+              "gradegain": 5
+            }
+          },
+          {
+            "id": "ps-anxiety",
+            "name": "Anxiety Disorders",
+            "mockable": 39,
+            "banks": {
+              "endpoint": 29,
+              "gradegain": 16
+            }
+          },
+          {
+            "id": "ps-ocd",
+            "name": "Obsessive-compulsive disorder",
+            "mockable": 13,
+            "banks": {
+              "endpoint": 9,
+              "gradegain": 5
+            }
+          },
+          {
+            "id": "ps-ptsd",
+            "name": "PTSD and acute stress disorder",
+            "mockable": 4,
+            "banks": {
+              "endpoint": 4
+            }
+          },
+          {
+            "id": "ps-mood",
+            "name": "Mood Disorders",
+            "mockable": 53,
+            "banks": {
+              "endpoint": 32,
+              "gradegain": 24
+            }
+          },
+          {
+            "id": "ps-somato",
+            "name": "Somatoform disorders",
+            "mockable": 41,
+            "banks": {
+              "endpoint": 30,
+              "gradegain": 13
+            }
+          },
+          {
+            "id": "ps-child",
+            "name": "Child Psychiatry",
+            "mockable": 18,
+            "banks": {
+              "endpoint": 8,
+              "gradegain": 12
+            }
+          },
+          {
+            "id": "ps-psychosis",
+            "name": "Psychosis and schizophrenia: cause and presentation",
+            "mockable": 25,
+            "banks": {
+              "endpoint": 19,
+              "gradegain": 10
+            }
+          },
+          {
+            "id": "ps-schizmgmt",
+            "name": "Schizophrenia: course, differential and management",
+            "mockable": 12,
+            "banks": {
+              "endpoint": 8,
+              "gradegain": 5
+            }
+          },
+          {
+            "id": "ps-geri",
+            "name": "Geriatric Psychiatry",
+            "mockable": 13,
+            "banks": {
+              "endpoint": 5,
+              "gradegain": 9
+            }
+          },
+          {
+            "id": "ps-sud",
+            "name": "Substance use disorder",
+            "mockable": 15,
+            "banks": {
+              "endpoint": 7,
+              "gradegain": 8
+            }
+          },
+          {
+            "id": "ps-emerg",
+            "name": "Emergency Psychiatry",
+            "mockable": 18,
+            "banks": {
+              "endpoint": 11,
+              "gradegain": 8
+            }
+          },
+          {
+            "id": "ps-pharm",
+            "name": "Psychopharmacology",
+            "mockable": 22,
+            "banks": {
+              "endpoint": 11,
+              "gradegain": 11
+            }
+          },
+          {
+            "id": "ps-devices",
+            "name": "Devices in Psychiatry",
+            "mockable": 7,
+            "banks": {
+              "endpoint": 4,
+              "gradegain": 4
+            }
+          },
+          {
+            "id": "ps-therapy",
+            "name": "Psychotherapy",
+            "mockable": 3,
+            "banks": {
+              "endpoint": 1,
+              "gradegain": 2
+            }
+          }
+        ]
+      }
+    ],
+    "pediatrics": [
+      {
+        "name": "Normal Development",
+        "chapters": [
+          {
+            "id": "normal-dev",
+            "name": "Normal Development",
+            "mockable": 55,
+            "banks": {
+              "endpoint": 36,
+              "house": 20,
+              "selfassess": 35
+            }
+          }
+        ]
+      },
+      {
+        "name": "Developmental problems",
+        "chapters": [
+          {
+            "id": "dev-problems",
+            "name": "Developmental delay and disability",
+            "mockable": 35,
+            "banks": {
+              "endpoint": 22,
+              "house": 8,
+              "selfassess": 22
+            }
+          },
+          {
+            "id": "dev-nd",
+            "name": "Autism and ADHD",
+            "mockable": 7,
+            "banks": {
+              "endpoint": 5,
+              "house": 5,
+              "selfassess": 4
+            }
+          }
+        ]
+      },
+      {
+        "name": "Pediatric emergencies",
+        "chapters": [
+          {
+            "id": "emergencies",
+            "name": "Pediatric emergencies",
+            "mockable": 103,
+            "banks": {
+              "endpoint": 65,
+              "house": 27,
+              "selfassess": 53
+            }
+          }
+        ]
+      },
+      {
+        "name": "Accidents and poisoning",
+        "chapters": [
+          {
+            "id": "accidents",
+            "name": "Accidents and poisoning",
+            "mockable": 37,
+            "banks": {
+              "endpoint": 5,
+              "house": 3,
+              "selfassess": 33
+            }
+          }
+        ]
+      },
+      {
+        "name": "Genetics",
+        "chapters": [
+          {
+            "id": "genetics",
+            "name": "Genetics",
+            "mockable": 75,
+            "banks": {
+              "endpoint": 42,
+              "house": 18,
+              "selfassess": 48
+            }
+          }
+        ]
+      },
+      {
+        "name": "Neonatal medicine",
+        "chapters": [
+          {
+            "id": "perinatal",
+            "name": "The newborn and prematurity",
+            "mockable": 42,
+            "banks": {
+              "endpoint": 31,
+              "house": 3,
+              "selfassess": 13
+            }
+          },
+          {
+            "id": "perinatal-rd",
+            "name": "Neonatal respiratory distress",
+            "mockable": 49,
+            "banks": {
+              "endpoint": 37,
+              "house": 8,
+              "selfassess": 20
+            }
+          },
+          {
+            "id": "perinatal-hie",
+            "name": "Birth asphyxia and HIE",
+            "mockable": 3,
+            "banks": {
+              "endpoint": 2,
+              "house": 2,
+              "selfassess": 1
+            }
+          },
+          {
+            "id": "neonatal",
+            "name": "Neonatal jaundice",
+            "mockable": 52,
+            "banks": {
+              "endpoint": 45,
+              "house": 6,
+              "selfassess": 16
+            }
+          },
+          {
+            "id": "neonatal-seiz",
+            "name": "Neonatal seizures and birth injury",
+            "mockable": 3,
+            "banks": {
+              "endpoint": 2,
+              "house": 1,
+              "selfassess": 2
+            }
+          },
+          {
+            "id": "neonatal-sepsis",
+            "name": "Neonatal sepsis",
+            "mockable": 15,
+            "banks": {
+              "endpoint": 11,
+              "house": 2,
+              "selfassess": 5
+            }
+          }
+        ]
+      },
+      {
+        "name": "Perinatal medicine",
+        "chapters": [
+          {
+            "id": "perinatal-med",
+            "name": "Perinatal medicine",
+            "mockable": 46,
+            "banks": {
+              "endpoint": 28,
+              "house": 12,
+              "selfassess": 30
+            }
+          }
+        ]
+      },
+      {
+        "name": "Growth and puberty",
+        "chapters": [
+          {
+            "id": "growth-puberty",
+            "name": "Growth and short stature",
+            "mockable": 90,
+            "banks": {
+              "endpoint": 76,
+              "house": 10,
+              "selfassess": 23
+            }
+          },
+          {
+            "id": "puberty",
+            "name": "Puberty",
+            "mockable": 17,
+            "banks": {
+              "endpoint": 5,
+              "house": 5,
+              "selfassess": 13
+            }
+          }
+        ]
+      },
+      {
+        "name": "Nutrition",
+        "chapters": [
+          {
+            "id": "nutrition",
+            "name": "Faltering growth and obesity",
+            "mockable": 16,
+            "banks": {
+              "endpoint": 13,
+              "house": 5,
+              "selfassess": 7
+            }
+          },
+          {
+            "id": "nutrition-feed",
+            "name": "Infant feeding",
+            "mockable": 40,
+            "banks": {
+              "endpoint": 32,
+              "house": 3,
+              "selfassess": 10
+            }
+          },
+          {
+            "id": "nutrition-pem",
+            "name": "Protein energy malnutrition",
+            "mockable": 28,
+            "banks": {
+              "endpoint": 26,
+              "house": 2,
+              "selfassess": 6
+            }
+          },
+          {
+            "id": "nutrition-vit",
+            "name": "Rickets and vitamin deficiencies",
+            "mockable": 26,
+            "banks": {
+              "endpoint": 23,
+              "house": 5,
+              "selfassess": 6
+            }
+          }
+        ]
+      },
+      {
+        "name": "Gastroenterology",
+        "chapters": [
+          {
+            "id": "gastroenterology",
+            "name": "Vomiting and reflux",
+            "mockable": 52,
+            "banks": {
+              "endpoint": 46,
+              "house": 12,
+              "selfassess": 15
+            }
+          },
+          {
+            "id": "gi-diarrhoea",
+            "name": "Diarrhoea and constipation",
+            "mockable": 47,
+            "banks": {
+              "endpoint": 31,
+              "house": 6,
+              "selfassess": 23
+            }
+          },
+          {
+            "id": "gi-abdopain",
+            "name": "Abdominal pain",
+            "mockable": 49,
+            "banks": {
+              "endpoint": 37,
+              "house": 10,
+              "selfassess": 18
+            }
+          }
+        ]
+      },
+      {
+        "name": "Infection and immunity",
+        "chapters": [
+          {
+            "id": "infection",
+            "name": "The febrile child and meningitis",
+            "mockable": 64,
+            "banks": {
+              "endpoint": 36,
+              "house": 17,
+              "selfassess": 34
+            }
+          },
+          {
+            "id": "infection-bact",
+            "name": "Bacterial infections and Kawasaki",
+            "mockable": 41,
+            "banks": {
+              "endpoint": 25,
+              "house": 6,
+              "selfassess": 20
+            }
+          },
+          {
+            "id": "infection-rash",
+            "name": "Maculopapular exanthems",
+            "mockable": 53,
+            "banks": {
+              "endpoint": 42,
+              "house": 8,
+              "selfassess": 15
+            }
+          },
+          {
+            "id": "infection-vesic",
+            "name": "Vesicular exanthems",
+            "mockable": 18,
+            "banks": {
+              "endpoint": 14,
+              "house": 3,
+              "selfassess": 7
+            }
+          },
+          {
+            "id": "infection-immunity",
+            "name": "Immunity and immunodeficiency",
+            "mockable": 12,
+            "banks": {
+              "endpoint": 8,
+              "selfassess": 4
+            }
+          },
+          {
+            "id": "infection-vaccine",
+            "name": "Vaccination and stewardship",
+            "mockable": 24,
+            "banks": {
+              "endpoint": 19,
+              "house": 3,
+              "selfassess": 3
+            }
+          }
+        ]
+      },
+      {
+        "name": "Allergy",
+        "chapters": [
+          {
+            "id": "allergy",
+            "name": "Allergy",
+            "mockable": 34,
+            "banks": {
+              "endpoint": 19,
+              "house": 6,
+              "selfassess": 19
+            }
+          }
+        ]
+      },
+      {
+        "name": "Respiratory Disorders",
+        "chapters": [
+          {
+            "id": "resp-pneumonia",
+            "name": "Pneumonia",
+            "mockable": 25,
+            "banks": {
+              "endpoint": 22,
+              "house": 8,
+              "selfassess": 11
+            }
+          },
+          {
+            "id": "respiratory",
+            "name": "Asthma",
+            "mockable": 45,
+            "banks": {
+              "endpoint": 31,
+              "house": 8,
+              "selfassess": 22
+            }
+          },
+          {
+            "id": "resp-bronch",
+            "name": "Bronchiolitis",
+            "mockable": 29,
+            "banks": {
+              "endpoint": 19,
+              "house": 6,
+              "selfassess": 17
+            }
+          }
+        ]
+      },
+      {
+        "name": "Cardiac Disorders",
+        "chapters": [
+          {
+            "id": "cardiac",
+            "name": "Congenital heart disease",
+            "mockable": 89,
+            "banks": {
+              "endpoint": 59,
+              "house": 18,
+              "selfassess": 41
+            }
+          },
+          {
+            "id": "cardiac-cyan",
+            "name": "Cyanotic heart disease",
+            "mockable": 22,
+            "banks": {
+              "endpoint": 17,
+              "house": 4,
+              "selfassess": 6
+            }
+          },
+          {
+            "id": "cardiac-acq",
+            "name": "Acquired heart disease",
+            "mockable": 22,
+            "banks": {
+              "endpoint": 19,
+              "house": 2,
+              "selfassess": 5
+            }
+          }
+        ]
+      },
+      {
+        "name": "Kidney & Urinary tract",
+        "chapters": [
+          {
+            "id": "renal-uti",
+            "name": "Urinary tract infection",
+            "mockable": 27,
+            "banks": {
+              "endpoint": 20,
+              "house": 11,
+              "selfassess": 18
+            }
+          },
+          {
+            "id": "renal",
+            "name": "Glomerular disease",
+            "mockable": 51,
+            "banks": {
+              "endpoint": 35,
+              "house": 9,
+              "selfassess": 22
+            }
+          },
+          {
+            "id": "renal-cakut",
+            "name": "CAKUT, stones and enuresis",
+            "mockable": 30,
+            "banks": {
+              "endpoint": 19,
+              "house": 6,
+              "selfassess": 16
+            }
+          }
+        ]
+      },
+      {
+        "name": "Liver Disorders",
+        "chapters": [
+          {
+            "id": "liver",
+            "name": "Infantile cholestasis",
+            "mockable": 23,
+            "banks": {
+              "endpoint": 11,
+              "house": 6,
+              "selfassess": 16
+            }
+          },
+          {
+            "id": "liver-hep",
+            "name": "Viral hepatitis and chronic liver disease",
+            "mockable": 16,
+            "banks": {
+              "endpoint": 11,
+              "house": 4,
+              "selfassess": 9
+            }
+          }
+        ]
+      },
+      {
+        "name": "Hematological Disorders",
+        "chapters": [
+          {
+            "id": "haematology",
+            "name": "Anaemia and marrow failure",
+            "mockable": 76,
+            "banks": {
+              "endpoint": 64,
+              "house": 15,
+              "selfassess": 24
+            }
+          },
+          {
+            "id": "haem-bleeding",
+            "name": "Bleeding and clotting disorders",
+            "mockable": 50,
+            "banks": {
+              "endpoint": 40,
+              "house": 9,
+              "selfassess": 13
+            }
+          }
+        ]
+      },
+      {
+        "name": "Malignant Disease",
+        "chapters": [
+          {
+            "id": "malignant",
+            "name": "Leukaemia",
+            "mockable": 27,
+            "banks": {
+              "endpoint": 17,
+              "house": 12,
+              "selfassess": 15
+            }
+          },
+          {
+            "id": "malignant-solid",
+            "name": "Brain and solid tumours",
+            "mockable": 40,
+            "banks": {
+              "endpoint": 25,
+              "house": 15,
+              "selfassess": 20
+            }
+          }
+        ]
+      },
+      {
+        "name": "Diabetes & Endocrine",
+        "chapters": [
+          {
+            "id": "endocrine",
+            "name": "Diabetes mellitus",
+            "mockable": 23,
+            "banks": {
+              "endpoint": 12,
+              "house": 5,
+              "selfassess": 17
+            }
+          },
+          {
+            "id": "endo-dka",
+            "name": "Diabetic ketoacidosis",
+            "mockable": 9,
+            "banks": {
+              "endpoint": 5,
+              "house": 3,
+              "selfassess": 7
+            }
+          },
+          {
+            "id": "endo-thyroid",
+            "name": "Thyroid and adrenal disorders",
+            "mockable": 30,
+            "banks": {
+              "endpoint": 20,
+              "house": 8,
+              "selfassess": 16
+            }
+          }
+        ]
+      },
+      {
+        "name": "Neurological Disorders",
+        "chapters": [
+          {
+            "id": "neuro-stroke",
+            "name": "Stroke and intracranial haemorrhage",
+            "mockable": 3,
+            "banks": {
+              "endpoint": 1,
+              "house": 1,
+              "selfassess": 3
+            }
+          },
+          {
+            "id": "neurological",
+            "name": "Seizures and epilepsy",
+            "mockable": 60,
+            "banks": {
+              "endpoint": 42,
+              "house": 16,
+              "selfassess": 29
+            }
+          },
+          {
+            "id": "neuro-nm",
+            "name": "Motor and neuromuscular disorders",
+            "mockable": 22,
+            "banks": {
+              "endpoint": 15,
+              "house": 3,
+              "selfassess": 11
+            }
+          },
+          {
+            "id": "neuro-cp",
+            "name": "Cerebral palsy",
+            "mockable": 29,
+            "banks": {
+              "endpoint": 17,
+              "house": 8,
+              "selfassess": 21
+            }
+          }
+        ]
+      },
+      {
+        "name": "Mental Health",
+        "chapters": [
+          {
+            "id": "mental",
+            "name": "Mental Health",
+            "mockable": 16,
+            "banks": {
+              "selfassess": 16
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
