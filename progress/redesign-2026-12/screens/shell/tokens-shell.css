@@ -1,0 +1,21 @@
+/* Shell-only roles; base and family tokens load first. */
+:root {
+ --shell-action: var(--gold);
+ --shell-on-action: var(--tx-on-brand);
+ --shell-scrim: #000000B3;
+ --shell-clear: #00000000;
+ --avatar-0: #B68A51;
+ --avatar-1: #8CA180;
+ --avatar-2: #CDA853;
+ --avatar-3: #6C9BC4;
+ --avatar-4: #BCA576;
+ --avatar-5: #A9A393;
+ --avatar-6: #7DA6A1;
+ --avatar-7: #988B77;
+ --z-figure: 150;
+ --z-gate: 200;
+ --z-confetti: 250;
+ --z-modal: 300;
+ --z-toast: 400;
+}
+:root[data-family="marble"] { --shell-action: var(--blue); }

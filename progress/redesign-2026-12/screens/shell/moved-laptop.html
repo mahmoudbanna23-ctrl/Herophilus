@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-family="warm"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Herophilus · moved</title><link rel="stylesheet" href="../../system/tokens.css"><link rel="stylesheet" href="../subject/warm/tokens-warm.css"><link rel="stylesheet" href="tokens-shell.css"><link rel="stylesheet" href="source-styles.css"><link rel="stylesheet" href="shell.css"></head><body class="laptop"><div class="screen"><header><span class="wordmark">HEROPHILUS</span><nav aria-label="Main"><button type="button">Home</button><button type="button">Subjects</button><button type="button">Mock exams</button><button type="button">Review</button></nav><button type="button" class="due">Review due 38</button></header><main><div id="state-content" data-source-state="moved"><div class="eyebrow source-style-d6363ae8b9f9">Catch-up plan</div><h1> Rescheduled</h1>
+  <p class="page-sub">Only the subjects you marked missed, and the day each one has been moved to. Nothing else in the schedule was touched.</p><div class="grid g4 source-style-b32e76957d3e">
+    <div class="stat"><span class="emo"></span><div class="n">1</div><div class="l">Given a new date</div></div>
+    <div class="stat"><span class="emo"></span><div class="n source-style-b0f3435cf6fd">0</div><div class="l">No slot left</div></div>
+    <div class="stat"><span class="emo"></span><div class="n">4</div><div class="l">Catch-up capacity</div></div>
+  </div><div class="grouphdr">→ 2 Jan · rest day</div><div class="ch-row source-style-63b0e7203358">
+        <span class="ch-dot source-style-2e904ae32764"></span>
+        <span class="ch-name">
+          <div class="day-line"><span class="tag source-style-cb5466ed5ab6">ENT</span>Otalgia</div>
+          <div class="movednote">missed 1 Jan  →  <b class="source-style-b0f3435cf6fd">2 Jan</b></div>
+        </span></div></div></main></div><template id="state-moved" data-source-state="moved"><div class="eyebrow source-style-d6363ae8b9f9">Catch-up plan</div><h1> Rescheduled</h1>
+  <p class="page-sub">Only the subjects you marked missed, and the day each one has been moved to. Nothing else in the schedule was touched.</p><div class="grid g4 source-style-b32e76957d3e">
+    <div class="stat"><span class="emo"></span><div class="n">1</div><div class="l">Given a new date</div></div>
+    <div class="stat"><span class="emo"></span><div class="n source-style-b0f3435cf6fd">0</div><div class="l">No slot left</div></div>
+    <div class="stat"><span class="emo"></span><div class="n">4</div><div class="l">Catch-up capacity</div></div>
+  </div><div class="grouphdr">→ 2 Jan · rest day</div><div class="ch-row source-style-63b0e7203358">
+        <span class="ch-dot source-style-2e904ae32764"></span>
+        <span class="ch-name">
+          <div class="day-line"><span class="tag source-style-cb5466ed5ab6">ENT</span>Otalgia</div>
+          <div class="movednote">missed 1 Jan  →  <b class="source-style-b0f3435cf6fd">2 Jan</b></div>
+        </span></div></template><template id="state-moved-empty" data-source-state="moved-empty"><div class="eyebrow source-style-d6363ae8b9f9">Catch-up plan</div><h1> Rescheduled</h1>
+  <p class="page-sub">Only the subjects you marked missed, and the day each one has been moved to. Nothing else in the schedule was touched.</p><div class="empty"><div class="big"></div><h3>Nothing missed</h3>
+     <p>Nothing is behind. Mark a subject missed on the schedule and it appears here with a new date.</p>
+     <div class="source-style-eee3f850c9f4"><button class="btn go" type="button">Open schedule</button></div></div></template><template id="state-moved-overflow" data-source-state="moved-overflow"><div class="eyebrow source-style-d6363ae8b9f9">Catch-up plan</div><h1> Rescheduled</h1>
+  <p class="page-sub">Only the subjects you marked missed, and the day each one has been moved to. Nothing else in the schedule was touched.</p><div class="grid g4 source-style-b32e76957d3e">
+    <div class="stat"><span class="emo"></span><div class="n">0</div><div class="l">Given a new date</div></div>
+    <div class="stat"><span class="emo"></span><div class="n source-style-5bd8ae86822b">1</div><div class="l">No slot left</div></div>
+    <div class="stat"><span class="emo"></span><div class="n">0</div><div class="l">Catch-up capacity</div></div>
+  </div><div class="card source-style-381e27988e9d">
+      <b>1 item have nowhere to go.</b>
+      <div class="source-style-da1615063473">
+      Rest days and buffer days are full. Double up on a catch-up day, or drop something from the plan.</div></div><div class="grouphdr source-style-5bd8ae86822b">No catch-up slot available</div><div class="ch-row source-style-0c847f539035">
+        <span class="ch-dot source-style-9abb68d80fbf"></span>
+        <span class="ch-name">
+          <div class="day-line"><span class="tag source-style-af08c2a8ba6e">ENT</span>Otalgia</div>
+          <div class="movednote source-style-5bd8ae86822b">missed 1 Jan — nowhere left to put it</div>
+        </span></div></template><script>
+// Static source states only. No app state, storage, network, timers or motion.
+function selectSourceState(){const key=location.hash.slice(1);const template=document.getElementById('state-'+key);if(template){const target=document.getElementById('state-content');target.replaceChildren(template.content.cloneNode(true));target.dataset.sourceState=key;}}
+selectSourceState();addEventListener('hashchange',selectSourceState);
+document.querySelector('.theme-control')?.addEventListener('click',()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='light'?'dark':'light';document.querySelector('.theme-control').textContent=root.dataset.theme==='light'?'Dark theme':'Light theme';});
+</script></body></html>

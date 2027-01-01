@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-family="marble"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Herophilus · report</title><link rel="stylesheet" href="../../system/tokens.css"><link rel="stylesheet" href="../question/tokens-marble.css"><link rel="stylesheet" href="tokens-shell.css"><link rel="stylesheet" href="source-styles.css"><link rel="stylesheet" href="shell.css"></head><body class="laptop"><iframe class="backdrop" src="../question/laptop-unanswered.html" title="Approved unanswered question backdrop" tabindex="-1" aria-hidden="true" inert></iframe><div class="overlay"><section class="dialog" role="dialog" aria-modal="true" aria-label="report"><div id="state-content" data-source-state="report"><h3> Something wrong with this question</h3>
+   <p class="source-style-13c413a42b07">Tell us what you saw and we will check it against the book. Nothing you write here changes your score.</p>
+   <div class="conf-btns source-style-796f44770aef" id="repKinds">
+     <button class="conf-b" data-k="key" type="button">The marked answer looks wrong</button><button class="conf-b" data-k="typo" type="button">A typo, or an option that makes no sense</button><button class="conf-b" data-k="exp" type="button">The explanation is wrong or contradicts itself</button><button class="conf-b" data-k="img" type="button">The picture is missing, cut off, or gives the answer away</button><button class="conf-b" data-k="other" type="button">Something else</button>
+   </div>
+   <textarea class="caseinput" id="repTxt" rows="4" placeholder="Anything that helps us find it — which option, which line." aria-label="Anything that helps us find it — which option, which line."></textarea>
+   <div class="modal-actions">
+     <button class="btn sec" type="button">Cancel</button>
+     <button class="btn sec" type="button">Copy it instead</button>
+     <button class="btn go" type="button">Send</button>
+   </div></div></section></div><template id="state-report" data-source-state="report"><h3> Something wrong with this question</h3>
+   <p class="source-style-13c413a42b07">Tell us what you saw and we will check it against the book. Nothing you write here changes your score.</p>
+   <div class="conf-btns source-style-796f44770aef" id="repKinds">
+     <button class="conf-b" data-k="key" type="button">The marked answer looks wrong</button><button class="conf-b" data-k="typo" type="button">A typo, or an option that makes no sense</button><button class="conf-b" data-k="exp" type="button">The explanation is wrong or contradicts itself</button><button class="conf-b" data-k="img" type="button">The picture is missing, cut off, or gives the answer away</button><button class="conf-b" data-k="other" type="button">Something else</button>
+   </div>
+   <textarea class="caseinput" id="repTxt" rows="4" placeholder="Anything that helps us find it — which option, which line." aria-label="Anything that helps us find it — which option, which line."></textarea>
+   <div class="modal-actions">
+     <button class="btn sec" type="button">Cancel</button>
+     <button class="btn sec" type="button">Copy it instead</button>
+     <button class="btn go" type="button">Send</button>
+   </div></template><script>
+// Static source states only. No app state, storage, network, timers or motion.
+function selectSourceState(){const key=location.hash.slice(1);const template=document.getElementById('state-'+key);if(template){const target=document.getElementById('state-content');target.replaceChildren(template.content.cloneNode(true));target.dataset.sourceState=key;}}
+selectSourceState();addEventListener('hashchange',selectSourceState);
+document.querySelector('.theme-control')?.addEventListener('click',()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='light'?'dark':'light';document.querySelector('.theme-control').textContent=root.dataset.theme==='light'?'Dark theme':'Light theme';});
+</script></body></html>

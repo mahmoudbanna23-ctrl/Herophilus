@@ -1,0 +1,162 @@
+{
+  "gate-signin-laptop": {
+    "family": "home",
+    "state": "signin",
+    "variants": [
+      "signin-new",
+      "signin-embedded",
+      "signin-file",
+      "signin-file-new"
+    ]
+  },
+  "gate-signin-ipad-port": {
+    "family": "home",
+    "state": "signin",
+    "variants": [
+      "signin-new",
+      "signin-embedded",
+      "signin-file",
+      "signin-file-new"
+    ]
+  },
+  "gate-profiles-laptop": {
+    "family": "home",
+    "state": "profiles",
+    "variants": [
+      "profiles-signed",
+      "profiles-offline",
+      "profiles-loading",
+      "profiles-empty"
+    ]
+  },
+  "profile-edit-laptop": {
+    "family": "home",
+    "state": "profile-edit",
+    "variants": [
+      "profile-upload",
+      "profile-new"
+    ]
+  },
+  "manage-profiles-laptop": {
+    "family": "home",
+    "state": "manage-profiles",
+    "variants": []
+  },
+  "term-picker-laptop": {
+    "family": "home",
+    "state": "term-picker",
+    "variants": [
+      "term-settings",
+      "term-unpublished"
+    ]
+  },
+  "flagged-laptop": {
+    "family": "warm",
+    "state": "flagged",
+    "variants": [
+      "flagged-empty"
+    ]
+  },
+  "session-laptop": {
+    "family": "warm",
+    "state": "session",
+    "variants": [
+      "session-running",
+      "session-paused",
+      "session-log"
+    ]
+  },
+  "schedule-laptop": {
+    "family": "warm",
+    "state": "schedule",
+    "variants": [
+      "schedule-edit",
+      "schedule-empty"
+    ]
+  },
+  "schedule-ipad-port": {
+    "family": "warm",
+    "state": "schedule",
+    "variants": [
+      "schedule-edit",
+      "schedule-empty"
+    ]
+  },
+  "moved-laptop": {
+    "family": "warm",
+    "state": "moved",
+    "variants": [
+      "moved-empty",
+      "moved-overflow"
+    ]
+  },
+  "empty-term-laptop": {
+    "family": "warm",
+    "state": "empty-term",
+    "variants": []
+  },
+  "case-laptop": {
+    "family": "marble",
+    "state": "case",
+    "variants": [
+      "case-previous",
+      "case-answered",
+      "case-revealed",
+      "case-correct",
+      "case-last"
+    ]
+  },
+  "case-ipad-port": {
+    "family": "marble",
+    "state": "case",
+    "variants": [
+      "case-previous",
+      "case-answered",
+      "case-revealed",
+      "case-correct",
+      "case-last"
+    ]
+  },
+  "jump-laptop": {
+    "family": "marble",
+    "state": "jump",
+    "variants": [
+      "jump-exam"
+    ]
+  },
+  "report-laptop": {
+    "family": "marble",
+    "state": "report",
+    "variants": []
+  },
+  "mock-resume-laptop": {
+    "family": "marble",
+    "state": "mock-resume",
+    "variants": [
+      "mock-expired"
+    ]
+  },
+  "toast-laptop": {
+    "family": "marble",
+    "state": "toast",
+    "variants": []
+  },
+  "light-gate-signin-laptop": {
+    "family": "home",
+    "state": "signin",
+    "variants": [
+      "signin-new",
+      "signin-embedded",
+      "signin-file",
+      "signin-file-new"
+    ]
+  },
+  "light-schedule-laptop": {
+    "family": "warm",
+    "state": "schedule",
+    "variants": [
+      "schedule-edit",
+      "schedule-empty"
+    ]
+  }
+}

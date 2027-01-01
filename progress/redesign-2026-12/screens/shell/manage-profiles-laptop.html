@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-family="home"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Herophilus · manage-profiles</title><link rel="stylesheet" href="../../system/tokens.css"><link rel="stylesheet" href="tokens-shell.css"><link rel="stylesheet" href="source-styles.css"><link rel="stylesheet" href="shell.css"></head><body class="laptop entrance"><main class="gate profile-modal"><button class="theme-control" type="button" aria-label="Switch colour theme">Light theme</button><section class="gate-panel"><div id="state-content" data-source-state="manage-profiles"><h3>Manage profiles</h3><p>Pick one to rename, change its picture or PIN, or delete it.</p><button class="ch-row source-style-8e26c5f7a105" type="button">
+      <div class="rav source-style-4fa34e96a2d6"><img src="ref/av/athena.jpg" alt=""></div>
+      <span class="ch-name">Nour</span>
+      <span class="ch-count">PIN set</span></button><button class="ch-row source-style-8e26c5f7a105" type="button">
+      <div class="rav source-style-4fa34e96a2d6"><img src="ref/av/asclepius.jpg" alt=""></div>
+      <span class="ch-name">Omar</span>
+      <span class="ch-count">no PIN</span></button><button class="ch-row source-style-8e26c5f7a105" type="button">
+      <div class="rav source-style-4fa34e96a2d6"><img src="ref/av/hypatia.jpg" alt=""></div>
+      <span class="ch-name">Salma</span>
+      <span class="ch-count">no PIN</span></button><div class="modal-actions source-style-92c18f6bdac1">
+     <button class="btn sec" type="button">Back</button>
+     <button class="btn go" type="button">Add profile</button></div></div></section></main><template id="state-manage-profiles" data-source-state="manage-profiles"><h3>Manage profiles</h3><p>Pick one to rename, change its picture or PIN, or delete it.</p><button class="ch-row source-style-8e26c5f7a105" type="button">
+      <div class="rav source-style-4fa34e96a2d6"><img src="ref/av/athena.jpg" alt=""></div>
+      <span class="ch-name">Nour</span>
+      <span class="ch-count">PIN set</span></button><button class="ch-row source-style-8e26c5f7a105" type="button">
+      <div class="rav source-style-4fa34e96a2d6"><img src="ref/av/asclepius.jpg" alt=""></div>
+      <span class="ch-name">Omar</span>
+      <span class="ch-count">no PIN</span></button><button class="ch-row source-style-8e26c5f7a105" type="button">
+      <div class="rav source-style-4fa34e96a2d6"><img src="ref/av/hypatia.jpg" alt=""></div>
+      <span class="ch-name">Salma</span>
+      <span class="ch-count">no PIN</span></button><div class="modal-actions source-style-92c18f6bdac1">
+     <button class="btn sec" type="button">Back</button>
+     <button class="btn go" type="button">Add profile</button></div></template><script>
+// Static source states only. No app state, storage, network, timers or motion.
+function selectSourceState(){const key=location.hash.slice(1);const template=document.getElementById('state-'+key);if(template){const target=document.getElementById('state-content');target.replaceChildren(template.content.cloneNode(true));target.dataset.sourceState=key;}}
+selectSourceState();addEventListener('hashchange',selectSourceState);
+document.querySelector('.theme-control')?.addEventListener('click',()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='light'?'dark':'light';document.querySelector('.theme-control').textContent=root.dataset.theme==='light'?'Dark theme':'Light theme';});
+</script></body></html>

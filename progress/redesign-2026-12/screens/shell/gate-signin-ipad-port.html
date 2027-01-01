@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-family="home"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Herophilus · signin</title><link rel="stylesheet" href="../../system/tokens.css"><link rel="stylesheet" href="tokens-shell.css"><link rel="stylesheet" href="source-styles.css"><link rel="stylesheet" href="shell.css"></head><body class="ipad-port entrance"><main class="gate signin"><button class="theme-control" type="button" aria-label="Switch colour theme">Light theme</button><section class="gate-panel"><div id="state-content" data-source-state="signin"><div class="gstep" data-step="signin">
+    <div class="gmark source-style-6b3bd7ad9e29"></div>
+    <h1 class="gtitle source-style-621dd869110c">Herophilus</h1>
+    <p class="gtag source-style-421c70a41599">Choose your profile, year and semester.<br>Question banks appear for your selected semester.</p>
+    <button class="gsign source-style-ea808a2a5956" type="button"><span>Sign in with Google</span></button>
+    <button class="glink source-style-37e638ec6ff6" type="button">Use a profile on this device →</button>
+    <p class="gnote source-style-a0dd3cdc3081">Signing in keeps your progress the same on your phone and your laptop. Without it everything still works — it just stays on this device.</p>
+  </div></div></section></main><template id="state-signin" data-source-state="signin"><div class="gstep" data-step="signin">
+    <div class="gmark source-style-6b3bd7ad9e29"></div>
+    <h1 class="gtitle source-style-621dd869110c">Herophilus</h1>
+    <p class="gtag source-style-421c70a41599">Choose your profile, year and semester.<br>Question banks appear for your selected semester.</p>
+    <button class="gsign source-style-ea808a2a5956" type="button"><span>Sign in with Google</span></button>
+    <button class="glink source-style-37e638ec6ff6" type="button">Use a profile on this device →</button>
+    <p class="gnote source-style-a0dd3cdc3081">Signing in keeps your progress the same on your phone and your laptop. Without it everything still works — it just stays on this device.</p>
+  </div></template><template id="state-signin-new" data-source-state="signin-new"><div class="gstep" data-step="signin">
+    <div class="gmark source-style-6b3bd7ad9e29"></div>
+    <h1 class="gtitle source-style-621dd869110c">Herophilus</h1>
+    <p class="gtag source-style-421c70a41599">Choose your profile, year and semester.<br>Question banks appear for your selected semester.</p>
+    <button class="gsign source-style-ea808a2a5956" type="button"><span>Sign in with Google</span></button>
+    <button class="glink source-style-37e638ec6ff6" type="button">Continue without an account →</button>
+    <p class="gnote source-style-a0dd3cdc3081">Signing in keeps your progress the same on your phone and your laptop. Without it everything still works — it just stays on this device.</p>
+  </div></template><template id="state-signin-embedded" data-source-state="signin-embedded"><div class="gstep" data-step="signin">
+    <div class="gmark source-style-6b3bd7ad9e29"></div>
+    <h1 class="gtitle source-style-621dd869110c">Herophilus</h1>
+    <p class="gtag source-style-421c70a41599">Choose your profile, year and semester.<br>Question banks appear for your selected semester.</p>
+    <button class="gsign source-style-ea808a2a5956" type="button"><span>Sign in with Google</span></button>
+    <button class="glink source-style-37e638ec6ff6" type="button">Use a profile on this device →</button>
+    <p class="gnote warn source-style-a0dd3cdc3081"><b>Open this in your own browser first.</b> You have arrived here from inside another app, and Google will not let anyone sign in from there. Use the menu in the corner and choose <b>Open in browser</b> — or carry on below and keep your progress on this device.</p>
+  </div></template><template id="state-signin-file" data-source-state="signin-file"><div class="gstep" data-step="signin">
+      <div class="gmark source-style-6b3bd7ad9e29"></div>
+      <h1 class="gtitle source-style-621dd869110c">Herophilus</h1>
+      <p class="gtag source-style-421c70a41599">Choose your profile, year and semester.<br>Question banks appear for your selected semester.</p>
+      <button class="btn go gbig source-style-ea808a2a5956" type="button">Choose your profile →</button>
+      <div class="gsign off source-style-37e638ec6ff6" aria-disabled="true"><span>Sign in with Google</span></div>
+      <p class="gnote source-style-a0dd3cdc3081"><b>Google sign-in needs the app to be online.</b> Opened directly from the file on this computer it cannot run — so your progress saves here instead, which works fully and offline.</p>
+    </div></template><template id="state-signin-file-new" data-source-state="signin-file-new"><div class="gstep" data-step="signin">
+      <div class="gmark source-style-6b3bd7ad9e29"></div>
+      <h1 class="gtitle source-style-621dd869110c">Herophilus</h1>
+      <p class="gtag source-style-421c70a41599">Choose your profile, year and semester.<br>Question banks appear for your selected semester.</p>
+      <button class="btn go gbig source-style-ea808a2a5956" type="button">Create your profile →</button>
+      <div class="gsign off source-style-37e638ec6ff6" aria-disabled="true"><span>Sign in with Google</span></div>
+      <p class="gnote source-style-a0dd3cdc3081"><b>Google sign-in needs the app to be online.</b> Opened directly from the file on this computer it cannot run — so your progress saves here instead, which works fully and offline.</p>
+    </div></template><script>
+// Static source states only. No app state, storage, network, timers or motion.
+function selectSourceState(){const key=location.hash.slice(1);const template=document.getElementById('state-'+key);if(template){const target=document.getElementById('state-content');target.replaceChildren(template.content.cloneNode(true));target.dataset.sourceState=key;}}
+selectSourceState();addEventListener('hashchange',selectSourceState);
+document.querySelector('.theme-control')?.addEventListener('click',()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='light'?'dark':'light';document.querySelector('.theme-control').textContent=root.dataset.theme==='light'?'Dark theme':'Light theme';});
+</script></body></html>
